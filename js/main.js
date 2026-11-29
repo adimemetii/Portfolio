@@ -540,8 +540,9 @@ document.addEventListener('DOMContentLoaded', () => {
         badges.forEach(badge => {
             const card = document.createElement('div');
             card.className = 'badge-card reveal';
+            const imageClass = badge.issuer.en === 'Databricks' ? 'badge-img badge-img-transparent' : 'badge-img badge-img-framed';
             card.innerHTML = `
-                <img src="${badge.img}" alt="${badge.name[currentLang]}" class="badge-img">
+                <img src="${badge.img}" alt="${badge.name[currentLang]}" class="${imageClass}">
                 <h3>${badge.name[currentLang]}</h3>
                 <p>${badge.issuer[currentLang]}</p>
                 <a href="${badge.link}" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary">${translations.badges.verify}</a>
