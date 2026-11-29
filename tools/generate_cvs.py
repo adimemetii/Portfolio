@@ -252,6 +252,18 @@ def draw_lines(c: canvas.Canvas, text: str, x: float, y_top: float, width: float
     return y
 
 
+def draw_centered_lines(c: canvas.Canvas, text: str, x: float, y_top: float, width: float, *, font: str = REGULAR, size: float = 7.75, leading: float = 10.1, color=BODY) -> float:
+    lines = wrap_text(text, font, size, width)
+    c.setFont(font, size)
+    c.setFillColor(color)
+    y = y_top
+    for line in lines:
+        line_width = pdfmetrics.stringWidth(line, font, size)
+        c.drawString(x + max(0, (width - line_width) / 2), PAGE_H - y - size, line)
+        y += leading
+    return y
+
+
 def draw_section(c: canvas.Canvas, title: str, y_top: float) -> float:
     c.setFont(BOLD, 10.8)
     c.setFillColor(BLUE)
@@ -262,14 +274,16 @@ def draw_section(c: canvas.Canvas, title: str, y_top: float) -> float:
     return y_top + 30
 
 
-def draw_section_box(c: canvas.Canvas, title: str, x: float, right: float, y_top: float, *, size: float = 9.3) -> float:
+def draw_section_box(c: canvas.Canvas, title: str, x: float, right: float, y_top: float, *, size: float = 9.3, after_gap: float = 30, center_title: bool = False) -> float:
     c.setFont(BOLD, size)
     c.setFillColor(BLUE)
-    c.drawString(x, PAGE_H - y_top - size, title)
+    title_width = pdfmetrics.stringWidth(title, BOLD, size)
+    title_x = x + max(0, (right - x - title_width) / 2) if center_title else x
+    c.drawString(title_x, PAGE_H - y_top - size, title)
     c.setStrokeColor(BLUE)
     c.setLineWidth(0.65)
     c.line(x, PAGE_H - y_top - size - 7, right, PAGE_H - y_top - size - 7)
-    return y_top + size + 30
+    return y_top + size + after_gap
 
 
 def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
@@ -397,8 +411,8 @@ def draw_projects(c: canvas.Canvas, data: dict[str, object], y_top: float) -> fl
 def draw_page_one(c: canvas.Canvas, data: dict[str, object]) -> None:
     draw_sidebar(c, data)
     y = draw_header(c, data)
-    y = draw_section_box(c, str(data["profile_title"]), CONTENT_X, CONTENT_RIGHT, y, size=9.5)
-    y = draw_lines(c, str(data["profile"]), CONTENT_X, y, CONTENT_W, size=7.75, leading=10.1) + 8
+    y = draw_section_box(c, str(data["profile_title"]), CONTENT_X, CONTENT_RIGHT, y, size=9.5, after_gap=15, center_title=True)
+    y = draw_centered_lines(c, str(data["profile"]), CONTENT_X, y, CONTENT_W, size=7.75, leading=10.1) + 8
 
     column_gap = 17
     left_width = 238
