@@ -1074,8 +1074,15 @@ ul {
     border-radius: var(--radius-md);
     transition: var(--transition-premium);
     filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
-    background: #fff;
     padding: 0.5rem;
+}
+
+.cert-img {
+    background: #fff;
+}
+
+.badge-img {
+    background: transparent;
 }
 
 .cert-card:hover .cert-img, .badge-card:hover .badge-img {

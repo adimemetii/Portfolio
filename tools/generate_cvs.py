@@ -50,8 +50,8 @@ PROJECTS = [
     {
         "title": "FinSightAI",
         "description": {
-            "en": "Python/Flask/MySQL/Power BI platform for cleaning and forecasting business data; delivered company-scoped analytics and exports.",
-            "sq": "Platformë financiare e fuqizuar nga AI për analiza të tregut dhe të dhënave financiare.",
+            "en": "Developed a Python/Flask/MySQL/Power BI platform to clean and forecast business data, delivering company-scoped analytics and exports.",
+            "sq": "Zhvillova një platformë Python/Flask/MySQL/Power BI për pastrimin dhe parashikimin e të dhënave të biznesit, me analiza dhe eksporte sipas kompanisë.",
         },
         "github": "https://github.com/adimemetii/finsightai",
         "live": "https://finsightai-3ea6.onrender.com/",
@@ -59,8 +59,8 @@ PROJECTS = [
     {
         "title": "MS Doors and Windows",
         "description": {
-            "en": "HTML/JavaScript/Netlify responsive corporate website for product presentation and user experience.",
-            "sq": "Faqe web korporative responsive me fokus në prezantimin e produkteve dhe UI/UX.",
+            "en": "Built a responsive HTML/JavaScript/Netlify corporate website to present architectural products with a performance-focused UI/UX.",
+            "sq": "Ndërtova një faqe web korporative responsive me HTML/JavaScript/Netlify për prezantimin e produkteve arkitekturore dhe UI/UX performuese.",
         },
         "github": "https://github.com/adimemetii/MS-DOORS-WINDOWS",
         "live": "https://msdoorsandwindows.netlify.app",
@@ -68,8 +68,8 @@ PROJECTS = [
     {
         "title": "BioPackKos",
         "description": {
-            "en": "HTML/JavaScript/Netlify corporate site with an e-commerce catalog for eco-friendly packaging solutions.",
-            "sq": "Prezencë moderne web që promovon zgjidhje ekologjike për paketim.",
+            "en": "Implemented a responsive HTML/JavaScript/Netlify corporate site and e-commerce catalog to promote eco-friendly packaging solutions.",
+            "sq": "Implementova një faqe korporative responsive dhe katalog e-commerce me HTML/JavaScript/Netlify për promovimin e zgjidhjeve ekologjike të paketimit.",
         },
         "github": "https://github.com/adimemetii/BioPackKos",
         "live": "https://biopackkos.com",
@@ -77,8 +77,8 @@ PROJECTS = [
     {
         "title": "CryptoVision",
         "description": {
-            "en": "Python/Flask/MySQL/Pandas/Plotly workspace for cleaning data, interactive visualization, and time-aware forecasting.",
-            "sq": "Platformë analitike e kriptomonedhave e fuqizuar nga AI, që përdor machine learning për parashikimin e trendeve të tregut dhe lëvizjeve të çmimeve.",
+            "en": "Built Python/Flask/MySQL/Pandas/Plotly pipelines to clean data, visualize market patterns, and support time-aware forecasting.",
+            "sq": "Ndërtova pipeline-e Python/Flask/MySQL/Pandas/Plotly për pastrimin e të dhënave, vizualizimin e modeleve të tregut dhe parashikimin sipas kohës.",
         },
         "github": "https://github.com/adimemetii/cryptovision",
         "live": "https://cryptovision-235t.onrender.com",
@@ -86,8 +86,8 @@ PROJECTS = [
     {
         "title": "TEB-Banking-Financial-Analytics",
         "description": {
-            "en": "Python/Streamlit/Pandas/Plotly dashboard with 2,687 financial records; Random Forest improved held-out RMSE by 23.8% versus the mean baseline.",
-            "sq": "Dashboard interaktiv në Streamlit për performancën financiare të TEB Bank, me të dhëna të hapura nga UP Datasphere dhe analiza KPI/vizuale.",
+            "en": "Analyzed 2,687 financial records in a Python/Streamlit/Pandas/Plotly dashboard; Random Forest reduced held-out RMSE by 23.8% versus the mean baseline.",
+            "sq": "Analizova 2,687 regjistrime financiare në një dashboard Python/Streamlit/Pandas/Plotly; Random Forest uli RMSE në të dhënat e testimit me 23.8% krahasuar me bazën mesatare.",
         },
         "github": "https://github.com/adimemetii/TEB-Banking-Financial-Analytics-Dashboard",
         "live": "https://tebbanking.streamlit.app/",
@@ -96,8 +96,8 @@ PROJECTS = [
     {
         "title": "ChurnAI",
         "description": {
-            "en": "Python/XGBoost/Pandas churn workflow covering analysis, visualization, model evaluation, and interactive customer scoring.",
-            "sq": "Workflow me Python/XGBoost/Pandas për churn që përfshin analizë, vizualizim, vlerësim të modelit dhe vlerësim interaktiv të klientëve.",
+            "en": "Developed a Python/XGBoost/Pandas churn workflow for analysis, visualization, model evaluation, and interactive customer scoring.",
+            "sq": "Zhvillova një workflow Python/XGBoost/Pandas për churn, me analizë, vizualizim, vlerësim modeli dhe vlerësim interaktiv të klientëve.",
         },
         "github": "https://github.com/adimemetii/ChurnAI",
         "live": None,
@@ -105,8 +105,8 @@ PROJECTS = [
     {
         "title": "SafeCity-Analytics-Los-Angeles-Crime-Forecasting",
         "description": {
-            "en": "Python/XGBoost/Pandas crime analytics workflow for Los Angeles trends and monthly incident forecasts for the next 12 months.",
-            "sq": "Workflow me Python/XGBoost/Pandas për analizën e trendeve të krimit në Los Angeles dhe parashikimin mujor të incidenteve për 12 muaj.",
+            "en": "Analyzed Los Angeles crime trends with Python/XGBoost/Pandas and produced monthly incident forecasts for the next 12 months.",
+            "sq": "Analizova trendet e krimit në Los Angeles me Python/XGBoost/Pandas dhe prodhova parashikime mujore të incidenteve për 12 muajt e ardhshëm.",
         },
         "github": "https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting",
         "live": None,
@@ -119,15 +119,18 @@ CONTENT = {
         "subtitle": "DATA SCIENCE INTERN",
         "location": "Pristina, Kosovo  |  Data Science and Software Engineering",
         "profile_title": "PROFILE",
-        "profile": "Computer & Software Engineering student focused on Data Science, Machine Learning, and Generative AI. Completed practical training in Python, data analysis, ML modeling, and modern AI technologies, with a strong focus on practical and data-driven solutions. Since August 2026, I have been part of Tectigon Academy as a Data Science Intern.",
+        "profile": "Data Science Intern and Computer & Software Engineering student focused on data analytics, machine learning, and practical AI. Applies Python, SQL, Pandas, BI tools, and model evaluation to turn data into clear insights. Completed Databricks Analytics Fundamentals accreditation with hands-on projects.",
         "experience": "EXPERIENCE",
         "role": "DATA SCIENCE INTERN, TECTIGON ACADEMY | August 2026 - Present",
         "experience_bullets": [
-            "Practical work with Python, Pandas, SQL, and data analysis.",
-            "Application of Machine Learning concepts, data preparation, and model evaluation.",
-            "Use of Tableau and Microsoft Power BI for visualization and reporting.",
-            "Exploration of Generative AI, LLMs, RAG, and Responsible AI principles.",
-            "Received a professional reference from Tectigon Academy in recognition of my work and contribution during my internship.",
+            "Applied Python, Pandas, and SQL to prepare datasets and support practical data analysis.",
+            "Prepared data and evaluated machine learning models using regression, classification, and model assessment techniques.",
+            "Created visualizations and reports in Tableau and Microsoft Power BI to communicate analytical findings.",
+            "Explored Generative AI, LLMs, RAG, and Responsible AI principles through practical exercises.",
+        ],
+        "achievement_bullets": [
+            "Completed Databricks Analytics Fundamentals accreditation, studying how Lakehouse, Lakeflow, metric views, AI/BI Dashboards, and Genie connect to trusted insights; built hands-on projects.",
+            "Received a professional reference from Tectigon Academy in recognition of work and contribution during the internship.",
         ],
         "education": "EDUCATION",
         "university": "University of Prishtina - Faculty of Electrical and Computer Engineering (FIEK)",
@@ -138,6 +141,7 @@ CONTENT = {
         "certifications": "CERTIFICATIONS & TRAINING",
         "certification_items": [
             "Intermediate Machine Learning - Kaggle",
+            "Analytics Fundamentals - Databricks",
             "Generative AI Fundamentals - Databricks",
             "Introduction to Machine Learning - Kaggle",
             "Python & Data Science - Tectigon Academy",
@@ -148,13 +152,12 @@ CONTENT = {
         ],
         "skills": "TECHNICAL SKILLS",
         "skill_groups": [
-            ("Programming", "Python, SQL, Git, GitHub, Flask, FastAPI, VS Code"),
-            ("Data Science", "Pandas, NumPy, Scikit-Learn, Data Analysis, Data Management, Data Preparation"),
-            ("Machine Learning", "XGBoost, Gradient Boosting, Regression, Classification, Linear Regression, Decision Trees"),
-            ("Modeling", "Cross-Validation, Pipelines, Feature Engineering, Categorical Encoding, Model Evaluation"),
-            ("BI & Visualization", "Tableau, Microsoft Power BI, Excel"),
-            ("Data & Analytics", "Data Cleaning, Exploratory Data Analysis (EDA)"),
-            ("Generative AI", "LLM, RAG, AI Agents, Responsible AI"),
+            ("Languages", "Python, SQL"),
+            ("Tools", "Git, GitHub, VS Code, Excel"),
+            ("Platforms", "Flask, FastAPI, Streamlit, Tableau, Microsoft Power BI, MySQL"),
+            ("Libraries", "Pandas, NumPy, Scikit-Learn, XGBoost"),
+            ("Concepts", "Data Cleaning, Data Preparation, EDA, Regression, Classification, Feature Engineering, Model Evaluation"),
+            ("AI & Databricks", "LLM, RAG, AI Agents, Responsible AI, Lakehouse, Lakeflow, Metric Views, AI/BI Dashboards, Genie"),
         ],
         "portfolio_links": "PORTFOLIO LINKS",
         "data_source": "Data source: UP Datasphere",
@@ -162,21 +165,24 @@ CONTENT = {
         "languages": "LANGUAGES",
         "core": "CORE STRENGTHS",
         "language_items": [("Albanian", "Native / Excellent proficiency"), ("English", "Fluent / Excellent proficiency")],
-        "core_items": ["Python", "SQL", "Pandas", "ML", "Power BI", "Tableau", "Git", "Excel", "LLM / RAG"],
+        "core_items": ["Python", "SQL", "Pandas", "ML", "Power BI", "Tableau", "Databricks", "LLM / RAG"],
         "footer": "Adi Memeti  |  DATA SCIENCE INTERN",
     },
     "sq": {
         "subtitle": "PRAKTIKANT I DATA SCIENCE",
         "location": "Prishtinë, Kosovë  |  Data Science dhe Inxhinieri Softuerike",
         "profile_title": "PROFILI",
-        "profile": "Student i Inxhinierisë Kompjuterike dhe Softuerike me fokus në Data Science, Machine Learning dhe Generative AI. Kam përfunduar trajnime praktike në Python, analizë të të dhënave, modelim ML dhe teknologji moderne të AI, me fokus të fortë në zgjidhje praktike dhe të bazuara në të dhëna. Nga gushti 2026 jam pjesë e Tectigon Academy si Data Science Intern.",
+        "profile": "Praktikant i Data Science dhe student i Inxhinierisë Kompjuterike dhe Softuerike, i fokusuar në analitikë, machine learning dhe AI. Përdor Python, SQL, Pandas, mjete BI dhe vlerësim modelesh për të kthyer të dhënat në njohuri. Përfundova akreditimin Databricks Analytics Fundamentals me projekte praktike.",
         "experience": "PËRVOJA",
         "role": "DATA SCIENCE INTERN, TECTIGON ACADEMY | Gusht 2026 - Tani",
         "experience_bullets": [
-            "Punë praktike me Python, Pandas, SQL dhe analizë të të dhënave.",
-            "Aplikim i koncepteve të Machine Learning, përgatitjes së të dhënave dhe vlerësimit të modeleve.",
-            "Përdorim i Tableau dhe Microsoft Power BI për vizualizim dhe raportim.",
-            "Eksplorim i Generative AI, LLM-ve, RAG dhe parimeve të Responsible AI.",
+            "Aplikova Python, Pandas dhe SQL për përgatitjen e dataset-eve dhe analizën praktike të të dhënave.",
+            "Përgatita të dhënat dhe vlerësova modele machine learning duke përdorur regresion, klasifikim dhe teknika të vlerësimit.",
+            "Krijova vizualizime dhe raporte në Tableau dhe Microsoft Power BI për të komunikuar gjetjet analitike.",
+            "Eksplorova Generative AI, LLM, RAG dhe parimet e Responsible AI përmes ushtrimeve praktike.",
+        ],
+        "achievement_bullets": [
+            "Përfundova akreditimin Databricks Analytics Fundamentals, duke studiuar lidhjen e Lakehouse, Lakeflow, metric views, AI/BI Dashboards dhe Genie me njohuri të besueshme; ndërtova projekte praktike.",
             "Mora një referencë profesionale nga Tectigon Academy në njohje të punës dhe kontributit tim gjatë internshipit.",
         ],
         "education": "ARSIMI",
@@ -188,6 +194,7 @@ CONTENT = {
         "certifications": "CERTIFIKIME & TRAJNIME",
         "certification_items": [
             "Intermediate Machine Learning - Kaggle",
+            "Analytics Fundamentals - Databricks",
             "Generative AI Fundamentals - Databricks",
             "Introduction to Machine Learning - Kaggle",
             "Python & Data Science - Tectigon Academy",
@@ -198,13 +205,12 @@ CONTENT = {
         ],
         "skills": "AFTËSITË TEKNIKE",
         "skill_groups": [
-            ("Programim", "Python, SQL, Git, GitHub, Flask, FastAPI, VS Code"),
-            ("Shkencë e të Dhënave", "Pandas, NumPy, Scikit-Learn, Data Analysis, Data Management, Data Preparation"),
-            ("Machine Learning", "XGBoost, Gradient Boosting, Regression, Classification, Linear Regression, Decision Trees"),
-            ("Modelim", "Cross-Validation, Pipelines, Feature Engineering, Categorical Encoding, Model Evaluation"),
-            ("BI & Vizualizim", "Tableau, Microsoft Power BI, Excel"),
-            ("Të Dhëna & Analitikë", "Data Cleaning, Analiza Eksploruese e të Dhënave (EDA)"),
-            ("AI Gjenerative", "LLM, RAG, AI Agents, Responsible AI"),
+            ("Gjuhë", "Python, SQL"),
+            ("Mjete", "Git, GitHub, VS Code, Excel"),
+            ("Platforma", "Flask, FastAPI, Streamlit, Tableau, Microsoft Power BI, MySQL"),
+            ("Biblioteka", "Pandas, NumPy, Scikit-Learn, XGBoost"),
+            ("Koncepte", "Data Cleaning, Data Preparation, EDA, Regression, Classification, Feature Engineering, Model Evaluation"),
+            ("AI & Databricks", "LLM, RAG, AI Agents, Responsible AI, Lakehouse, Lakeflow, Metric Views, AI/BI Dashboards, Genie"),
         ],
         "portfolio_links": "LIDHJET E PORTFOLIOS",
         "data_source": "Burimi i të dhënave: UP Datasphere",
@@ -212,7 +218,7 @@ CONTENT = {
         "languages": "GJUHËT",
         "core": "PIKAT KRYESORE",
         "language_items": [("Shqip", "Gjuhë amtare / Njohuri të shkëlqyera"), ("Anglisht", "Rrjedhshëm / Njohuri të shkëlqyera")],
-        "core_items": ["Python", "SQL", "Pandas", "ML", "Power BI", "Tableau", "Git", "Excel", "LLM / RAG"],
+        "core_items": ["Python", "SQL", "Pandas", "ML", "Power BI", "Tableau", "Databricks", "LLM / RAG"],
         "footer": "Adi Memeti  |  PRAKTIKANT I DATA SCIENCE",
     },
 }
@@ -254,6 +260,16 @@ def draw_section(c: canvas.Canvas, title: str, y_top: float) -> float:
     c.setLineWidth(0.8)
     c.line(CONTENT_X, PAGE_H - y_top - 20, CONTENT_RIGHT, PAGE_H - y_top - 20)
     return y_top + 30
+
+
+def draw_section_box(c: canvas.Canvas, title: str, x: float, right: float, y_top: float, *, size: float = 9.3) -> float:
+    c.setFont(BOLD, size)
+    c.setFillColor(BLUE)
+    c.drawString(x, PAGE_H - y_top - size, title)
+    c.setStrokeColor(BLUE)
+    c.setLineWidth(0.65)
+    c.line(x, PAGE_H - y_top - size - 7, right, PAGE_H - y_top - size - 7)
+    return y_top + size + 17
 
 
 def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
@@ -381,29 +397,54 @@ def draw_projects(c: canvas.Canvas, data: dict[str, object], y_top: float) -> fl
 def draw_page_one(c: canvas.Canvas, data: dict[str, object]) -> None:
     draw_sidebar(c, data)
     y = draw_header(c, data)
-    y = draw_section(c, str(data["profile_title"]), y)
-    y = draw_lines(c, str(data["profile"]), CONTENT_X, y, CONTENT_W, size=8.45, leading=11.4) + 8
-    y = draw_section(c, str(data["experience"]), y)
-    c.setFont(BOLD, 8.45)
-    c.setFillColor(BODY)
-    c.drawString(CONTENT_X, PAGE_H - y - 8.45, str(data["role"]))
-    y += 17
+    y = draw_section_box(c, str(data["profile_title"]), CONTENT_X, CONTENT_RIGHT, y, size=9.5)
+    y = draw_lines(c, str(data["profile"]), CONTENT_X, y, CONTENT_W, size=7.75, leading=10.1) + 8
+
+    column_gap = 17
+    left_width = 238
+    left_x = CONTENT_X
+    left_right = left_x + left_width
+    right_x = left_right + column_gap
+    right_width = CONTENT_RIGHT - right_x
+    left_y = y
+    right_y = y
+
+    left_y = draw_section_box(c, str(data["experience"]), left_x, left_right, left_y)
+    left_y = draw_lines(c, str(data["role"]), left_x, left_y, left_width, font=BOLD, size=7.35, leading=9.0) + 3
     for bullet in data["experience_bullets"]:
-        y = draw_lines(c, bullet, CONTENT_X, y, CONTENT_W, size=8.1, leading=11.5, bullet="-") + 3
-    y += 5
-    y = draw_section(c, str(data["education"]), y)
-    c.setFont(BOLD, 8.2)
-    c.setFillColor(BODY)
-    y = draw_lines(c, str(data["university"]), CONTENT_X, y, CONTENT_W, font=BOLD, size=8.2, leading=11.2)
-    y += 3
-    y = draw_lines(c, str(data["program"]), CONTENT_X, y, CONTENT_W, size=8.2, leading=11.2)
-    y += 3
-    c.setFont(BOLD, 8.0)
-    c.setFillColor(BLUE)
-    c.drawString(CONTENT_X, PAGE_H - y - 8, str(data["current"]))
-    y += 18
-    y = draw_lines(c, str(data["course"]), CONTENT_X, y, CONTENT_W, font=REGULAR, size=8.0, leading=11.2) + 7
-    draw_projects(c, data, y)
+        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=7.05, leading=8.8, bullet="-") + 1.5
+
+    left_y += 4
+    left_y = draw_section_box(c, str(data["education"]), left_x, left_right, left_y)
+    left_y = draw_lines(c, str(data["university"]), left_x, left_y, left_width, font=BOLD, size=7.1, leading=8.8)
+    left_y = draw_lines(c, str(data["program"]), left_x, left_y + 1, left_width, size=7.1, leading=8.8)
+    left_y = draw_lines(c, str(data["current"]), left_x, left_y + 1, left_width, font=BOLD, size=6.95, leading=8.4, color=BLUE)
+    left_y = draw_lines(c, str(data["course"]), left_x, left_y + 1, left_width, size=7.0, leading=8.6) + 3
+
+    left_y = draw_section_box(c, "ACHIEVEMENTS" if data["subtitle"].startswith("DATA") else "ARRITJET", left_x, left_right, left_y, size=9.1)
+    for bullet in data["achievement_bullets"]:
+        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=6.95, leading=8.5, bullet="-") + 1.5
+
+    left_y += 3
+    left_y = draw_section_box(c, str(data["projects"]), left_x, left_right, left_y, size=9.1)
+    language = "en" if data["subtitle"].startswith("DATA") else "sq"
+    for project in PROJECTS:
+        project_line = f'{project["title"]}: {project["description"][language]}'
+        left_y = draw_lines(c, project_line, left_x, left_y, left_width, size=6.6, leading=8.0, bullet="-") + 1
+
+    right_y = draw_section_box(c, str(data["skills"]), right_x, CONTENT_RIGHT, right_y)
+    for title, items in data["skill_groups"]:
+        c.setFont(BOLD, 6.95)
+        c.setFillColor(BODY)
+        c.drawString(right_x, PAGE_H - right_y - 6.95, title)
+        right_y += 10
+        right_y = draw_lines(c, items, right_x, right_y, right_width, size=6.25, leading=7.5) + 3
+
+    right_y += 3
+    right_y = draw_section_box(c, str(data["certifications"]), right_x, CONTENT_RIGHT, right_y, size=8.7)
+    for item in data["certification_items"]:
+        right_y = draw_lines(c, item, right_x, right_y, right_width, size=6.2, leading=7.5, bullet="-") + 0.8
+
     draw_footer(c, data)
 
 
@@ -463,8 +504,6 @@ def build_pdf(language: str, output_path: Path) -> None:
     pdf.setTitle("Adi Memeti - English CV" if language == "en" else "Adi Memeti - CV Shqip")
     pdf.setAuthor("Adi Memeti")
     draw_page_one(pdf, data)
-    pdf.showPage()
-    draw_page_two(pdf, data)
     pdf.save()
 
 

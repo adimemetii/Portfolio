@@ -61,7 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
             name: { en: 'Generative AI Fundamentals', sq: 'Bazat e AI Gjenerative', zh: '生成式人工智能基础' },
             issuer: { en: 'Databricks', sq: 'Databricks', zh: 'Databricks' },
             link: 'https://credentials.databricks.com/33447a19-1008-467a-a568-5404fb36cdb1',
-            img: 'assets/images/badgegenai.png'
+            img: 'assets/images/badgegenai.png.png'
+        },
+        {
+            name: { en: 'Analytics Fundamentals', sq: 'Analytics Fundamentals', zh: 'Analytics Fundamentals' },
+            issuer: { en: 'Databricks', sq: 'Databricks', zh: 'Databricks' },
+            link: 'assets/docs/analyticsfundamentals.pdf',
+            img: 'assets/images/analytics-transparent.png'
         },
         {
             name: { en: 'Introduction to Data Science', sq: 'Hyrje në Shkencën e të Dhënave', zh: '数据科学入门' },
