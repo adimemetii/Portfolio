@@ -269,7 +269,7 @@ def draw_section_box(c: canvas.Canvas, title: str, x: float, right: float, y_top
     c.setStrokeColor(BLUE)
     c.setLineWidth(0.65)
     c.line(x, PAGE_H - y_top - size - 7, right, PAGE_H - y_top - size - 7)
-    return y_top + size + 17
+    return y_top + size + 30
 
 
 def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
@@ -410,40 +410,40 @@ def draw_page_one(c: canvas.Canvas, data: dict[str, object]) -> None:
     right_y = y
 
     left_y = draw_section_box(c, str(data["experience"]), left_x, left_right, left_y)
-    left_y = draw_lines(c, str(data["role"]), left_x, left_y, left_width, font=BOLD, size=7.35, leading=9.0) + 3
+    left_y = draw_lines(c, str(data["role"]), left_x, left_y, left_width, font=BOLD, size=7.35, leading=9.0) + 5
     for bullet in data["experience_bullets"]:
-        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=7.05, leading=8.8, bullet="-") + 1.5
+        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=7.05, leading=8.8, bullet="-") + 3.5
 
-    left_y += 4
+    left_y += 9
     left_y = draw_section_box(c, str(data["education"]), left_x, left_right, left_y)
     left_y = draw_lines(c, str(data["university"]), left_x, left_y, left_width, font=BOLD, size=7.1, leading=8.8)
-    left_y = draw_lines(c, str(data["program"]), left_x, left_y + 1, left_width, size=7.1, leading=8.8)
-    left_y = draw_lines(c, str(data["current"]), left_x, left_y + 1, left_width, font=BOLD, size=6.95, leading=8.4, color=BLUE)
-    left_y = draw_lines(c, str(data["course"]), left_x, left_y + 1, left_width, size=7.0, leading=8.6) + 3
+    left_y = draw_lines(c, str(data["program"]), left_x, left_y + 3.5, left_width, size=7.1, leading=8.8)
+    left_y = draw_lines(c, str(data["current"]), left_x, left_y + 3.5, left_width, font=BOLD, size=6.95, leading=8.4, color=BLUE)
+    left_y = draw_lines(c, str(data["course"]), left_x, left_y + 3.5, left_width, size=7.0, leading=8.6) + 7
 
     left_y = draw_section_box(c, "ACHIEVEMENTS" if data["subtitle"].startswith("DATA") else "ARRITJET", left_x, left_right, left_y, size=9.1)
     for bullet in data["achievement_bullets"]:
-        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=6.95, leading=8.5, bullet="-") + 1.5
+        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=6.95, leading=8.5, bullet="-") + 4
 
-    left_y += 3
+    left_y += 7
     left_y = draw_section_box(c, str(data["projects"]), left_x, left_right, left_y, size=9.1)
     language = "en" if data["subtitle"].startswith("DATA") else "sq"
     for project in PROJECTS:
         project_line = f'{project["title"]}: {project["description"][language]}'
-        left_y = draw_lines(c, project_line, left_x, left_y, left_width, size=6.6, leading=8.0, bullet="-") + 1
+        left_y = draw_lines(c, project_line, left_x, left_y, left_width, size=6.6, leading=8.0, bullet="-") + 4
 
     right_y = draw_section_box(c, str(data["skills"]), right_x, CONTENT_RIGHT, right_y)
     for title, items in data["skill_groups"]:
         c.setFont(BOLD, 6.95)
         c.setFillColor(BODY)
         c.drawString(right_x, PAGE_H - right_y - 6.95, title)
-        right_y += 10
-        right_y = draw_lines(c, items, right_x, right_y, right_width, size=6.25, leading=7.5) + 3
+        right_y += 15
+        right_y = draw_lines(c, items, right_x, right_y, right_width, size=6.25, leading=8.1) + 6
 
-    right_y += 3
+    right_y += 7
     right_y = draw_section_box(c, str(data["certifications"]), right_x, CONTENT_RIGHT, right_y, size=8.7)
     for item in data["certification_items"]:
-        right_y = draw_lines(c, item, right_x, right_y, right_width, size=6.2, leading=7.5, bullet="-") + 0.8
+        right_y = draw_lines(c, item, right_x, right_y, right_width, size=6.2, leading=8.1, bullet="-") + 2.5
 
     draw_footer(c, data)
 
