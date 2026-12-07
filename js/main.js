@@ -173,6 +173,18 @@ document.addEventListener('DOMContentLoaded', () => {
             tags: ['XGBoost', 'Python', 'Crime Analytics', 'Data Visualization', 'Forecasting'],
             github: 'https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting',
             icon: 'fa-shield-halved'
+        },
+        {
+            title: { en: 'VitiaConnect', sq: 'VitiaConnect', zh: 'VitiaConnect' },
+            desc: {
+                en: 'A civic technology platform for analyzing, tracking, and reporting issues submitted by citizens to the Municipality of Viti, helping improve transparency and follow-up on local problems.',
+                sq: 'Një platformë civic tech për analizimin, gjurmimin dhe raportimin e problemeve të raportuara nga qytetarët për Komunën e Vitisë, duke ndihmuar në transparencë dhe përcjelljen e çështjeve lokale.',
+                zh: '一个公民科技平台，用于分析、跟踪和报告维蒂市居民提交的问题，帮助提高透明度并跟进当地事务。'
+            },
+            tags: ['Civic Tech', 'Issue Tracking', 'Citizen Reporting', 'Data Analytics'],
+            github: 'https://github.com/adimemetii/vitiaconnect',
+            demo: 'https://vitiaconnect.onrender.com',
+            icon: 'fa-city'
         }
     ];
 
