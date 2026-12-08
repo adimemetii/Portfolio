@@ -112,7 +112,7 @@ PROJECTS = [
         "live": None,
     },
     {
-        "title": "VitiaConnect",
+        "title": "VitaConnect",
         "description": {
             "en": "Built a digital civic platform connecting citizens with the Municipality of Vitia; citizens can report issues with photos and locations, track progress, and communicate with administrators while officials manage reports and improve public services.",
             "sq": "Ndërtova një platformë digjitale civic tech që lidh qytetarët me Komunën e Vitisë; qytetarët raportojnë probleme me foto dhe lokacion, ndjekin progresin dhe komunikojnë me administratorët, ndërsa zyrtarët menaxhojnë raportet dhe përmirësojnë shërbimet publike.",
