@@ -177,11 +177,11 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'VitiaConnect', sq: 'VitiaConnect', zh: 'VitiaConnect' },
             desc: {
-                en: 'A civic technology platform for analyzing, tracking, and reporting issues submitted by citizens to the Municipality of Viti, helping improve transparency and follow-up on local problems.',
+                en: 'A digital civic platform connecting citizens with the Municipality of Vitia. Citizens can report local issues with photos and locations, track progress, and communicate with administrators, while officials manage reports, update statuses, analyze data, and improve public services.',
                 sq: 'Një platformë civic tech për analizimin, gjurmimin dhe raportimin e problemeve të raportuara nga qytetarët për Komunën e Vitisë, duke ndihmuar në transparencë dhe përcjelljen e çështjeve lokale.',
                 zh: '一个公民科技平台，用于分析、跟踪和报告维蒂市居民提交的问题，帮助提高透明度并跟进当地事务。'
             },
-            tags: ['Civic Tech', 'Issue Tracking', 'Citizen Reporting', 'Data Analytics'],
+            tags: ['Civic Tech', 'Citizen Reporting', 'Issue Tracking', 'Municipal Services', 'Data Analytics'],
             github: 'https://github.com/adimemetii/vitiaconnect',
             demo: 'https://vitiaconnect.onrender.com',
             icon: 'fa-city'

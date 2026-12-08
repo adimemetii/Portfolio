@@ -111,6 +111,15 @@ PROJECTS = [
         "github": "https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting",
         "live": None,
     },
+    {
+        "title": "VitiaConnect",
+        "description": {
+            "en": "Built a digital civic platform connecting citizens with the Municipality of Vitia; citizens can report issues with photos and locations, track progress, and communicate with administrators while officials manage reports and improve public services.",
+            "sq": "Ndërtova një platformë digjitale civic tech që lidh qytetarët me Komunën e Vitisë; qytetarët raportojnë probleme me foto dhe lokacion, ndjekin progresin dhe komunikojnë me administratorët, ndërsa zyrtarët menaxhojnë raportet dhe përmirësojnë shërbimet publike.",
+        },
+        "github": "https://github.com/adimemetii/vitiaconnect",
+        "live": "https://vitiaconnect.onrender.com",
+    },
 ]
 
 
