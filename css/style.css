@@ -601,6 +601,16 @@ ul {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 18px var(--primary-glow);
 }
 
+/* The CURRENT/Aktualisht badge gets a small, readable hover pulse. */
+.education-card:hover .education-status {
+    animation: current-status-pulse 1.15s ease-in-out infinite;
+}
+
+@keyframes current-status-pulse {
+    0%, 100% { opacity: 0.82; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-2px); }
+}
+
 .education-logo-wrap {
     position: relative;
     flex: 0 0 92px;
@@ -2651,7 +2661,8 @@ body.has-cookie-banner {
     }
 
     .ai-fab::before,
-    .chat-send.is-loading::after {
+    .chat-send.is-loading::after,
+    .education-card:hover .education-status {
         animation: none;
     }
 

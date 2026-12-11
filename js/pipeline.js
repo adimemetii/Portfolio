@@ -31,7 +31,7 @@
 
     function renderShell(shell, language) {
         const sectionSize = shell.dataset.pipelineSize || 'compact';
-        const data = window.pipelineData;
+        const data = window.pipelineData?.[shell.dataset.pipeline] || window.pipelineData?.home || window.pipelineData;
         const nodeText = data.nodes.map((node) => `${textFor(node.label, language)}: ${textFor(node.title, language)} — ${textFor(node.description, language)}`).join('. ');
         shell.innerHTML = `
             <div class="pipeline-layout pipeline-layout-${sectionSize}">
