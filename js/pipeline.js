@@ -31,10 +31,11 @@
 
     function renderShell(shell, language) {
         const sectionSize = shell.dataset.pipelineSize || 'compact';
+        const flow = shell.dataset.pipelineFlow || 'network';
         const data = window.pipelineData?.[shell.dataset.pipeline] || window.pipelineData?.home || window.pipelineData;
         const nodeText = data.nodes.map((node) => `${textFor(node.label, language)}: ${textFor(node.title, language)} — ${textFor(node.description, language)}`).join('. ');
         shell.innerHTML = `
-            <div class="pipeline-layout pipeline-layout-${sectionSize}">
+            <div class="pipeline-layout pipeline-layout-${sectionSize} pipeline-flow-${flow}">
                 <div class="pipeline-graph" role="img" aria-label="${escapeHtml(nodeText)}">
                     <svg class="pipeline-links" aria-hidden="true" preserveAspectRatio="none"></svg>
                     <div class="pipeline-nodes">${data.nodes.map((node) => nodeMarkup(node, language)).join('')}</div>
@@ -55,6 +56,16 @@
 
         const graph = shell.querySelector('.pipeline-graph');
         const links = shell.querySelector('.pipeline-links');
+        const isVerticalFlow = flow === 'vertical';
+        const connections = isVerticalFlow
+            ? data.nodes.slice(0, -1).map((node, index) => ({
+                id: `flow-${node.id}-${data.nodes[index + 1].id}`,
+                from: node.id,
+                to: data.nodes[index + 1].id,
+                kind: 'vertical',
+                speed: 0.00009
+            }))
+            : data.connections;
         const instance = {
             shell,
             graph,
@@ -137,11 +148,11 @@
             links.setAttribute('viewBox', `0 0 ${width} ${height}`);
             links.setAttribute('width', width);
             links.setAttribute('height', height);
-            links.innerHTML = '<defs><marker id="pipeline-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#70817d"></path></marker></defs>';
+            links.innerHTML = `<defs><marker id="pipeline-arrow-${flow}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 7 3.5 L 0 7 Z" fill="#70817d"></path></marker></defs>`;
             instance.particles.length = 0;
 
-            for (let index = 0; index < data.connections.length; index += 1) {
-                const connection = data.connections[index];
+            for (let index = 0; index < connections.length; index += 1) {
+                const connection = connections[index];
                 const fromNode = getNode(connection.from);
                 const toNode = getNode(connection.to);
                 if (!fromNode || !toNode) continue;
@@ -158,8 +169,8 @@
                 path.setAttribute('class', 'pipeline-link');
                 path.setAttribute('id', `pipeline-path-${connection.id}`);
                 path.setAttribute('d', pathData);
-                path.setAttribute('marker-end', 'url(#pipeline-arrow)');
-                if (connection.bidirectional) path.setAttribute('marker-start', 'url(#pipeline-arrow)');
+                path.setAttribute('marker-end', `url(#pipeline-arrow-${flow})`);
+                if (connection.bidirectional) path.setAttribute('marker-start', `url(#pipeline-arrow-${flow})`);
                 links.appendChild(path);
                 const length = path.getTotalLength();
                 path.style.strokeDasharray = `${length}`;
