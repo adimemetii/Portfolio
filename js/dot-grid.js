@@ -45,7 +45,6 @@
     let isHidden = document.hidden;
 
     const dotColor = hexToRgb(DOT_GRID_CONFIG.colors.dot);
-    const accentColor = hexToRgb(DOT_GRID_CONFIG.colors.accent);
 
     function hexToRgb(hex) {
         const value = hex.replace('#', '');
@@ -145,10 +144,6 @@
                             const influence = falloff * falloff * pointer.strength;
                             scale += influence * (DOT_GRID_CONFIG.pointerScale - 1);
                             opacity += influence * 0.55;
-                            const red = Math.round(dotColor.r + (accentColor.r - dotColor.r) * influence);
-                            const green = Math.round(dotColor.g + (accentColor.g - dotColor.g) * influence);
-                            const blue = Math.round(dotColor.b + (accentColor.b - dotColor.b) * influence);
-                            context.fillStyle = `rgb(${red}, ${green}, ${blue})`;
                         }
                     }
 
@@ -163,7 +158,6 @@
                             const rippleInfluence = (1 - difference / 30) * (1 - rippleAge / DOT_GRID_CONFIG.rippleDuration);
                             scale += rippleInfluence * 1.4;
                             opacity += rippleInfluence * 0.55;
-                            context.fillStyle = `rgb(${accentColor.r}, ${accentColor.g}, ${accentColor.b})`;
                         }
                     }
                 }
@@ -173,7 +167,6 @@
                 const alpha = Math.max(0.04, Math.min(0.95, opacity + shimmer));
                 context.globalAlpha = alpha;
                 context.fillRect(x - size / 2, y - size / 2, size, size);
-                context.fillStyle = `rgb(${dotColor.r}, ${dotColor.g}, ${dotColor.b})`;
             }
         }
         context.globalAlpha = 1;

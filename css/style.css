@@ -11,9 +11,6 @@
     --accent-2: #8b7fe8;
     --accent-3: #e0572a;
     --accent-4: #1f9d55;
-    --section-dot-color: rgba(139, 151, 163, 0.12);
-    --section-dot-spacing: 28px;
-
     /* Legacy aliases keep the existing portfolio components consistent. */
     --bg-deep: var(--bg);
     --bg-surface: var(--surface);
@@ -152,18 +149,6 @@ ul {
 .section {
     padding: 160px 0;
     position: relative;
-}
-
-.hero::after,
-.section::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: radial-gradient(circle, var(--section-dot-color) 1px, transparent 1px);
-    background-size: var(--section-dot-spacing) var(--section-dot-spacing);
-    opacity: 0.7;
 }
 
 .hero-container,
@@ -2019,12 +2004,7 @@ body {
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 18px;
-    background:
-        radial-gradient(circle at 100% 0%, rgba(34, 197, 139, 0.11), transparent 34%),
-        radial-gradient(circle at 0% 100%, rgba(139, 127, 232, 0.08), transparent 30%),
-        radial-gradient(circle, var(--section-dot-color) 1px, transparent 1px),
-        var(--panel);
-    background-size: auto, auto, var(--section-dot-spacing) var(--section-dot-spacing), auto;
+    background: var(--panel);
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
 }
 
@@ -2683,4 +2663,91 @@ body.has-cookie-banner {
     }
 
     .btn-primary:hover::after { opacity: 0; }
+}
+
+/* --- CONTINUOUS GLOBAL BACKGROUND --- */
+/* Keep the page as one continuous canvas while preserving the existing UI layers. */
+html,
+body {
+    background: var(--bg) !important;
+}
+
+.hero,
+.section,
+.bg-light,
+.footer {
+    background: transparent !important;
+    position: relative;
+    z-index: 1;
+}
+
+.dot-grid {
+    z-index: 0;
+}
+
+.bg-visuals {
+    z-index: -1;
+    opacity: 1;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(10, 36, 33, 0.3) 0%, rgba(7, 9, 12, 0) 58%),
+        linear-gradient(180deg, #070c11 0%, #07090c 100%);
+    animation: ambient-field-drift 32s ease-in-out infinite alternate;
+}
+
+.blob {
+    width: min(58vw, 720px);
+    height: min(58vw, 720px);
+    filter: blur(150px);
+    opacity: 0.12;
+    background: rgba(24, 135, 96, 0.52);
+    mix-blend-mode: screen;
+    animation: ambient-glow-drift 34s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+    top: -22%;
+    left: -18%;
+    background: rgba(24, 135, 96, 0.56);
+    animation-delay: -4s;
+}
+
+.blob-2 {
+    right: -20%;
+    bottom: -24%;
+    background: rgba(20, 112, 83, 0.4);
+    animation-delay: -17s;
+}
+
+.blob-3 {
+    top: 30%;
+    left: 36%;
+    background: rgba(42, 150, 106, 0.3);
+    opacity: 0.08;
+    animation-delay: -26s;
+}
+
+/* Keep the pipeline area as a component surface, without adding a second section-sized glow. */
+.pipeline-section::before {
+    display: none;
+}
+
+/* Let the same fixed grid remain visible through the pipeline surface. */
+.pipeline-shell {
+    background: rgba(18, 24, 32, 0.88);
+}
+
+.footer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+@keyframes ambient-field-drift {
+    0% { background-position: 50% 45%, 50% 0%; }
+    100% { background-position: 54% 50%, 50% 100%; }
+}
+
+@keyframes ambient-glow-drift {
+    0% { transform: translate3d(-2%, -2%, 0) scale(0.96); }
+    50% { transform: translate3d(3%, 3%, 0) scale(1.06); }
+    100% { transform: translate3d(-1%, 6%, 0) scale(1.02); }
 }
