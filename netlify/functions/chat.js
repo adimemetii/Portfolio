@@ -32,7 +32,12 @@ function cleanEnvValue(value) {
 }
 
 function getApiKey() {
-  return cleanEnvValue(process.env.ms_groq_api_key || process.env.MS_GROQ_API_KEY);
+  return cleanEnvValue(
+    process.env.ms_groq_api_key
+    || process.env.MS_GROQ_API_KEY
+    || process.env.groq_api_key
+    || process.env.GROQ_API_KEY
+  );
 }
 
 function tokenize(value) {
@@ -393,7 +398,7 @@ export default async function handler(request) {
   }
 
   const apiKey = getApiKey();
-  if (!apiKey) return errorResponse(500, 'configuration', timing, 'Missing ms_groq_api_key/MS_GROQ_API_KEY');
+  if (!apiKey) return errorResponse(500, 'configuration', timing, 'Missing groq_api_key/ms_groq_api_key environment variable');
 
   const promptStartedAt = performance.now();
   const systemPrompt = buildSystemPrompt(lang, question);
