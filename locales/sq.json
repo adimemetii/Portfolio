@@ -7,7 +7,8 @@
     "certifications": "Certifikimet",
     "badges": "Distinktivët",
     "cv": "CV",
-    "contact": "Kontakti"
+    "contact": "Kontakti",
+    "menu": "Hap ose mbyll navigimin"
   },
   "hero": {
     "title": "Adi Memeti",
@@ -110,6 +111,9 @@
     "send": "Dërgo mesazhin",
     "clear": "Pastro bisedën",
     "open": "Hap asistentin AI",
+    "stop": "Ndalo gjenerimin",
+    "retry": "Provo përsëri",
+    "close": "Mbyll asistentin AI",
     "greeting": "Përshëndetje! Pyet për punën, aftësitë, projektet ose përvojën e Adit."
   },
   "pipeline": {

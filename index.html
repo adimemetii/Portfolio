@@ -37,9 +37,9 @@
                     <option value="zh">中文</option>
                 </select>
             </div>
-            <div class="mobile-menu-toggle">
+            <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" data-i18n-aria-label="nav.menu">
                 <i class="fas fa-bars"></i>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -229,8 +229,9 @@
     </section>
 
     <div id="ai-assistant-container">
-        <button id="ai-assistant-toggle" class="ai-fab" aria-label="Open AI Assistant" data-i18n-aria-label="assistant.open">
-            <i class="fas fa-robot"></i>
+        <button id="ai-assistant-toggle" class="ai-fab" aria-label="Open AI Assistant" data-i18n-aria-label="assistant.open" data-tooltip="Open AI Assistant">
+            <i id="ai-assistant-icon" class="fas fa-robot ai-fab-icon" aria-hidden="true"></i>
+            <span class="ai-unread-dot" aria-hidden="true"></span>
         </button>
         <div id="ai-assistant-window" class="ai-window hidden">
             <div class="ai-window-header">
@@ -246,6 +247,10 @@
                 <input type="text" class="chat-input" id="chat-input" data-i18n-placeholder="assistant.placeholder" placeholder="Ask a question..." autocomplete="off">
                 <button class="chat-send" type="submit" id="chat-send-btn" aria-label="Send message" data-i18n-aria-label="assistant.send" disabled>
                     <i class="fas fa-paper-plane"></i>
+                </button>
+                <button class="chat-stop hidden" type="button" id="chat-stop-btn">
+                    <i class="fas fa-stop" aria-hidden="true"></i>
+                    <span data-i18n="assistant.stop">Stop generating</span>
                 </button>
             </form>
             <button id="clear-chat" class="ai-clear-btn" type="button" data-i18n="assistant.clear">Clear Chat</button>

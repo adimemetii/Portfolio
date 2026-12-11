@@ -222,6 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderBadges();
         window.renderPipelineSections?.(currentLang);
         updateChatbotLanguage();
+        syncChatToggle(!aiWindow?.classList.contains('hidden'));
         applyReveal();
     }
 
@@ -231,31 +232,138 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatInput = document.getElementById('chat-input');
     const clearChatButton = document.getElementById('clear-chat');
     const chatSendBtn = document.getElementById('chat-send-btn');
+    const chatStopBtn = document.getElementById('chat-stop-btn');
     const aiToggle = document.getElementById('ai-assistant-toggle');
+    const aiIcon = document.getElementById('ai-assistant-icon');
+    const aiUnreadDot = document.querySelector('.ai-unread-dot');
     const aiClose = document.getElementById('ai-assistant-close');
     const aiWindow = document.getElementById('ai-assistant-window');
 
     let conversationHistory = [];
     let chatRequestInProgress = false;
+    let activeAbortController = null;
+    let activeAbortReason = '';
+    let warmupPromise = null;
+    let hasWarmedChat = false;
+    const CHAT_ENDPOINT = '/.netlify/functions/chat';
+    const CHAT_TIMEOUT_MS = 21000;
 
-    // FAB Toggle functionality
-    aiToggle?.addEventListener('click', () => {
-        aiWindow?.classList.remove('hidden');
-        // Show welcome message if chat is empty
-        if (chatMessages && chatMessages.innerHTML === '') {
-            updateChatbotLanguage();
+    const chatUiText = {
+        en: {
+            open: 'Open AI Assistant', close: 'Close AI Assistant', stop: 'Stop generating', retry: 'Try again',
+            generating: 'Assistant is generating a response', stopped: 'Generation stopped.',
+            timeout: 'This is taking longer than expected. Please try again.',
+            rateLimit: 'The assistant is busy right now. Please try again in a moment.',
+            error: 'I’m unable to answer right now. Please try again in a moment.'
+        },
+        sq: {
+            open: 'Hap asistentin AI', close: 'Mbyll asistentin AI', stop: 'Ndalo gjenerimin', retry: 'Provo përsëri',
+            generating: 'Asistenti po gjeneron një përgjigje', stopped: 'Gjenerimi u ndal.',
+            timeout: 'Kjo po zgjat më shumë se zakonisht. Provo përsëri.',
+            rateLimit: 'Asistenti është i zënë tani. Provo përsëri pas pak.',
+            error: 'Nuk mund të përgjigjem tani. Provo përsëri pas pak.'
+        },
+        zh: {
+            open: '打开 AI 助手', close: '关闭 AI 助手', stop: '停止生成', retry: '再试一次',
+            generating: '助手正在生成回复', stopped: '生成已停止。',
+            timeout: '响应时间比预期长，请重试。',
+            rateLimit: '助手当前繁忙，请稍后再试。',
+            error: '暂时无法回答，请稍后再试。'
+        },
+        fr: {
+            open: 'Ouvrir l’assistant IA', close: 'Fermer l’assistant IA', stop: 'Arrêter la génération', retry: 'Réessayer',
+            generating: 'L’assistant génère une réponse', stopped: 'Génération arrêtée.',
+            timeout: 'La réponse prend plus de temps que prévu. Réessayez.',
+            rateLimit: 'L’assistant est occupé. Réessayez dans un instant.',
+            error: 'Impossible de répondre pour le moment. Réessayez dans un instant.'
+        },
+        de: {
+            open: 'KI-Assistent öffnen', close: 'KI-Assistent schließen', stop: 'Generierung stoppen', retry: 'Erneut versuchen',
+            generating: 'Der Assistent erstellt eine Antwort', stopped: 'Generierung gestoppt.',
+            timeout: 'Das dauert länger als erwartet. Bitte erneut versuchen.',
+            rateLimit: 'Der Assistent ist gerade ausgelastet. Bitte gleich noch einmal versuchen.',
+            error: 'Eine Antwort ist momentan nicht möglich. Bitte später erneut versuchen.'
         }
+    };
+
+    const getChatText = key => (chatUiText[currentLang] || chatUiText.en)[key] || chatUiText.en[key];
+
+    function syncChatToggle(isOpen) {
+        aiToggle?.classList.toggle('is-open', isOpen);
+        aiIcon?.classList.toggle('fa-robot', !isOpen);
+        aiIcon?.classList.toggle('fa-xmark', isOpen);
+        aiUnreadDot?.classList.toggle('hidden', isOpen);
+        if (aiToggle) {
+            aiToggle.setAttribute('aria-label', getChatText(isOpen ? 'close' : 'open'));
+            aiToggle.dataset.tooltip = getChatText(isOpen ? 'close' : 'open');
+        }
+        if (isOpen) syncChatViewport();
+    }
+
+    function syncChatViewport() {
+        if (!window.visualViewport) return;
+        document.documentElement.style.setProperty('--chat-viewport-height', `${Math.round(window.visualViewport.height)}px`);
+    }
+
+    function syncFloatingOffsets() {
+        const cookieBanner = document.querySelector('[data-cookie-banner], .cookie-banner, #cookie-banner');
+        const backToTop = document.querySelector('#back-to-top, .back-to-top');
+        const visible = element => element && !element.hidden && !element.classList.contains('hidden') && getComputedStyle(element).display !== 'none';
+        let offset = visible(cookieBanner) ? Math.min(96, cookieBanner.getBoundingClientRect().height + 12) : 0;
+        if (visible(backToTop)) offset = Math.max(offset, 0);
+        document.documentElement.style.setProperty('--chat-bottom-offset', `${Math.round(offset)}px`);
+        document.body.classList.toggle('cookie-banner-visible', Boolean(visible(cookieBanner)));
+    }
+
+    function warmupChat() {
+        if (hasWarmedChat || warmupPromise) return warmupPromise;
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 4000);
+        warmupPromise = fetch(CHAT_ENDPOINT, { method: 'GET', signal: controller.signal, cache: 'no-store' })
+            .catch(() => null)
+            .finally(() => {
+                window.clearTimeout(timeout);
+                hasWarmedChat = true;
+                warmupPromise = null;
+            });
+        return warmupPromise;
+    }
+
+    // FAB Toggle functionality. Warm the function before the visitor submits a question.
+    aiToggle?.addEventListener('click', () => {
+        const isOpen = !aiWindow?.classList.contains('hidden');
+        if (isOpen) {
+            aiWindow?.classList.add('hidden');
+            syncChatToggle(false);
+            return;
+        }
+        aiWindow?.classList.remove('hidden');
+        syncChatToggle(true);
+        warmupChat();
+        if (chatMessages && chatMessages.innerHTML === '') updateChatbotLanguage();
     });
 
     aiClose?.addEventListener('click', () => {
         aiWindow?.classList.add('hidden');
+        syncChatToggle(false);
     });
 
+    window.visualViewport?.addEventListener('resize', syncChatViewport);
+    window.visualViewport?.addEventListener('scroll', syncChatViewport);
+    syncFloatingOffsets();
+    new MutationObserver(syncFloatingOffsets).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+
+    function updateSendState() {
+        if (chatSendBtn) chatSendBtn.disabled = chatRequestInProgress || !chatInput?.value.trim();
+    }
+
     // Send button state
-    chatInput?.addEventListener('input', () => {
-        if (chatSendBtn) {
-            chatSendBtn.disabled = !chatInput.value.trim();
-        }
+    chatInput?.addEventListener('input', updateSendState);
+
+    chatStopBtn?.addEventListener('click', () => {
+        if (!chatRequestInProgress || !activeAbortController) return;
+        activeAbortReason = 'stop';
+        activeAbortController.abort();
     });
 
     const chatbotSuggestions = {
@@ -357,14 +465,176 @@ document.addEventListener('DOMContentLoaded', () => {
         message.className = `message ${role}`;
         if (role === 'typing') {
             message.classList.add('assistant');
-            message.setAttribute('aria-label', 'Assistant is generating a response');
+            message.setAttribute('aria-label', getChatText('generating'));
             message.innerHTML = '<span></span><span></span><span></span>';
         } else {
             message.textContent = text;
         }
         chatMessages.appendChild(message);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+        requestAnimationFrame(() => { chatMessages.scrollTop = chatMessages.scrollHeight; });
         return message;
+    }
+
+    function resetAssistantBubble(message) {
+        if (!message) return;
+        message.className = 'message typing assistant';
+        message.setAttribute('aria-label', getChatText('generating'));
+        message.innerHTML = '<span></span><span></span><span></span>';
+    }
+
+    function activateAssistantBubble(message) {
+        if (!message) return;
+        message.classList.remove('typing');
+        message.removeAttribute('aria-label');
+        message.textContent = '';
+    }
+
+    function isChatDebugEnabled() {
+        try {
+            return Boolean(window.__CHAT_DEBUG__ || window.localStorage?.getItem('chat-debug') === '1');
+        } catch {
+            return Boolean(window.__CHAT_DEBUG__);
+        }
+    }
+
+    function addErrorMessage(code, question) {
+        const message = addChatMessage('assistant', '');
+        message.classList.add('chat-error');
+        const copy = document.createElement('span');
+        copy.textContent = code === 'timeout'
+            ? getChatText('timeout')
+            : code === 'rate_limit'
+                ? getChatText('rateLimit')
+                : getChatText('error');
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'chat-retry';
+        retry.textContent = getChatText('retry');
+        retry.addEventListener('click', () => {
+            message.remove();
+            sendChatMessage(question, { retry: true });
+        });
+        message.append(copy, retry);
+        return message;
+    }
+
+    function formatAssistantReply(rawText, requestedSection, question) {
+        let replyText = String(rawText || '').trim();
+        const navMatch = replyText.match(/\[NAV:\s*(#[\w-]+)\]/);
+        if (navMatch?.[1]) navigateToSection(requestedSection || navMatch[1]);
+        if (navMatch || requestedSection) replyText = replyText.replace(/\[NAV:\s*#[\w-]+\]\s*/g, '');
+
+        if (isProjectQuestion(question) && !/\bChurnAI\b/i.test(replyText)) {
+            const churnAiNote = currentLang === 'sq'
+                ? 'Gjithashtu, një nga projektet e Adit është ChurnAI, një projekt për parashikimin e largimit të klientëve me XGBoost dhe Python.'
+                : currentLang === 'zh'
+                    ? '此外，Adi 的项目还包括 ChurnAI，这是一个使用 XGBoost 和 Python 进行客户流失预测的机器学习项目。'
+                    : 'ChurnAI is also one of Adi\'s projects: a customer-churn prediction project built with XGBoost, Python, and machine learning.';
+            replyText = `${replyText.trim()}\n\n${churnAiNote}`;
+        }
+        return replyText.trim();
+    }
+
+    async function requestChat({ messages, stream, signal, onToken }) {
+        const debug = isChatDebugEnabled();
+        const labelSuffix = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        const requestLabel = `chat-browser-to-function-${labelSuffix}`;
+        const firstTokenLabel = `chat-time-to-first-token-${labelSuffix}`;
+        if (debug) {
+            console.time(requestLabel);
+            if (stream) console.time(firstTokenLabel);
+        }
+
+        let response;
+        try {
+            response = await fetch(CHAT_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages, lang: currentLang, stream }),
+                signal
+            });
+            if (debug) console.timeEnd(requestLabel);
+        } catch (error) {
+            if (debug) console.timeEnd(requestLabel);
+            if (debug && stream) console.timeEnd(firstTokenLabel);
+            throw error;
+        }
+
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            const error = new Error(data.error || `AI service returned ${response.status}`);
+            error.code = data.errorCode || data.error;
+            throw error;
+        }
+
+        if (!stream || !response.body || !contentType.includes('text/event-stream')) {
+            const data = await response.json().catch(() => ({}));
+            if (!data.reply) {
+                const error = new Error(data.error || 'The AI returned an empty response.');
+                error.code = data.errorCode || 'empty';
+                throw error;
+            }
+            onToken?.(data.reply);
+            return data.reply;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let reply = '';
+        let sawFirstToken = false;
+        let streamError = '';
+
+        const consumeEvent = eventText => {
+            const dataLines = eventText.split(/\r?\n/)
+                .filter(line => line.startsWith('data:'))
+                .map(line => line.slice(5).trim());
+            if (!dataLines.length) return;
+            const data = dataLines.join('\n');
+            if (data === '[DONE]') return;
+            let parsed;
+            try { parsed = JSON.parse(data); } catch { return; }
+            if (parsed.error) {
+                streamError = parsed.error;
+                return;
+            }
+            if (parsed.token) {
+                if (!sawFirstToken) {
+                    sawFirstToken = true;
+                    if (debug) console.timeEnd(firstTokenLabel);
+                }
+                reply += parsed.token;
+                onToken?.(parsed.token);
+            }
+        };
+
+        try {
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
+                const events = buffer.split(/\r?\n\r?\n/);
+                buffer = events.pop() || '';
+                events.forEach(consumeEvent);
+            }
+            if (buffer) consumeEvent(buffer);
+        } finally {
+            reader.releaseLock();
+            if (debug && !sawFirstToken) console.timeEnd(firstTokenLabel);
+        }
+
+        if (streamError) {
+            const error = new Error(streamError);
+            error.code = streamError;
+            throw error;
+        }
+        if (!reply) {
+            const error = new Error('The AI returned an empty response.');
+            error.code = 'empty';
+            throw error;
+        }
+        return reply;
     }
 
     function updateChatbotLanguage() {
@@ -388,77 +658,95 @@ document.addEventListener('DOMContentLoaded', () => {
 
     clearChatButton?.addEventListener('click', updateChatbotLanguage);
 
-    async function sendChatMessage(text) {
-        const normalizedText = text.trim().slice(0, 1600);
+    async function sendChatMessage(text, { retry = false } = {}) {
+        const normalizedText = String(text || '').trim().slice(0, 1600);
         if (!normalizedText || chatRequestInProgress) return;
         const requestedSection = findNavigationTarget(normalizedText);
         if (requestedSection) navigateToSection(requestedSection);
         chatRequestInProgress = true;
+        activeAbortReason = '';
+        activeAbortController = new AbortController();
         chatMessages?.setAttribute('aria-busy', 'true');
-        if (chatSendBtn) chatSendBtn.disabled = true;
+        if (chatSendBtn) {
+            chatSendBtn.disabled = true;
+            chatSendBtn.classList.add('is-loading');
+        }
+        chatStopBtn?.classList.remove('hidden');
 
         // Hide suggestions after first message
         if (chatSuggestions) chatSuggestions.classList.add('hidden');
 
-        addChatMessage('user', normalizedText);
-        conversationHistory.push({ role: 'user', content: normalizedText });
+        if (!retry) {
+            addChatMessage('user', normalizedText);
+            conversationHistory.push({ role: 'user', content: normalizedText });
+        }
         if (chatInput) chatInput.value = '';
-        const typingMessage = addChatMessage('typing', '');
+        const assistantMessage = addChatMessage('typing', '');
+        const streamState = { hasToken: false };
+        const appendToken = token => {
+            if (!streamState.hasToken) {
+                streamState.hasToken = true;
+                activateAssistantBubble(assistantMessage);
+            }
+            assistantMessage.textContent += token;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+        const timeout = window.setTimeout(() => {
+            activeAbortReason = 'timeout';
+            activeAbortController?.abort();
+        }, CHAT_TIMEOUT_MS);
 
         try {
-            // Keep requests small so the assistant stays responsive and focused.
             const slicedHistory = conversationHistory.slice(-6);
-
-            const response = await fetch('/.netlify/functions/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ messages: slicedHistory, lang: currentLang })
-            });
-            const responseText = await response.text();
-            let data = {};
-            try { data = JSON.parse(responseText); } catch { /* Keep the raw response below. */ }
-            typingMessage?.remove();
-            if (!response.ok) throw new Error(data.error || responseText || `AI service returned ${response.status}`);
-            if (!data.reply) throw new Error('The AI returned an empty response.');
-
-            let replyText = data.reply;
-            // Handle Navigation tags: [NAV: #section]
-            const navMatch = replyText.match(/\[NAV: (#[\w-]+)\]/);
-            if (navMatch && navMatch[1]) {
-                navigateToSection(requestedSection || navMatch[1]);
-                // Clean the tag from the visible text
-                replyText = replyText.replace(/\[NAV: #\w+\]\s*/, '');
-            }
-            if (requestedSection) replyText = replyText.replace(/\[NAV: #[\w-]+\]\s*/, '');
-
-            // Keep the key project visible even if the model summarizes the
-            // list too aggressively. ChurnAI is a featured project and should
-            // always be discoverable from a project question.
-            if (isProjectQuestion(normalizedText) && !/\bChurnAI\b/i.test(replyText)) {
-                const churnAiNote = currentLang === 'sq'
-                    ? ' Gjithashtu, një nga projektet e Adi është ChurnAI, një projekt për parashikimin e largimit të klientëve me XGBoost dhe Python.'
-                    : currentLang === 'zh'
-                        ? ' 另外，Adi 的项目还包括 ChurnAI，这是一个使用 XGBoost 和 Python 进行客户流失预测的机器学习项目。'
-                        : ' ChurnAI is also one of Adi\'s projects: a customer-churn prediction project built with XGBoost, Python, and machine learning.';
-                replyText = `${replyText.trim()}\n\n${churnAiNote}`;
+            let rawReply;
+            try {
+                rawReply = await requestChat({
+                    messages: slicedHistory,
+                    stream: true,
+                    signal: activeAbortController.signal,
+                    onToken: appendToken
+                });
+            } catch (streamError) {
+                if (activeAbortReason) throw streamError;
+                resetAssistantBubble(assistantMessage);
+                streamState.hasToken = false;
+                rawReply = await requestChat({
+                    messages: slicedHistory,
+                    stream: false,
+                    signal: activeAbortController.signal,
+                    onToken: appendToken
+                });
             }
 
-            addChatMessage('assistant', replyText);
-            conversationHistory.push({ role: 'assistant', content: data.reply });
+            const replyText = formatAssistantReply(rawReply, requestedSection, normalizedText);
+
+            assistantMessage.classList.remove('typing');
+            assistantMessage.textContent = replyText || getChatText('error');
+            conversationHistory.push({ role: 'assistant', content: rawReply });
         } catch (error) {
-            typingMessage?.remove();
-            addChatMessage('assistant', 'I’m unable to answer right now. Please try again in a moment.');
-            console.error('AI Error:', error);
+            assistantMessage.classList.remove('typing');
+            if (activeAbortReason === 'stop') {
+                if (!streamState.hasToken) assistantMessage.textContent = getChatText('stopped');
+            } else {
+                assistantMessage.remove();
+                addErrorMessage(activeAbortReason || error.code || 'error', normalizedText);
+                console.error('AI Error:', error);
+            }
         } finally {
+            window.clearTimeout(timeout);
             chatRequestInProgress = false;
+            activeAbortController = null;
+            activeAbortReason = '';
             chatMessages?.setAttribute('aria-busy', 'false');
-            if (chatSendBtn) chatSendBtn.disabled = !(chatInput?.value.trim());
+            chatStopBtn?.classList.add('hidden');
+            chatSendBtn?.classList.remove('is-loading');
+            updateSendState();
         }
     }
 
     chatForm?.addEventListener('submit', event => {
         event.preventDefault();
-        sendChatMessage(chatInput.value);
+        sendChatMessage(chatInput?.value || '');
     });
 
     function renderSkills() {

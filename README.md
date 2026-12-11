@@ -12,6 +12,7 @@ A multilingual static portfolio for Adi Memeti, focused on data science, AI, sof
 - `js/pipeline.js` — reusable pipeline renderer, SVG connectors, particles, and counters
 - `locales/` — English, Albanian, and Chinese translations
 - `netlify/functions/chat.js` — server-side chatbot function
+- `netlify/functions/chat-data.json` — compact cached summary and precomputed search chunks used by the chatbot
 - `assets/` — images, documents, and downloadable CVs
 
 ## Run locally
@@ -22,7 +23,9 @@ Serve the project root over HTTP so locale JSON and the Netlify function paths b
 npx --yes http-server . -p 4173
 ```
 
-Then open `http://127.0.0.1:4173/`. The chatbot requires the Netlify function runtime and a server-side `GROQ_API_KEY` or existing `groq_api_key`; never put that value in client-side files.
+Then open `http://127.0.0.1:4173/`. The chatbot requires the Netlify function runtime and the server-only `ms_groq_api_key` variable (with `MS_GROQ_API_KEY` accepted as a fallback); never put that value in client-side files.
+
+Chat tuning is environment-driven: `MS_GROQ_MODEL` selects the fast model (default `llama-3.1-8b-instant`), `MS_GROQ_QUALITY_MODEL` selects the long-question model (default `llama-3.3-70b-versatile`), `MS_GROQ_MAX_TOKENS` controls the response cap (default `400`), `MS_CHAT_HISTORY_LENGTH` controls retained messages (default `6`), and `MS_CHAT_CACHE_TTL_MS` controls the in-memory cache (default five minutes). Set `MS_CHAT_DEBUG=1` to enable the temporary browser console timing logs, `Server-Timing` headers, and function timing logs; leave it unset in production.
 
 ## Edit the pipeline
 

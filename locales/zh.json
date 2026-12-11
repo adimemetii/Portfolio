@@ -7,7 +7,8 @@
     "certifications": "证书",
     "badges": "徽章",
     "cv": "简历",
-    "contact": "联系我"
+    "contact": "联系我",
+    "menu": "切换导航"
   },
   "hero": {
     "title": "Adi Memeti",
@@ -110,6 +111,9 @@
     "send": "发送消息",
     "clear": "清除对话",
     "open": "打开 AI 助手",
+    "stop": "停止生成",
+    "retry": "再试一次",
+    "close": "关闭 AI 助手",
     "greeting": "你好！欢迎询问 Adi 的工作、技能、项目或经历。"
   },
   "pipeline": {

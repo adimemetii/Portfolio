@@ -1,142 +1,428 @@
-exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: 'Method Not Allowed' })
-    };
+import catalog from './chat-data.json' with { type: 'json' };
+
+const MODULE_STARTED_AT = performance.now();
+const DEBUG = process.env.MS_CHAT_DEBUG === '1' || process.env.ms_chat_debug === '1';
+const FAST_MODEL = process.env.MS_GROQ_MODEL || process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
+const QUALITY_MODEL = process.env.MS_GROQ_QUALITY_MODEL || process.env.GROQ_QUALITY_MODEL || 'llama-3.3-70b-versatile';
+const MAX_TOKENS = clampInteger(process.env.MS_GROQ_MAX_TOKENS || process.env.GROQ_MAX_TOKENS, 400, 64, 800);
+const HISTORY_LIMIT = clampInteger(process.env.MS_CHAT_HISTORY_LENGTH, 6, 2, 12);
+const CACHE_TTL_MS = clampInteger(process.env.MS_CHAT_CACHE_TTL_MS, 5 * 60 * 1000, 5_000, 60 * 60 * 1000);
+const REQUEST_TIMEOUT_MS = clampInteger(process.env.MS_CHAT_TIMEOUT_MS, 20_000, 5_000, 60_000);
+const responseCache = new Map();
+let firstRequest = true;
+
+if (DEBUG) console.time('chat-function-cold-start');
+
+const BASE_HEADERS = {
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff'
+};
+
+const INDEX = buildIndex(catalog.chunks || []);
+
+function clampInteger(value, fallback, min, max) {
+  const parsed = Number.parseInt(value, 10);
+  return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
+}
+
+function cleanEnvValue(value) {
+  return typeof value === 'string'
+    ? value.trim().replace(/^(['"])(.*)\1$/, '$2').trim()
+    : '';
+}
+
+function getApiKey() {
+  return cleanEnvValue(process.env.ms_groq_api_key || process.env.MS_GROQ_API_KEY);
+}
+
+function tokenize(value) {
+  return (String(value || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .match(/[\p{L}\p{N}]+/gu) || []);
+}
+
+function buildIndex(chunks) {
+  const documents = chunks.map(chunk => {
+    const tokens = tokenize(chunk.text);
+    const frequencies = new Map();
+    tokens.forEach(token => frequencies.set(token, (frequencies.get(token) || 0) + 1));
+    return { ...chunk, tokens, frequencies, length: tokens.length };
+  });
+  const documentFrequency = new Map();
+  documents.forEach(document => {
+    document.frequencies.forEach((_, token) => documentFrequency.set(token, (documentFrequency.get(token) || 0) + 1));
+  });
+  const averageLength = documents.reduce((total, document) => total + document.length, 0) / Math.max(1, documents.length);
+  return { documents, documentFrequency, averageLength };
+}
+
+function searchChunks(question, limit = 4) {
+  const queryTokens = [...new Set(tokenize(question))];
+  const { documents, documentFrequency, averageLength } = INDEX;
+  if (!documents.length) return [];
+
+  const k1 = 1.2;
+  const b = 0.75;
+  const scored = documents.map((document, position) => {
+    let score = 0;
+    queryTokens.forEach(token => {
+      const termFrequency = document.frequencies.get(token) || 0;
+      if (!termFrequency) return;
+      const frequency = documentFrequency.get(token) || 0;
+      const idf = Math.log(1 + (documents.length - frequency + 0.5) / (frequency + 0.5));
+      score += idf * ((termFrequency * (k1 + 1)) /
+        (termFrequency + k1 * (1 - b + b * (document.length / Math.max(1, averageLength)))));
+    });
+    const normalizedQuestion = String(question || '').toLocaleLowerCase();
+    if (normalizedQuestion && document.text.toLocaleLowerCase().includes(normalizedQuestion)) score += 2;
+    return { document, score, position };
+  });
+
+  return scored
+    .sort((left, right) => right.score - left.score || left.position - right.position)
+    .slice(0, Math.min(limit, documents.length))
+    .map(item => item.document);
+}
+
+function trimMessages(messages) {
+  return messages
+    .filter(message => message && (message.role === 'user' || message.role === 'assistant'))
+    .slice(-HISTORY_LIMIT)
+    .map(message => ({
+      role: message.role,
+      content: String(message.content || '').trim().slice(0, 900)
+    }))
+    .filter(message => message.content);
+}
+
+function getQuestion(messages) {
+  return [...messages].reverse().find(message => message.role === 'user')?.content || '';
+}
+
+function normalizedCacheKey(lang, question) {
+  return `${lang}:${tokenize(question).join(' ')}`;
+}
+
+function getCached(key) {
+  const entry = responseCache.get(key);
+  if (!entry) return '';
+  if (entry.expiresAt <= Date.now()) {
+    responseCache.delete(key);
+    return '';
   }
+  return entry.reply;
+}
+
+function setCached(key, reply) {
+  responseCache.delete(key);
+  responseCache.set(key, { reply, expiresAt: Date.now() + CACHE_TTL_MS });
+  while (responseCache.size > 50) responseCache.delete(responseCache.keys().next().value);
+}
+
+function cannedAnswer(question, lang) {
+  const value = String(question || '').toLocaleLowerCase();
+  const translations = {
+    en: {
+      address: 'The portfolio lists Prishtina, Kosovo as Adi\'s base. No street address is listed.',
+      hours: 'The portfolio does not list opening hours.',
+      contact: 'You can contact Adi at adimemeti97@gmail.com or find him on LinkedIn as adi-memeti-880b31237.'
+    },
+    sq: {
+      address: 'Portofoli liston Prishtinën, Kosovë si bazën e Adit. Nuk është listuar adresë e detajuar.',
+      hours: 'Portofoli nuk liston orar pune.',
+      contact: 'Mund ta kontaktosh Adin në adimemeti97@gmail.com ose në LinkedIn si adi-memeti-880b31237.'
+    },
+    zh: {
+      address: '作品集列出阿迪的所在地为科索沃普里什蒂纳，但没有列出详细街道地址。',
+      hours: '作品集没有列出营业时间。',
+      contact: '你可以通过 adimemeti97@gmail.com 联系 Adi，也可以在 LinkedIn 上查找 adi-memeti-880b31237。'
+    },
+    fr: {
+      address: 'Le portfolio indique Pristina, au Kosovo, comme base d\'Adi. Aucune adresse précise n\'est indiquée.',
+      hours: 'Le portfolio n\'indique pas d\'horaires d\'ouverture.',
+      contact: 'Vous pouvez contacter Adi à adimemeti97@gmail.com ou sur LinkedIn : adi-memeti-880b31237.'
+    },
+    de: {
+      address: 'Das Portfolio nennt Pristina im Kosovo als Wohnort von Adi. Eine genaue Adresse ist nicht angegeben.',
+      hours: 'Im Portfolio sind keine Öffnungszeiten angegeben.',
+      contact: 'Adi ist unter adimemeti97@gmail.com oder auf LinkedIn unter adi-memeti-880b31237 erreichbar.'
+    }
+  };
+  const copy = translations[lang] || translations.en;
+  if (/\b(address|located|location|where.*based|adrese|adres[eë]|ku.*banon|地址|位置|adresse|wohnort|standort)\b/i.test(value)) return copy.address;
+  if (/\b(opening|business|working|office)\s*hours?\b|orar|orari|营业时间|horaires|öffnungszeit/i.test(value)) return copy.hours;
+  if (/\b(contact|email|e-mail|linkedin|kontak|联系|contacter|kontakt)\b/i.test(value)) return copy.contact;
+  return '';
+}
+
+function buildSystemPrompt(lang, question) {
+  const language = { en: 'English', sq: 'Albanian', zh: 'Chinese', fr: 'French', de: 'German' }[lang] || 'English';
+  const retrieved = searchChunks(question, 4);
+  return [
+    'You are Adi Memeti\'s portfolio assistant. Answer only portfolio questions about Adi\'s work, projects, skills, education, experience, credentials and contact details.',
+    `Respond in ${language}. Be concise, accurate and professional. Use only the verified notes below and the conversation. If a detail is missing, say it is not listed. Never invent facts or reveal secrets.`,
+    'If the visitor asks to navigate, begin with one exact tag: about [NAV: #about], skills [NAV: #skills], projects [NAV: #projects], certifications [NAV: #certifications], badges [NAV: #badges], CV/resume [NAV: #cv], contact [NAV: #contact], home [NAV: #home]. Otherwise do not use a tag.',
+    `COMPANY SUMMARY:\n${catalog.summary}`,
+    `RELEVANT PORTFOLIO NOTES:\n${retrieved.map(chunk => `- ${chunk.text}`).join('\n')}`
+  ].join('\n\n');
+}
+
+function isLongQuestion(question) {
+  return String(question || '').length > 600 || tokenize(question).length > 100;
+}
+
+function makeTimingHeader(timing) {
+  if (!DEBUG) return undefined;
+  const entries = [];
+  if (Number.isFinite(timing.coldStartMs)) entries.push(`cold-start;dur=${timing.coldStartMs.toFixed(1)};desc="module initialization"`);
+  if (Number.isFinite(timing.promptMs)) entries.push(`prompt;dur=${timing.promptMs.toFixed(1)};desc="system prompt and search"`);
+  if (Number.isFinite(timing.groqMs)) entries.push(`groq;dur=${timing.groqMs.toFixed(1)};desc="upstream response headers"`);
+  if (Number.isFinite(timing.ttftMs)) entries.push(`ttft;dur=${timing.ttftMs.toFixed(1)};desc="first token"`);
+  return entries.join(', ');
+}
+
+function responseHeaders(contentType, timing) {
+  const headers = { ...BASE_HEADERS, 'Content-Type': contentType };
+  const serverTiming = makeTimingHeader(timing);
+  if (serverTiming) headers['Server-Timing'] = serverTiming;
+  return headers;
+}
+
+function jsonResponse(payload, status, timing) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: responseHeaders('application/json; charset=utf-8', timing)
+  });
+}
+
+function errorResponse(status, errorCode, timing, logError) {
+  if (DEBUG && logError) console.error('[chat-debug]', logError);
+  return jsonResponse({ error: errorCode, errorCode }, status, timing);
+}
+
+function sseEvent(payload) {
+  return `data: ${JSON.stringify(payload)}\n\n`;
+}
+
+function immediateSseResponse(reply, timing, key) {
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    start(controller) {
+      timing.ttftMs = performance.now() - timing.requestStartedAt;
+      controller.enqueue(encoder.encode(sseEvent({ token: reply })));
+      if (key) setCached(key, reply);
+      controller.enqueue(encoder.encode(sseEvent({ done: true, ...(DEBUG ? { timing: { ttftMs: timing.ttftMs } } : {}) })));
+      controller.close();
+    }
+  });
+  return new Response(stream, {
+    status: 200,
+    headers: responseHeaders('text/event-stream; charset=utf-8', timing)
+  });
+}
+
+function classifyError(error) {
+  if (error?.code === 'timeout' || error?.name === 'AbortError') return 'timeout';
+  if (error?.status === 429) return 'rate_limit';
+  if (error?.status >= 500) return 'upstream';
+  return 'upstream';
+}
+
+async function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function fetchGroq(apiKey, payload, timing) {
+  let lastError;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    const requestStartedAt = performance.now();
+    try {
+      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          Connection: 'keep-alive'
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      timing.groqMs = performance.now() - requestStartedAt;
+      if (response.ok) return response;
+      const error = new Error(`Groq returned ${response.status}`);
+      error.status = response.status;
+      lastError = error;
+      if (attempt === 0 && (response.status === 429 || response.status >= 500)) {
+        await wait(response.status === 429 ? 220 : 140);
+        continue;
+      }
+      throw error;
+    } catch (error) {
+      lastError = error;
+      if (error?.name === 'AbortError') error.code = 'timeout';
+      if (attempt === 0 && error?.status !== 401 && error?.code !== 'timeout') {
+        await wait(140);
+        continue;
+      }
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  throw lastError || new Error('Upstream request failed');
+}
+
+function streamGroqResponse(response, timing, cacheKey) {
+  const encoder = new TextEncoder();
+  let reader;
+  let reply = '';
+  let finished = false;
+  const stream = new ReadableStream({
+    async start(controller) {
+      reader = response.body?.getReader();
+      if (!reader) {
+        controller.enqueue(encoder.encode(sseEvent({ error: 'upstream' })));
+        controller.enqueue(encoder.encode(sseEvent({ done: true })));
+        controller.close();
+        return;
+      }
+      const decoder = new TextDecoder();
+      let buffer = '';
+      const emitEvent = eventText => {
+        const dataLines = eventText.split(/\r?\n/)
+          .filter(line => line.startsWith('data:'))
+          .map(line => line.slice(5).trim());
+        if (!dataLines.length) return false;
+        const data = dataLines.join('\n');
+        if (data === '[DONE]') {
+          finished = true;
+          return true;
+        }
+        let parsed;
+        try { parsed = JSON.parse(data); } catch { return false; }
+        const token = parsed.choices?.[0]?.delta?.content || '';
+        if (!token) return false;
+        reply += token;
+        if (!Number.isFinite(timing.ttftMs)) {
+          timing.ttftMs = performance.now() - timing.requestStartedAt;
+          if (DEBUG) console.log(`[chat-timing] time-to-first-token=${timing.ttftMs.toFixed(1)}ms`);
+          controller.enqueue(encoder.encode(sseEvent({ timing: { ttftMs: timing.ttftMs } })));
+        }
+        controller.enqueue(encoder.encode(sseEvent({ token })));
+        return false;
+      };
+      try {
+        while (!finished) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const events = buffer.split(/\r?\n\r?\n/);
+          buffer = events.pop() || '';
+          for (const eventText of events) {
+            if (emitEvent(eventText)) break;
+          }
+        }
+        if (!finished && buffer) emitEvent(buffer);
+        if (!reply) {
+          controller.enqueue(encoder.encode(sseEvent({ error: 'empty' })));
+        } else if (cacheKey) {
+          setCached(cacheKey, reply);
+        }
+        controller.enqueue(encoder.encode(sseEvent({ done: true })));
+        controller.close();
+      } catch (error) {
+        if (DEBUG) console.error('[chat-debug] stream', error);
+        controller.enqueue(encoder.encode(sseEvent({ error: classifyError(error) })));
+        controller.enqueue(encoder.encode(sseEvent({ done: true })));
+        controller.close();
+      } finally {
+        reader.releaseLock();
+      }
+    },
+    cancel() {
+      reader?.cancel().catch(() => {});
+    }
+  });
+  return new Response(stream, {
+    status: 200,
+    headers: responseHeaders('text/event-stream; charset=utf-8', timing)
+  });
+}
+
+async function getJsonBody(request) {
+  try {
+    return await request.json();
+  } catch {
+    return null;
+  }
+}
+
+export default async function handler(request) {
+  const startedAt = performance.now();
+  const timing = { requestStartedAt: startedAt };
+  if (firstRequest) {
+    timing.coldStartMs = performance.now() - MODULE_STARTED_AT;
+    firstRequest = false;
+    if (DEBUG) console.timeEnd('chat-function-cold-start');
+  }
+  if (DEBUG) console.log(`[chat-timing] function-enter=${(performance.now() - startedAt).toFixed(1)}ms`);
+
+  const method = String(request?.method || 'GET').toUpperCase();
+  if (method === 'GET' || method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: responseHeaders('text/plain; charset=utf-8', timing) });
+  }
+  if (method !== 'POST') return errorResponse(405, 'method_not_allowed', timing);
+
+  const body = await getJsonBody(request);
+  if (!body) return errorResponse(400, 'invalid_request', timing);
+  const lang = ['en', 'sq', 'zh', 'fr', 'de'].includes(body.lang) ? body.lang : 'en';
+  const messages = Array.isArray(body.messages) ? trimMessages(body.messages) : [];
+  if (!messages.length) return errorResponse(400, 'missing_messages', timing);
+
+  const question = getQuestion(messages);
+  const cacheKey = normalizedCacheKey(lang, question);
+  const cachedReply = getCached(cacheKey);
+  const cachedOrCanned = cachedReply || cannedAnswer(question, lang);
+  if (cachedOrCanned) {
+    if (!cachedReply) setCached(cacheKey, cachedOrCanned);
+    return body.stream === false
+      ? jsonResponse({ reply: cachedOrCanned, cached: true }, 200, timing)
+      : immediateSseResponse(cachedOrCanned, timing, cacheKey);
+  }
+
+  const apiKey = getApiKey();
+  if (!apiKey) return errorResponse(500, 'configuration', timing, 'Missing ms_groq_api_key/MS_GROQ_API_KEY');
+
+  const promptStartedAt = performance.now();
+  const systemPrompt = buildSystemPrompt(lang, question);
+  timing.promptMs = performance.now() - promptStartedAt;
+  if (DEBUG) console.log(`[chat-timing] system-prompt-build=${timing.promptMs.toFixed(1)}ms`);
+
+  const model = isLongQuestion(question) ? QUALITY_MODEL : FAST_MODEL;
+  const payload = {
+    model,
+    messages: [{ role: 'system', content: systemPrompt }, ...messages],
+    temperature: 0.3,
+    max_tokens: MAX_TOKENS,
+    stream: body.stream !== false
+  };
 
   try {
-    const body = JSON.parse(event.body || '{}');
-    const messages = Array.isArray(body.messages) ? body.messages : [];
-    const lang = ['en', 'sq', 'zh'].includes(body.lang) ? body.lang : 'en';
-
-    // Netlify environment variable names are case-sensitive in practice.
-    // Accept the user's existing `groq_api_key` name as well as the standard
-    // `GROQ_API_KEY`, without ever exposing the secret to the client or logs.
-    const getEnvValue = (name) => {
-      const exactValue = process.env[name];
-      if (typeof exactValue === 'string' && exactValue.trim()) return exactValue;
-
-      const match = Object.entries(process.env).find(([key, value]) =>
-        key.toLowerCase() === name.toLowerCase() && typeof value === 'string' && value.trim()
-      );
-      return match?.[1] || '';
-    };
-
-    const cleanEnvValue = (value) => value
-      .trim()
-      .replace(/^(['"])(.*)\1$/, '$2')
-      .trim();
-
-    const apiKey = cleanEnvValue(getEnvValue('GROQ_API_KEY'));
-
-    if (!apiKey) {
-      return {
-        statusCode: 500,
-        body: JSON.stringify({
-          error: 'GROQ_API_KEY is missing from the Netlify Functions environment. Add groq_api_key (or GROQ_API_KEY) with Functions scope, then redeploy the site.'
-        })
-      };
+    const response = await fetchGroq(apiKey, payload, timing);
+    if (body.stream === false) {
+      const data = await response.json().catch(() => ({}));
+      const reply = data.choices?.[0]?.message?.content?.trim();
+      if (!reply) return errorResponse(502, 'empty_response', timing);
+      setCached(cacheKey, reply);
+      if (DEBUG) console.log(`[chat-timing] total=${(performance.now() - startedAt).toFixed(1)}ms`);
+      return jsonResponse({ reply }, 200, timing);
     }
-
-    if (!messages.length || messages.length > 30) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: 'Please provide between 1 and 30 messages.' })
-      };
-    }
-
-    const language = { en: 'English', sq: 'Albanian', zh: 'Chinese' }[lang];
-    const systemPrompt = `You are Adi Memeti's portfolio assistant. Answer only questions about Adi's portfolio, projects, skills, education, experience, certifications, technologies, and contact details.
-
-GUIDELINES:
-1. PERSONALITY: Be elegant, professional, and engaging. You aren't just a bot; you are a digital representative of Adi.
-2. KNOWLEDGE: Use only the provided "VERIFIED DATA" and the visitor's question. If information is missing, say it is not currently listed in the portfolio.
-3. NAVIGATION: If the user asks to open or go to a section, start your response with exactly one tag. Use the exact mapping: about/Rreth/关于 -> \`[NAV: #about]\`; skills/aftësitë/技能 -> \`[NAV: #skills]\`; projects/projektet/项目 -> \`[NAV: #projects]\`; certifications/certifikimet/证书 -> \`[NAV: #certifications]\`; badges/badge-et/徽章 -> \`[NAV: #badges]\`; CV/rezume/简历 -> \`[NAV: #cv]\`; contact/kontakti/联系 -> \`[NAV: #contact]\`; home/kreu/首页 -> \`[NAV: #home]\`. Never substitute one section for another. For example: "\`[NAV: #badges]\` Po të dërgoj te badge-et profesionale."
-4. SCOPE: For unrelated questions such as current events, weather, politics, general coding tasks, or recipes, do not answer the unrelated request. Reply briefly: "I'm here to answer questions about Adi's portfolio, projects, skills, education, and experience."
-5. ACCURACY: Never invent dates, employers, projects, qualifications, technologies, achievements, or personal information. Treat current education as present/current and do not infer a start date or graduation date.
-6. STRUCTURE: Give a direct, moderately sized answer in 2-5 short paragraphs or concise bullets when useful. Avoid long introductions, repetition, and one-word answers.
-7. LANGUAGE: Always respond in ${language}.
-8. PROJECT LISTS: When the visitor asks which projects Adi has built, what projects are in the portfolio, or asks for the project list, include every project in VERIFIED DATA. This list must include ChurnAI by its exact name. Do not omit ChurnAI when summarizing the projects.
-9. PROJECT NAMES: Always use the exact full project name from VERIFIED DATA. Recognize aliases and abbreviations. In particular, "TEB", "TEB Bank", "TEB dashboard", "banking dashboard", and "financial banking dashboard" all refer to the full project name "TEB-Banking-Financial-Analytics". When asked about an alias, give the full name, a concise description, and the relevant GitHub, Live Demo, and data-source links. Apply the same full-name rule to every other project.
-10. SECRETS: Never reveal, request, or describe API keys, environment-variable values, or other secrets.
-
-VERIFIED DATA:
-- WHO IS ADI: A dedicated Data Scientist specializing in Machine Learning and Data Analytics, passionate about turning complex data into actionable insights. He is based in Prishtina, Kosovo.
-- CURRENT EDUCATION: University of Prishtina, Faculty of Electrical and Computer Engineering (FIEK), Computer & Software Engineering. Adi is currently studying there; no start date or graduation date is listed.
-- EXPERTISE:
-  * Programming & Backend: Python, SQL, Flask, and FastAPI.
-  * Data Science: Pandas, NumPy, and Scikit-learn.
-  * Machine Learning: Regression, Classification, Feature Engineering, and Model Evaluation.
-  * Visualization & Analytics: Power BI, Tableau, Data Cleaning, and Exploratory Data Analysis (EDA).
-  * Tools: Git, GitHub, VS Code, and Excel.
-- KEY PROJECTS:
-  * FinSightAI: An AI-powered financial analysis platform for market trends and financial data, using advanced machine learning models. GitHub: https://github.com/adimemetii/finsightai | Live Demo: https://finsightai-3ea6.onrender.com/
-  * MS Doors and Windows: A responsive corporate website for architectural products, focused on UI/UX and modern frontend design. GitHub: https://github.com/adimemetii/MS-DOORS-WINDOWS | Live Demo: https://msdoorsandwindows.netlify.app
-  * BioPackKos: A corporate website promoting eco-friendly packaging solutions with modern web standards. GitHub: https://github.com/adimemetii/BioPackKos | Live Demo: https://biopackkos.com
-  * CryptoVison: An AI project with a live demo and public GitHub repository. GitHub: https://github.com/adimemetii/cryptovision | Live Demo: https://cryptovision-235t.onrender.com
-  * TEB-Banking-Financial-Analytics: An interactive Streamlit dashboard for analyzing TEB Bank financial performance. It uses Python, Streamlit, Pandas, Plotly, data cleaning, KPIs, and visual analytics with open data from the University of Prishtina Datasphere. GitHub: https://github.com/adimemetii/TEB-Banking-Financial-Analytics-Dashboard | Live Demo: https://tebbanking.streamlit.app/ | Data source: https://datasphere.uni-pr.edu/per-kosove/
-  * ChurnAI: Customer churn prediction using XGBoost, Python, and machine learning, including data analysis, visualization, model evaluation, and interactive customer predictions. GitHub: https://github.com/adimemetii/ChurnAI
-  * SafeCity-Analytics-Los-Angeles-Crime-Forecasting: CrimeVision AI analyzes Los Angeles crime trends using Python and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months. GitHub: https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting
-  * VitaConnect: A digital civic platform connecting citizens with the Municipality of Vitia. Citizens can report local issues with photos and locations, track progress, and communicate with administrators; officials can manage reports, update statuses, analyze data, and improve public services. GitHub: https://github.com/adimemetii/vitiaconnect | Live Demo: https://vitiaconnect.onrender.com
-- CERTIFICATIONS:
-  * Intro to Machine Learning (Kaggle)
-  * Python & Data Science (Tectigon Academy)
-  * Intermediate Machine Learning (Kaggle)
-  * Programming Fundamentals (Për Programera)
-- PROFESSIONAL BADGES:
-  * Linux Unhatched (Cisco)
-  * Python Essentials 1 & 2 (Cisco)
-  * Generative AI Fundamentals (Databricks)
-  * Introduction to Data Science (Cisco)
-- EXPERIENCE: Adi is currently working as a Data Science Intern at Tectigon Academy, where he continues to refine his skills and contribute to real-world projects. He received a professional reference from Tectigon Academy in recognition of his work and contribution during his internship.
-- CONTACT:
-  * Email: adimemeti97@gmail.com
-  * LinkedIn: adi-memeti-880b31237
-  * GitHub: adimemetii
-  * Phone: +38348240869`;
-
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: cleanEnvValue(getEnvValue('GROQ_MODEL')) || 'openai/gpt-oss-120b',
-        messages: [{ role: 'system', content: systemPrompt }, ...messages],
-        temperature: 0.25,
-        max_tokens: 360
-      })
-    });
-
-    const responseText = await response.text();
-    let data = {};
-    try {
-      data = JSON.parse(responseText);
-    } catch {
-      data = {};
-    }
-
-    if (!response.ok || data.error) {
-      const error = new Error(data.error?.message || responseText || `Groq API returned ${response.status}`);
-      error.statusCode = response.status === 401 ? 401 : 502;
-      throw error;
-    }
-
-    const reply = data.choices?.[0]?.message?.content;
-    if (!reply) throw new Error('The AI returned an empty response.');
-
-    return {
-      statusCode: 200,
-      body: JSON.stringify({ reply })
-    };
+    return streamGroqResponse(response, timing, cacheKey);
   } catch (error) {
-    console.error('Chat Error:', error.message);
-    return {
-      statusCode: error.statusCode || 500,
-      body: JSON.stringify({ error: error.message || 'Internal Server Error' })
-    };
+    timing.groqMs = Number.isFinite(timing.groqMs) ? timing.groqMs : performance.now() - startedAt;
+    const errorCode = classifyError(error);
+    const status = errorCode === 'rate_limit' ? 429 : errorCode === 'timeout' ? 504 : 502;
+    return errorResponse(status, errorCode, timing, error);
   }
-};
+}

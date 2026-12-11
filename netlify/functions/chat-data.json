@@ -1,0 +1,37 @@
+{
+  "summary": "Adi Memeti is a Data Science Intern based in Prishtina, Kosovo, focused on Machine Learning and Data Analytics. He currently studies Computer & Software Engineering at the University of Prishtina FIEK and works at Tectigon Academy. Core tools: Python, SQL, Flask, FastAPI, Pandas, NumPy, Scikit-learn, Power BI, Tableau, Git, GitHub, VS Code and Excel. Portfolio topics include projects, education, experience, certifications, badges and contact links. If a detail is not in this summary or the retrieved portfolio notes, say it is not listed.",
+  "chunks": [
+    {
+      "id": "profile-education",
+      "text": "Adi Memeti is a Data Science Intern based in Prishtina, Kosovo. He specializes in Machine Learning and Data Analytics and is passionate about turning complex data into useful insights. He currently studies Computer & Software Engineering at the University of Prishtina, Faculty of Electrical and Computer Engineering (FIEK). No start or graduation date is listed."
+    },
+    {
+      "id": "skills",
+      "text": "Skills: Python, SQL, Flask and FastAPI for programming and backend; Pandas, NumPy and Scikit-learn for data science; Regression, Classification, Feature Engineering and Model Evaluation for machine learning; Power BI, Tableau, Data Cleaning and Exploratory Data Analysis for analytics; Git, GitHub, VS Code and Excel for tools."
+    },
+    {
+      "id": "projects-finance-web",
+      "text": "Projects: FinSightAI is an AI-powered financial analysis platform for market trends and financial data. GitHub: https://github.com/adimemetii/finsightai . Live demo: https://finsightai-3ea6.onrender.com/ . MS Doors and Windows is a responsive corporate website for architectural products, focused on UI/UX and modern frontend design. GitHub: https://github.com/adimemetii/MS-DOORS-WINDOWS . Live demo: https://msdoorsandwindows.netlify.app . BioPackKos is a corporate website promoting eco-friendly packaging solutions. GitHub: https://github.com/adimemetii/BioPackKos . Live demo: https://biopackkos.com ."
+    },
+    {
+      "id": "projects-analytics",
+      "text": "Projects: CryptoVision is a cryptocurrency forecasting and analytics project using machine learning, with public GitHub and live demo. GitHub: https://github.com/adimemetii/cryptovision . Live demo: https://cryptovision-235t.onrender.com . TEB-Banking-Financial-Analytics is an interactive Streamlit dashboard for TEB Bank financial performance using Python, Streamlit, Pandas, Plotly, KPIs and open University of Prishtina Datasphere data. GitHub: https://github.com/adimemetii/TEB-Banking-Financial-Analytics-Dashboard . Live demo: https://tebbanking.streamlit.app/ . Data source: https://datasphere.uni-pr.edu/per-kosove/ ."
+    },
+    {
+      "id": "projects-ml-civic",
+      "text": "Projects: ChurnAI predicts customer churn with XGBoost and Python, including analysis, visualization, model evaluation and interactive predictions. GitHub: https://github.com/adimemetii/ChurnAI . SafeCity-Analytics-Los-Angeles-Crime-Forecasting (CrimeVision AI) analyzes Los Angeles crime trends with Python and XGBoost and forecasts monthly incidents for 12 months. GitHub: https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting . VitaConnect is a civic platform for Municipality of Vitia where citizens report issues and officials manage, analyze and improve services. GitHub: https://github.com/adimemetii/vitiaconnect . Live demo: https://vitiaconnect.onrender.com ."
+    },
+    {
+      "id": "credentials",
+      "text": "Certifications: Intro to Machine Learning (Kaggle), Python & Data Science (Tectigon Academy), Intermediate Machine Learning (Kaggle), and Programming Fundamentals (Per Programera). Professional badges: Linux Unhatched and Python Essentials 1 & 2 (Cisco), Generative AI Fundamentals and Analytics Fundamentals (Databricks), and Introduction to Data Science (Cisco)."
+    },
+    {
+      "id": "experience-contact",
+      "text": "Experience: Adi is currently working as a Data Science Intern at Tectigon Academy, refining skills and contributing to real-world projects. Contact: email adimemeti97@gmail.com, LinkedIn adi-memeti-880b31237, GitHub adimemetii, phone +38348240869. The portfolio lists Prishtina, Kosovo as his base but does not list a street address or opening hours."
+    },
+    {
+      "id": "navigation-policy",
+      "text": "Navigation tags: about -> [NAV: #about], skills -> [NAV: #skills], projects -> [NAV: #projects], certifications -> [NAV: #certifications], badges -> [NAV: #badges], CV/resume -> [NAV: #cv], contact -> [NAV: #contact], home -> [NAV: #home]. Use one tag at the start only when the visitor asks to go to a section."
+    }
+  ]
+}
