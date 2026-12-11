@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
             icon: 'fa-shield-halved'
         },
         {
-            title: { en: 'VitaConnect', sq: 'VitaConnect', zh: 'VitaConnect' },
+            title: { en: 'VitiaConnect', sq: 'VitiaConnect', zh: 'VitiaConnect' },
             desc: {
                 en: 'A digital civic platform connecting citizens with the Municipality of Vitia. Citizens can report local issues with photos and locations, track progress, and communicate with administrators, while officials manage reports, update statuses, analyze data, and improve public services.',
                 sq: 'Një platformë civic tech për analizimin, gjurmimin dhe raportimin e problemeve të raportuara nga qytetarët për Komunën e Vitisë, duke ndihmuar në transparencë dhe përcjelljen e çështjeve lokale.',

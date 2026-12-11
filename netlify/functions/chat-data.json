@@ -19,7 +19,7 @@
     },
     {
       "id": "projects-ml-civic",
-      "text": "Projects: ChurnAI predicts customer churn with XGBoost and Python, including analysis, visualization, model evaluation and interactive predictions. GitHub: https://github.com/adimemetii/ChurnAI . SafeCity-Analytics-Los-Angeles-Crime-Forecasting (CrimeVision AI) analyzes Los Angeles crime trends with Python and XGBoost and forecasts monthly incidents for 12 months. GitHub: https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting . VitaConnect is a civic platform for Municipality of Vitia where citizens report issues and officials manage, analyze and improve services. GitHub: https://github.com/adimemetii/vitiaconnect . Live demo: https://vitiaconnect.onrender.com ."
+      "text": "Projects: ChurnAI predicts customer churn with XGBoost and Python, including analysis, visualization, model evaluation and interactive predictions. GitHub: https://github.com/adimemetii/ChurnAI . SafeCity-Analytics-Los-Angeles-Crime-Forecasting (CrimeVision AI) analyzes Los Angeles crime trends with Python and XGBoost and forecasts monthly incidents for 12 months. GitHub: https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting . VitiaConnect is a civic platform for Municipality of Vitia where citizens report issues and officials manage, analyze and improve services. GitHub: https://github.com/adimemetii/vitiaconnect . Live demo: https://vitiaconnect.onrender.com ."
     },
     {
       "id": "credentials",

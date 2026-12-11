@@ -601,16 +601,6 @@ ul {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 18px var(--primary-glow);
 }
 
-/* The CURRENT/Aktualisht badge gets a small, readable hover pulse. */
-.education-card:hover .education-status {
-    animation: current-status-pulse 1.15s ease-in-out infinite;
-}
-
-@keyframes current-status-pulse {
-    0%, 100% { opacity: 0.82; transform: translateY(0); }
-    50% { opacity: 1; transform: translateY(-2px); }
-}
-
 .education-logo-wrap {
     position: relative;
     flex: 0 0 92px;
@@ -628,22 +618,6 @@ ul {
     width: 100%;
     height: 100%;
     object-fit: contain;
-}
-
-.education-status {
-    position: absolute;
-    right: -0.55rem;
-    bottom: -0.55rem;
-    padding: 0.25rem 0.55rem;
-    border: 1px solid var(--primary-glow);
-    border-radius: 100px;
-    background: var(--bg-surface);
-    color: var(--primary);
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
 }
 
 .education-details {
@@ -1973,7 +1947,6 @@ body {
 
 .hero-badge,
 .project-tag,
-.education-status,
 .internship-date {
     background: rgba(34, 197, 139, 0.1);
     border-color: var(--accent-glow);
@@ -2646,8 +2619,7 @@ body.has-cookie-banner {
     }
 
     .ai-fab::before,
-    .chat-send.is-loading::after,
-    .education-card:hover .education-status {
+    .chat-send.is-loading::after {
         animation: none;
     }
 
