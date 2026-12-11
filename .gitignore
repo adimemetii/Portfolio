@@ -17,3 +17,6 @@ desktop.ini
 # Local editor files
 .vscode/
 .idea/
+
+# Temporary local QA captures
+.qa/
