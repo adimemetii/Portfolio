@@ -104,30 +104,24 @@
         }
 
         function getMobileRoute(connection, fromRect, toRect, graphRect) {
-            const fromLeft = fromRect.left - graphRect.left;
-            const fromRight = fromRect.right - graphRect.left;
-            const toLeft = toRect.left - graphRect.left;
-            const toRight = toRect.right - graphRect.left;
-            const fromY = fromRect.top - graphRect.top + fromRect.height / 2;
-            const toY = toRect.top - graphRect.top + toRect.height / 2;
             const graphWidth = Math.max(1, graphRect.width);
-            const lanes = {
-                leftOuter: Math.min(5, graphWidth * 0.03),
-                leftInner: Math.min(11, graphWidth * 0.07),
-                rightInner: Math.max(graphWidth - 11, graphWidth * 0.93),
-                rightOuter: Math.max(graphWidth - 5, graphWidth * 0.97)
-            };
-            const route = {
-                'backend-infra': { side: 'right', lane: lanes.rightOuter },
-                'backend-realtime': { side: 'right', lane: lanes.rightInner },
-                'backend-frontend': { side: 'left', lane: lanes.leftInner },
-                'infra-realtime': { side: 'left', lane: lanes.leftOuter }
-            }[connection.id] || { side: 'left', lane: lanes.leftOuter };
-            const rightRoute = route.side === 'right';
+            const centerX = graphWidth / 2;
+            const laneOffset = {
+                'backend-infra': 0,
+                'backend-realtime': 12,
+                'backend-frontend': -12,
+                'infra-realtime': 6
+            }[connection.id] || 0;
             return {
-                laneX: route.lane,
-                start: { x: rightRoute ? fromRight : fromLeft, y: fromY },
-                end: { x: rightRoute ? toRight : toLeft, y: toY }
+                laneX: centerX + laneOffset,
+                start: {
+                    x: fromRect.left - graphRect.left + fromRect.width / 2,
+                    y: fromRect.bottom - graphRect.top
+                },
+                end: {
+                    x: toRect.left - graphRect.left + toRect.width / 2,
+                    y: toRect.top - graphRect.top
+                }
             };
         }
 
