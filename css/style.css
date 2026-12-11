@@ -2021,44 +2021,6 @@ body {
     height: 470px;
 }
 
-.pipeline-flow-vertical .pipeline-graph {
-    height: auto;
-    min-height: 0;
-    padding: 0.25rem clamp(0rem, 5vw, 3rem);
-}
-
-.pipeline-flow-vertical .pipeline-nodes {
-    position: relative;
-    inset: auto;
-    display: grid;
-    gap: clamp(1.5rem, 3.6vw, 2.4rem);
-    justify-items: center;
-}
-
-.pipeline-flow-vertical .pipeline-node {
-    position: relative;
-    inset: auto;
-    width: min(100%, 500px);
-    min-height: 126px;
-    animation: none;
-}
-
-.pipeline-flow-vertical .pipeline-link {
-    stroke: var(--muted);
-    stroke-width: 1.25;
-    stroke-opacity: 0.68;
-}
-
-.pipeline-shell.is-visible .pipeline-flow-vertical .pipeline-link {
-    stroke: color-mix(in srgb, var(--accent) 42%, var(--muted));
-    stroke-opacity: 0.78;
-}
-
-.pipeline-flow-vertical .pipeline-particle {
-    fill: var(--accent);
-    filter: drop-shadow(0 0 4px var(--accent));
-}
-
 .pipeline-links {
     position: absolute;
     inset: 0;
@@ -2322,8 +2284,42 @@ body {
         height: 790px;
     }
 
-    .pipeline-flow-vertical .pipeline-graph {
+    .pipeline-flow-responsive .pipeline-graph {
         height: auto;
+        min-height: 0;
+        padding: 0.25rem clamp(0rem, 5vw, 3rem);
+    }
+
+    .pipeline-flow-responsive .pipeline-nodes {
+        position: relative;
+        inset: auto;
+        display: grid;
+        gap: clamp(1.5rem, 3.6vw, 2.4rem);
+        justify-items: center;
+    }
+
+    .pipeline-flow-responsive .pipeline-node {
+        position: relative;
+        inset: auto;
+        width: min(100%, 500px);
+        min-height: 126px;
+        animation: none;
+    }
+
+    .pipeline-flow-responsive .pipeline-link {
+        stroke: var(--muted);
+        stroke-width: 1.25;
+        stroke-opacity: 0.68;
+    }
+
+    .pipeline-shell.is-visible .pipeline-flow-responsive .pipeline-link {
+        stroke: color-mix(in srgb, var(--accent) 42%, var(--muted));
+        stroke-opacity: 0.78;
+    }
+
+    .pipeline-flow-responsive .pipeline-particle {
+        fill: var(--accent);
+        filter: drop-shadow(0 0 4px var(--accent));
     }
 
     .pipeline-node {
