@@ -2285,9 +2285,9 @@ body {
     }
 
     .pipeline-node {
-        left: 0;
+        left: 0.75rem;
         right: auto;
-        width: 100%;
+        width: calc(100% - 1.5rem);
         min-height: 128px;
     }
 

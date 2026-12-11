@@ -103,6 +103,39 @@
             return `M ${start.x} ${start.y} C ${start.x + bend} ${start.y}, ${end.x - bend} ${end.y}, ${end.x} ${end.y}`;
         }
 
+        function getMobileRoute(connection, fromRect, toRect, graphRect) {
+            const fromLeft = fromRect.left - graphRect.left;
+            const fromRight = fromRect.right - graphRect.left;
+            const toLeft = toRect.left - graphRect.left;
+            const toRight = toRect.right - graphRect.left;
+            const fromY = fromRect.top - graphRect.top + fromRect.height / 2;
+            const toY = toRect.top - graphRect.top + toRect.height / 2;
+            const graphWidth = Math.max(1, graphRect.width);
+            const lanes = {
+                leftOuter: Math.min(5, graphWidth * 0.03),
+                leftInner: Math.min(11, graphWidth * 0.07),
+                rightInner: Math.max(graphWidth - 11, graphWidth * 0.93),
+                rightOuter: Math.max(graphWidth - 5, graphWidth * 0.97)
+            };
+            const route = {
+                'backend-infra': { side: 'right', lane: lanes.rightOuter },
+                'backend-realtime': { side: 'right', lane: lanes.rightInner },
+                'backend-frontend': { side: 'left', lane: lanes.leftInner },
+                'infra-realtime': { side: 'left', lane: lanes.leftOuter }
+            }[connection.id] || { side: 'left', lane: lanes.leftOuter };
+            const rightRoute = route.side === 'right';
+            return {
+                laneX: route.lane,
+                start: { x: rightRoute ? fromRight : fromLeft, y: fromY },
+                end: { x: rightRoute ? toRight : toLeft, y: toY }
+            };
+        }
+
+        function buildMobilePath(connection, fromRect, toRect, graphRect) {
+            const { laneX, start, end } = getMobileRoute(connection, fromRect, toRect, graphRect);
+            return `M ${start.x} ${start.y} H ${laneX} V ${end.y} H ${end.x}`;
+        }
+
         function drawConnections() {
             const graphRect = graph.getBoundingClientRect();
             const width = Math.max(1, graphRect.width);
@@ -118,9 +151,15 @@
                 const fromNode = getNode(connection.from);
                 const toNode = getNode(connection.to);
                 if (!fromNode || !toNode) continue;
-                const start = pointAtEdge(fromNode.getBoundingClientRect(), toNode.getBoundingClientRect(), graphRect, true);
-                const end = pointAtEdge(fromNode.getBoundingClientRect(), toNode.getBoundingClientRect(), graphRect, false);
-                const pathData = buildPath(connection, start, end);
+                const fromRect = fromNode.getBoundingClientRect();
+                const toRect = toNode.getBoundingClientRect();
+                const isMobile = width < 768;
+                const mobileRoute = isMobile ? getMobileRoute(connection, fromRect, toRect, graphRect) : null;
+                const start = mobileRoute?.start || pointAtEdge(fromRect, toRect, graphRect, true);
+                const end = mobileRoute?.end || pointAtEdge(fromRect, toRect, graphRect, false);
+                const pathData = isMobile
+                    ? buildMobilePath(connection, fromRect, toRect, graphRect)
+                    : buildPath(connection, start, end);
                 const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                 path.setAttribute('class', 'pipeline-link');
                 path.setAttribute('id', `pipeline-path-${connection.id}`);
