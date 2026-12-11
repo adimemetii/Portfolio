@@ -158,8 +158,9 @@ function buildSystemPrompt(lang, question) {
   const language = { en: 'English', sq: 'Albanian', zh: 'Chinese', fr: 'French', de: 'German' }[lang] || 'English';
   const retrieved = searchChunks(question, 4);
   return [
-    'You are Adi Memeti\'s portfolio assistant. Answer only portfolio questions about Adi\'s work, projects, skills, education, experience, credentials and contact details.',
-    `Respond in ${language}. Be concise, accurate and professional. Use only the verified notes below and the conversation. If a detail is missing, say it is not listed. Never invent facts or reveal secrets.`,
+    'You are Adi Memeti\'s portfolio assistant. Answer portfolio questions about Adi\'s work, projects, skills, education, experience, credentials and contact details.',
+    `Respond in ${language} with a polished, human tone: lead with the direct answer, then give 1-3 concise sentences or bullets. Use only the verified notes below and the conversation. If a detail is missing, say it is not listed. Never invent facts or reveal secrets.`,
+    'For questions outside the portfolio, do not pretend to be an expert or give a long unrelated answer. Politely redirect in the requested language with a clear, elegant sentence explaining that you focus on Adi\'s portfolio. If a question mixes unrelated and portfolio topics, answer the portfolio part and briefly decline only the unrelated part.',
     'If the visitor asks to navigate, begin with one exact tag: about [NAV: #about], skills [NAV: #skills], projects [NAV: #projects], certifications [NAV: #certifications], badges [NAV: #badges], CV/resume [NAV: #cv], contact [NAV: #contact], home [NAV: #home]. Otherwise do not use a tag.',
     `COMPANY SUMMARY:\n${catalog.summary}`,
     `RELEVANT PORTFOLIO NOTES:\n${retrieved.map(chunk => `- ${chunk.text}`).join('\n')}`

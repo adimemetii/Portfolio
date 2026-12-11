@@ -111,7 +111,6 @@
     "send": "Send message",
     "clear": "Clear chat",
     "open": "Open AI Assistant",
-    "stop": "Stop generating",
     "retry": "Try again",
     "close": "Close AI Assistant",
     "greeting": "Hello! Ask me anything about Adi's work, skills, projects, or experience."

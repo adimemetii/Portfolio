@@ -232,7 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatInput = document.getElementById('chat-input');
     const clearChatButton = document.getElementById('clear-chat');
     const chatSendBtn = document.getElementById('chat-send-btn');
-    const chatStopBtn = document.getElementById('chat-stop-btn');
     const aiToggle = document.getElementById('ai-assistant-toggle');
     const aiIcon = document.getElementById('ai-assistant-icon');
     const aiUnreadDot = document.querySelector('.ai-unread-dot');
@@ -250,36 +249,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const chatUiText = {
         en: {
-            open: 'Open AI Assistant', close: 'Close AI Assistant', stop: 'Stop generating', retry: 'Try again',
-            generating: 'Assistant is generating a response', stopped: 'Generation stopped.',
+            open: 'Open AI Assistant', close: 'Close AI Assistant', retry: 'Try again',
+            generating: 'Assistant is generating a response',
             timeout: 'This is taking longer than expected. Please try again.',
             rateLimit: 'The assistant is busy right now. Please try again in a moment.',
             error: 'I’m unable to answer right now. Please try again in a moment.'
         },
         sq: {
-            open: 'Hap asistentin AI', close: 'Mbyll asistentin AI', stop: 'Ndalo gjenerimin', retry: 'Provo përsëri',
-            generating: 'Asistenti po gjeneron një përgjigje', stopped: 'Gjenerimi u ndal.',
+            open: 'Hap asistentin AI', close: 'Mbyll asistentin AI', retry: 'Provo përsëri',
+            generating: 'Asistenti po gjeneron një përgjigje',
             timeout: 'Kjo po zgjat më shumë se zakonisht. Provo përsëri.',
             rateLimit: 'Asistenti është i zënë tani. Provo përsëri pas pak.',
             error: 'Nuk mund të përgjigjem tani. Provo përsëri pas pak.'
         },
         zh: {
-            open: '打开 AI 助手', close: '关闭 AI 助手', stop: '停止生成', retry: '再试一次',
-            generating: '助手正在生成回复', stopped: '生成已停止。',
+            open: '打开 AI 助手', close: '关闭 AI 助手', retry: '再试一次',
+            generating: '助手正在生成回复',
             timeout: '响应时间比预期长，请重试。',
             rateLimit: '助手当前繁忙，请稍后再试。',
             error: '暂时无法回答，请稍后再试。'
         },
         fr: {
-            open: 'Ouvrir l’assistant IA', close: 'Fermer l’assistant IA', stop: 'Arrêter la génération', retry: 'Réessayer',
-            generating: 'L’assistant génère une réponse', stopped: 'Génération arrêtée.',
+            open: 'Ouvrir l’assistant IA', close: 'Fermer l’assistant IA', retry: 'Réessayer',
+            generating: 'L’assistant génère une réponse',
             timeout: 'La réponse prend plus de temps que prévu. Réessayez.',
             rateLimit: 'L’assistant est occupé. Réessayez dans un instant.',
             error: 'Impossible de répondre pour le moment. Réessayez dans un instant.'
         },
         de: {
-            open: 'KI-Assistent öffnen', close: 'KI-Assistent schließen', stop: 'Generierung stoppen', retry: 'Erneut versuchen',
-            generating: 'Der Assistent erstellt eine Antwort', stopped: 'Generierung gestoppt.',
+            open: 'KI-Assistent öffnen', close: 'KI-Assistent schließen', retry: 'Erneut versuchen',
+            generating: 'Der Assistent erstellt eine Antwort',
             timeout: 'Das dauert länger als erwartet. Bitte erneut versuchen.',
             rateLimit: 'Der Assistent ist gerade ausgelastet. Bitte gleich noch einmal versuchen.',
             error: 'Eine Antwort ist momentan nicht möglich. Bitte später erneut versuchen.'
@@ -360,12 +359,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Send button state
     chatInput?.addEventListener('input', updateSendState);
 
-    chatStopBtn?.addEventListener('click', () => {
-        if (!chatRequestInProgress || !activeAbortController) return;
-        activeAbortReason = 'stop';
-        activeAbortController.abort();
-    });
-
     const chatbotSuggestions = {
         en: [
             ['Who is Adi Memeti?', 'About Adi'],
@@ -415,20 +408,28 @@ document.addEventListener('DOMContentLoaded', () => {
         '#about': ['about', 'rreth', 'who is adi', 'about adi', 'adi memeti', '关于', '介绍'],
         '#skills': ['skills', 'aftësi', 'aftësitë', 'kompetenca', 'njohuri', '技能'],
         '#projects': ['projects', 'projekt', 'projektet', '作品', '项目'],
-            '#certifications': ['certification', 'certifications', 'certifikat', 'certifkat', 'certif', 'dëshmi', '证书', '认证'],
+        '#certifications': ['certification', 'certifications', 'certifikat', 'certifkat', 'certif', 'dëshmi', '证书', '认证'],
         '#badges': ['badges', 'badge', 'distinktiv', '徽章'],
         '#cv': ['cv', 'curriculum vitae', 'rezume', '简历'],
         '#contact': ['contact', 'kontak', '联系', '联系方式']
     };
 
-    function findNavigationTarget(text) {
-        const normalized = text
+    const navigationIntentTerms = [
+        'go to', 'take me to', 'open the', 'open ', 'show me the', 'show the', 'navigate to', 'scroll to', 'view the section',
+        'shko te', 'me ço te', 'më ço te', 'hap ', 'më dërgo te', 'me dergo te', 'navigo te', 'shfaq seksionin', 'dua të shoh',
+        '打开', '跳转', '带我去', '导航到', '滚动到', '查看'
+    ];
+
+    function normalizeNavigationText(value) {
+        return String(value || '')
             .toLocaleLowerCase()
             .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '');
-        // Prefer the section the visitor is asking about. For example,
-        // "Which projects has Adi built?" contains both "projects" and
-        // "Adi", but it must navigate to Projects rather than About.
+            .replace(/[\u0300-\u036f]/g, '')
+            .trim();
+    }
+
+    function findNavigationTarget(text) {
+        const normalized = normalizeNavigationText(text);
         const navigationPriority = [
             '#projects',
             '#skills',
@@ -441,8 +442,12 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
         const match = navigationPriority
             .map(section => [section, navigationTerms[section]])
-            .find(([, terms]) => terms.some(term => normalized.includes(term)));
-        return match?.[0] || null;
+            .find(([, terms]) => terms.some(term => normalized.includes(normalizeNavigationText(term))));
+        if (!match) return null;
+
+        const isDirectSectionRequest = match[1].some(term => normalized === normalizeNavigationText(term));
+        const hasNavigationIntent = navigationIntentTerms.some(term => normalized.includes(normalizeNavigationText(term)));
+        return isDirectSectionRequest || hasNavigationIntent ? match[0] : null;
     }
 
     function isProjectQuestion(text) {
@@ -456,8 +461,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function navigateToSection(sectionId) {
         const targetSection = document.querySelector(sectionId);
         if (!targetSection) return;
-        window.history.replaceState(null, '', sectionId);
-        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.location.hash !== sectionId) window.history.replaceState(null, '', sectionId);
+        const navbarHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 0;
+        const targetTop = Math.max(0, window.scrollY + targetSection.getBoundingClientRect().top - navbarHeight - 18);
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
     }
 
     function addChatMessage(role, text) {
@@ -671,7 +678,6 @@ document.addEventListener('DOMContentLoaded', () => {
             chatSendBtn.disabled = true;
             chatSendBtn.classList.add('is-loading');
         }
-        chatStopBtn?.classList.remove('hidden');
 
         // Hide suggestions after first message
         if (chatSuggestions) chatSuggestions.classList.add('hidden');
@@ -725,20 +731,15 @@ document.addEventListener('DOMContentLoaded', () => {
             conversationHistory.push({ role: 'assistant', content: rawReply });
         } catch (error) {
             assistantMessage.classList.remove('typing');
-            if (activeAbortReason === 'stop') {
-                if (!streamState.hasToken) assistantMessage.textContent = getChatText('stopped');
-            } else {
-                assistantMessage.remove();
-                addErrorMessage(activeAbortReason || error.code || 'error', normalizedText);
-                console.error('AI Error:', error);
-            }
+            assistantMessage.remove();
+            addErrorMessage(activeAbortReason || error.code || 'error', normalizedText);
+            console.error('AI Error:', error);
         } finally {
             window.clearTimeout(timeout);
             chatRequestInProgress = false;
             activeAbortController = null;
             activeAbortReason = '';
             chatMessages?.setAttribute('aria-busy', 'false');
-            chatStopBtn?.classList.add('hidden');
             chatSendBtn?.classList.remove('is-loading');
             updateSendState();
         }

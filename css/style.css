@@ -2513,21 +2513,6 @@ button:disabled,
     scroll-behavior: auto;
 }
 
-.chat-stop {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    min-height: 44px;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid rgba(224, 87, 42, 0.55);
-    border-radius: 999px;
-    background: rgba(224, 87, 42, 0.12);
-    color: var(--text-bright);
-    font-size: 0.78rem;
-    white-space: nowrap;
-}
-
 .chat-send.is-loading {
     position: relative;
 }
