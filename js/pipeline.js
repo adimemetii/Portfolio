@@ -56,11 +56,13 @@
 
         const graph = shell.querySelector('.pipeline-graph');
         const links = shell.querySelector('.pipeline-links');
-        const isResponsiveFlow = flow === 'responsive';
-        const verticalConnections = data.nodes.slice(0, -1).map((node, index) => ({
-            id: `flow-${node.id}-${data.nodes[index + 1].id}`,
-            from: node.id,
-            to: data.nodes[index + 1].id,
+        const mobileOrder = shell.dataset.pipeline === 'home'
+            ? ['backend', 'infra', 'frontend', 'realtime']
+            : data.nodes.map((node) => node.id);
+        const mobileConnections = mobileOrder.slice(0, -1).map((nodeId, index) => ({
+            id: `mobile-flow-${nodeId}-${mobileOrder[index + 1]}`,
+            from: nodeId,
+            to: mobileOrder[index + 1],
             kind: 'vertical',
             speed: 0.00009
         }));
@@ -112,39 +114,12 @@
             return `M ${start.x} ${start.y} C ${start.x + bend} ${start.y}, ${end.x - bend} ${end.y}, ${end.x} ${end.y}`;
         }
 
-        function getMobileRoute(connection, fromRect, toRect, graphRect) {
-            const graphWidth = Math.max(1, graphRect.width);
-            const centerX = graphWidth / 2;
-            const laneOffset = {
-                'backend-infra': 0,
-                'backend-realtime': 12,
-                'backend-frontend': -12,
-                'infra-realtime': 6
-            }[connection.id] || 0;
-            return {
-                laneX: centerX + laneOffset,
-                start: {
-                    x: fromRect.left - graphRect.left + fromRect.width / 2,
-                    y: fromRect.bottom - graphRect.top
-                },
-                end: {
-                    x: toRect.left - graphRect.left + toRect.width / 2,
-                    y: toRect.top - graphRect.top
-                }
-            };
-        }
-
-        function buildMobilePath(connection, fromRect, toRect, graphRect) {
-            const { laneX, start, end } = getMobileRoute(connection, fromRect, toRect, graphRect);
-            return `M ${start.x} ${start.y} H ${laneX} V ${end.y} H ${end.x}`;
-        }
-
         function drawConnections() {
             const graphRect = graph.getBoundingClientRect();
             const width = Math.max(1, graphRect.width);
             const height = Math.max(1, graphRect.height);
-            const isMobile = isResponsiveFlow && width < 768;
-            const activeConnections = isMobile ? verticalConnections : data.connections;
+            const isMobile = width < 768;
+            const activeConnections = isMobile ? mobileConnections : data.connections;
             const markerMarkup = isMobile
                 ? `<marker id="pipeline-arrow-${flow}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 7 3.5 L 0 7 Z" fill="#70817d"></path></marker>`
                 : `<marker id="pipeline-arrow-${flow}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#70817d"></path></marker>`;
@@ -161,13 +136,9 @@
                 if (!fromNode || !toNode) continue;
                 const fromRect = fromNode.getBoundingClientRect();
                 const toRect = toNode.getBoundingClientRect();
-                const useNetworkMobileRoute = width < 768 && !isMobile;
-                const mobileRoute = useNetworkMobileRoute ? getMobileRoute(connection, fromRect, toRect, graphRect) : null;
-                const start = mobileRoute?.start || pointAtEdge(fromRect, toRect, graphRect, true);
-                const end = mobileRoute?.end || pointAtEdge(fromRect, toRect, graphRect, false);
-                const pathData = useNetworkMobileRoute
-                    ? buildMobilePath(connection, fromRect, toRect, graphRect)
-                    : buildPath(connection, start, end);
+                const start = pointAtEdge(fromRect, toRect, graphRect, true);
+                const end = pointAtEdge(fromRect, toRect, graphRect, false);
+                const pathData = buildPath(connection, start, end);
                 const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                 path.setAttribute('class', 'pipeline-link');
                 path.setAttribute('id', `pipeline-path-${connection.id}`);
