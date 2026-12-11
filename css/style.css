@@ -11,6 +11,8 @@
     --accent-2: #8b7fe8;
     --accent-3: #e0572a;
     --accent-4: #1f9d55;
+    --section-dot-color: rgba(139, 151, 163, 0.12);
+    --section-dot-spacing: 28px;
 
     /* Legacy aliases keep the existing portfolio components consistent. */
     --bg-deep: var(--bg);
@@ -150,6 +152,25 @@ ul {
 .section {
     padding: 160px 0;
     position: relative;
+}
+
+.hero::after,
+.section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--section-dot-color) 1px, transparent 1px);
+    background-size: var(--section-dot-spacing) var(--section-dot-spacing);
+    opacity: 0.7;
+}
+
+.hero-container,
+.section > .container,
+.hero > .scroll-indicator {
+    position: relative;
+    z-index: 1;
 }
 
 .section-title {
@@ -2001,9 +2022,9 @@ body {
     background:
         radial-gradient(circle at 100% 0%, rgba(34, 197, 139, 0.11), transparent 34%),
         radial-gradient(circle at 0% 100%, rgba(139, 127, 232, 0.08), transparent 30%),
-        radial-gradient(circle, rgba(139, 151, 163, 0.12) 1px, transparent 1px),
+        radial-gradient(circle, var(--section-dot-color) 1px, transparent 1px),
         var(--panel);
-    background-size: auto, auto, 28px 28px, auto;
+    background-size: auto, auto, var(--section-dot-spacing) var(--section-dot-spacing), auto;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
 }
 
