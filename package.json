@@ -1,0 +1,10 @@
+{
+  "name": "adi-memeti-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Multilingual static portfolio for Adi Memeti",
+  "scripts": {
+    "lint": "node --check js/main.js && node --check js/dot-grid.js && node --check js/pipeline-data.js && node --check js/pipeline.js && node -e \"const fs=require('fs'); for (const file of ['locales/en.json','locales/sq.json','locales/zh.json']) JSON.parse(fs.readFileSync(file,'utf8')); console.log('JavaScript and locale validation passed')\"",
+    "build": "node -e \"const fs=require('fs'); for (const file of ['index.html','css/style.css','js/main.js','js/dot-grid.js','js/pipeline-data.js','js/pipeline.js']) fs.accessSync(file); console.log('Static build validation passed')\""
+  }
+}
