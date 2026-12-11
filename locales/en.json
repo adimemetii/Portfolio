@@ -112,6 +112,13 @@
     "open": "Open AI Assistant",
     "greeting": "Hello! Ask me anything about Adi's work, skills, projects, or experience."
   },
+  "pipeline": {
+    "eyebrow": "SYSTEM OVERVIEW",
+    "home_title": "How I build",
+    "home_description": "A connected workflow from product interfaces to reliable, real-time AI experiences.",
+    "technology_title": "Technology & delivery",
+    "technology_description": "The architecture, deployment path, and measurable outcomes behind my work."
+  },
   "footer": {
     "copyright": "© 2026 Adi Memeti. All rights reserved.",
     "text": "Built with passion for Data Science and AI."

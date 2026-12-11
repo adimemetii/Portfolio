@@ -112,6 +112,13 @@
     "open": "打开 AI 助手",
     "greeting": "你好！欢迎询问 Adi 的工作、技能、项目或经历。"
   },
+  "pipeline": {
+    "eyebrow": "\u7cfb\u7edf\u6982\u89c8",
+    "home_title": "\u6211\u5982\u4f55\u6784\u5efa",
+    "home_description": "\u4ece\u4ea7\u54c1\u754c\u9762\u5230\u53ef\u9760\u7684\u5b9e\u65f6 AI \u4f53\u9a8c\u7684\u8fde\u63a5\u5de5\u4f5c\u6d41\u3002",
+    "technology_title": "\u6280\u672f\u4e0e\u4ea4\u4ed8",
+    "technology_description": "\u652f\u6491\u6211\u5de5\u4f5c\u7684\u67b6\u6784\u3001\u90e8\u7f72\u8def\u5f84\u548c\u53ef\u8861\u91cf\u7684\u7ed3\u679c\u3002"
+  },
   "footer": {
     "copyright": "© 2026 Adi Memeti. 保留所有权利。",
     "text": "为热爱数据科学与人工智能而构建。"

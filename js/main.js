@@ -220,6 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderProjects();
         renderCerts();
         renderBadges();
+        window.renderPipelineSections?.(currentLang);
         updateChatbotLanguage();
         applyReveal();
     }

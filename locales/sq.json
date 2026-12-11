@@ -112,6 +112,13 @@
     "open": "Hap asistentin AI",
     "greeting": "Përshëndetje! Pyet për punën, aftësitë, projektet ose përvojën e Adit."
   },
+  "pipeline": {
+    "eyebrow": "PAMJE E SISTEMIT",
+    "home_title": "Si e nd\u00ebrtoj",
+    "home_description": "Nj\u00eb rrjedh\u00eb e lidhur nga nd\u00ebrfaqet e produktit te p\u00ebrvojat e besueshme t\u00eb AI n\u00eb koh\u00eb reale.",
+    "technology_title": "Teknologjia dhe dor\u00ebzimi",
+    "technology_description": "Arkitektura, rruga e vendosjes dhe rezultatet e matshme pas pun\u00ebs sime."
+  },
   "footer": {
     "copyright": "© 2026 Adi Memeti. Të gjitha të drejtat e rezervuara.",
     "text": "Ndërtuar me pasion për Shkencën e të Dhënave dhe AI."
