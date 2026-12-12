@@ -2,8 +2,7 @@ import catalog from './chat-data.json' with { type: 'json' };
 
 const MODULE_STARTED_AT = performance.now();
 const DEBUG = process.env.MS_CHAT_DEBUG === '1' || process.env.ms_chat_debug === '1';
-const FAST_MODEL = process.env.MS_GROQ_MODEL || process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
-const QUALITY_MODEL = process.env.MS_GROQ_QUALITY_MODEL || process.env.GROQ_QUALITY_MODEL || 'openai/gpt-oss-120b';
+const GPT_OSS_MODEL = 'openai/gpt-oss-120b';
 const MAX_TOKENS = clampInteger(process.env.MS_GROQ_MAX_TOKENS || process.env.GROQ_MAX_TOKENS, 400, 64, 800);
 const HISTORY_LIMIT = clampInteger(process.env.MS_CHAT_HISTORY_LENGTH, 6, 2, 12);
 const CACHE_TTL_MS = clampInteger(process.env.MS_CHAT_CACHE_TTL_MS, 5 * 60 * 1000, 5_000, 60 * 60 * 1000);
@@ -170,10 +169,6 @@ function buildSystemPrompt(lang, question) {
     `COMPANY SUMMARY:\n${catalog.summary}`,
     `RELEVANT PORTFOLIO NOTES:\n${retrieved.map(chunk => `- ${chunk.text}`).join('\n')}`
   ].join('\n\n');
-}
-
-function isLongQuestion(question) {
-  return String(question || '').length > 600 || tokenize(question).length > 100;
 }
 
 function makeTimingHeader(timing) {
@@ -405,9 +400,8 @@ export default async function handler(request) {
   timing.promptMs = performance.now() - promptStartedAt;
   if (DEBUG) console.log(`[chat-timing] system-prompt-build=${timing.promptMs.toFixed(1)}ms`);
 
-  const model = isLongQuestion(question) ? QUALITY_MODEL : FAST_MODEL;
   const payload = {
-    model,
+    model: GPT_OSS_MODEL,
     messages: [{ role: 'system', content: systemPrompt }, ...messages],
     temperature: 0.3,
     max_tokens: MAX_TOKENS,

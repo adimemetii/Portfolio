@@ -25,7 +25,7 @@ npx --yes http-server . -p 4173
 
 Then open `http://127.0.0.1:4173/`. The chatbot requires the Netlify function runtime and the server-only `groq_api_key` variable (with `ms_groq_api_key`, `GROQ_API_KEY`, or `MS_GROQ_API_KEY` accepted as fallbacks); never put that value in client-side files.
 
-Chat tuning is environment-driven: `MS_GROQ_MODEL` selects the fast model (default `openai/gpt-oss-20b`), `MS_GROQ_QUALITY_MODEL` selects the long-question model (default `openai/gpt-oss-120b`), `MS_GROQ_MAX_TOKENS` controls the response cap (default `400`), `MS_CHAT_HISTORY_LENGTH` controls retained messages (default `6`), and `MS_CHAT_CACHE_TTL_MS` controls the in-memory cache (default five minutes). Set `MS_CHAT_DEBUG=1` to enable the temporary browser console timing logs, `Server-Timing` headers, and function timing logs; leave it unset in production.
+Chat tuning is environment-driven: the assistant is locked to OpenAI's `openai/gpt-oss-120b` model, `MS_GROQ_MAX_TOKENS` controls the response cap (default `400`), `MS_CHAT_HISTORY_LENGTH` controls retained messages (default `6`), and `MS_CHAT_CACHE_TTL_MS` controls the in-memory cache (default five minutes). Set `MS_CHAT_DEBUG=1` to enable the temporary browser console timing logs, `Server-Timing` headers, and function timing logs; leave it unset in production.
 
 ## Edit the pipeline
 
