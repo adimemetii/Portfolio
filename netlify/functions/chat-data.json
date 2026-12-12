@@ -1,37 +1,1376 @@
 {
-  "summary": "Adi Memeti is a Data Science Intern based in Prishtina, Kosovo, focused on Machine Learning and Data Analytics. He currently studies Computer & Software Engineering at the University of Prishtina FIEK and works at Tectigon Academy. Core tools: Python, SQL, Flask, FastAPI, Pandas, NumPy, Scikit-learn, Power BI, Tableau, Git, GitHub, VS Code and Excel. Portfolio topics include projects, education, experience, certifications, badges and contact links. If a detail is not in this summary or the retrieved portfolio notes, say it is not listed.",
+  "summary": "Adi Memeti is a Data Science Intern based in Prishtina, Kosovo, focused on Data Science and AI, Machine Learning and Data Analytics. He studies Computer Engineering at the University of Prishtina FIEK and works at Tectigon Academy. Portfolio topics include projects, education, experience, certifications, badges and contact links.",
+  "items": [
+    {
+      "id": "project-finsightai",
+      "type": "project",
+      "category": "Projects",
+      "date": "",
+      "name": {
+        "en": "FinSightAI",
+        "sq": "FinSightAI",
+        "zh": "FinSightAI"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "An AI-powered financial analysis platform designed to provide deep insights into market trends and financial data using advanced machine learning models.",
+        "sq": "Një platformë analitike financiare e fuqizuar nga AI, e dizajnuar për të ofruar njohuri të thella mbi trendet e tregut dhe të dhënat financiare duke përdorur modele të avancuara të machine learning.",
+        "zh": "一个由 AI 驱动的财务分析平台，旨在利用先进的机器学习模型提供对市场趋势和财务数据的深入洞察。"
+      },
+      "link": "https://github.com/adimemetii/finsightai",
+      "demo": "https://finsightai-3ea6.onrender.com/",
+      "source": "",
+      "image": "",
+      "tags": [
+        "AI",
+        "Machine Learning",
+        "Python",
+        "Finance"
+      ],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "project-ms-doors-and-windows",
+      "type": "project",
+      "category": "Projects",
+      "date": "",
+      "name": {
+        "en": "MS Doors and Windows",
+        "sq": "MS Doors and Windows",
+        "zh": "MS Doors and Windows"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "A professional corporate website for MS Doors and Windows, focusing on high-performance UI/UX and responsive design to showcase architectural products.",
+        "sq": "Një faqe web korporative profesionale për MS Doors and Windows, me fokus në UI/UX performuese dhe dizajn responsiv për të shfaqur produktet arkitekturore.",
+        "zh": "为 MS Doors and Windows 构建的专业企业网站，专注于高性能 UI/UX 和响应式设计，以展示建筑产品。"
+      },
+      "link": "https://github.com/adimemetii/MS-DOORS-WINDOWS",
+      "demo": "https://msdoorsandwindows.netlify.app",
+      "source": "",
+      "image": "",
+      "tags": [
+        "Responsive Design",
+        "Frontend",
+        "UI/UX"
+      ],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "project-biopackkos",
+      "type": "project",
+      "category": "Projects",
+      "date": "",
+      "name": {
+        "en": "BioPackKos",
+        "sq": "BioPackKos",
+        "zh": "BioPackKos"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "A comprehensive corporate digital ecosystem for BioPackKos, featuring a professional corporate website and an integrated e-commerce catalog. The platform focuses on high-performance UI/UX to promote eco-friendly packaging solutions and sustainable industrial materials, bridging the gap between sustainable manufacturing and digital accessibility.",
+        "sq": "Një ekosistem digjital korporativ gjithëpërfshirës për BioPackKos, i cili përfshin një faqe web profesionale dhe një katalog e-commerce të integruar. Platforma fokusohet në UI/UX performuese për të promovuar zgjidhjet e paketimit ekologjik dhe materiale industriale të qëndrueshme, duke lidhur prodhimin e qëndrueshëm me aksesueshmërinë digjitale.",
+        "zh": "为 BioPackKos 构建的全面企业数字化生态系统，包括专业企业网站和集成的电子商务目录。该平台专注于高性能 UI/UX，旨在推广环保包装解决方案和可持续工业材料，在可持续制造与数字化可访问性之间架起桥梁。"
+      },
+      "link": "https://github.com/adimemetii/BioPackKos",
+      "demo": "https://biopackkos.com",
+      "source": "",
+      "image": "",
+      "tags": [
+        "Corporate Web",
+        "E-commerce",
+        "Eco-friendly",
+        "Frontend"
+      ],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "project-cryptovision",
+      "type": "project",
+      "category": "Projects",
+      "date": "",
+      "name": {
+        "en": "CryptoVision",
+        "sq": "CryptoVision",
+        "zh": "CryptoVision"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "An advanced cryptocurrency forecasting and analytics platform that leverages machine learning to analyze market trends and predict price movements. The project implements data pipelines for real-time financial data and provides visual analytics to assist in informed trading decisions.",
+        "sq": "Një platformë e avancuar për parashikimin dhe analitikën e kriptomonedhave që shfrytëzon machine learning për të analizuar trendet e tregut dhe për të parashikuar lëvizjet e çmimeve. Projekti implementon pipeline-e të dhënash për të dhëna financiare në kohë reale dhe ofron analitikë vizuale për të ndihmuar në vendimin e informuar të tregtimit.",
+        "zh": "一个先进的加密货币预测和分析平台，利用机器学习分析市场趋势并预测价格走势。该项目实现了实时财务数据的数据管道，并提供可视化分析以辅助做出明智的交易决策。"
+      },
+      "link": "https://github.com/adimemetii/cryptovision",
+      "demo": "https://cryptovision-235t.onrender.com",
+      "source": "",
+      "image": "",
+      "tags": [
+        "ML",
+        "Financial Forecasting",
+        "Python",
+        "Data Analytics"
+      ],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "project-teb-banking-financial-analytics",
+      "type": "project",
+      "category": "Projects",
+      "date": "",
+      "name": {
+        "en": "TEB-Banking-Financial-Analytics",
+        "sq": "TEB-Banking-Financial-Analytics",
+        "zh": "TEB 银行业务财务分析"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Interactive Streamlit dashboard for analyzing the financial performance of TEB Bank. Built on open data from the University of Prishtina Datasphere (https://datasphere.uni-pr.edu/per-kosove/), it covers data cleaning, KPIs and visual analytics to explore trends in banking indicators.",
+        "sq": "Dashboard interaktiv në Streamlit për analizën financiare të TEB Bank, ndërtuar me të dhëna të hapura nga Datasphere i Universitetit të Prishtinës (https://datasphere.uni-pr.edu/per-kosove/): pastrim të dhënash, KPI dhe vizualizime për trendet e treguesve bankarë.",
+        "zh": "用于分析 TEB 银行财务表现的交互式 Streamlit 仪表板，基于普里什蒂纳大学 Datasphere 的开放数据，涵盖数据清洗、KPI 和可视化分析，以探索银行指标趋势。"
+      },
+      "link": "https://github.com/adimemetii/TEB-Banking-Financial-Analytics-Dashboard",
+      "demo": "https://tebbanking.streamlit.app/",
+      "source": "https://datasphere.uni-pr.edu/per-kosove/",
+      "image": "",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "Pandas",
+        "Plotly",
+        "Data Analytics",
+        "Open Data"
+      ],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "project-churnai",
+      "type": "project",
+      "category": "Projects",
+      "date": "",
+      "name": {
+        "en": "ChurnAI",
+        "sq": "ChurnAI",
+        "zh": "ChurnAI"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Customer churn prediction using XGBoost, Python, and machine learning. Includes data analysis, visualization, model evaluation, and interactive customer predictions.",
+        "sq": "Customer churn prediction using XGBoost, Python, and machine learning. Includes data analysis, visualization, model evaluation, and interactive customer predictions.",
+        "zh": "Customer churn prediction using XGBoost, Python, and machine learning. Includes data analysis, visualization, model evaluation, and interactive customer predictions."
+      },
+      "link": "https://github.com/adimemetii/ChurnAI",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [
+        "XGBoost",
+        "Python",
+        "Machine Learning",
+        "Data Analysis",
+        "Visualization"
+      ],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "project-safecity-analytics-los-angeles-crime-forecasting",
+      "type": "project",
+      "category": "Projects",
+      "date": "",
+      "name": {
+        "en": "SafeCity-Analytics-Los-Angeles-Crime-Forecasting",
+        "sq": "SafeCity-Analytics-Los-Angeles-Crime-Forecasting",
+        "zh": "SafeCity-Analytics-Los-Angeles-Crime-Forecasting"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "CrimeVision AI analyzes Los Angeles crime trends using Python and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months.",
+        "sq": "CrimeVision AI analyzes Los Angeles crime trends using Python and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months.",
+        "zh": "CrimeVision AI analyzes Los Angeles crime trends using Python and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months."
+      },
+      "link": "https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [
+        "XGBoost",
+        "Python",
+        "Crime Analytics",
+        "Data Visualization",
+        "Forecasting"
+      ],
+      "verify": false,
+      "aliases": [
+        "SafeCity",
+        "Safe City",
+        "SafeCity Analytics",
+        "CrimeVision AI"
+      ]
+    },
+    {
+      "id": "project-vitiaconnect",
+      "type": "project",
+      "category": "Projects",
+      "date": "",
+      "name": {
+        "en": "VitiaConnect",
+        "sq": "VitiaConnect",
+        "zh": "VitiaConnect"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "A digital civic platform connecting citizens with the Municipality of Vitia. Citizens can report local issues with photos and locations, track progress, and communicate with administrators, while officials manage reports, update statuses, analyze data, and improve public services.",
+        "sq": "Një platformë civic tech për analizimin, gjurmimin dhe raportimin e problemeve të raportuara nga qytetarët për Komunën e Vitisë, duke ndihmuar në transparencë dhe përcjelljen e çështjeve lokale.",
+        "zh": "一个公民科技平台，用于分析、跟踪和报告维蒂市居民提交的问题，帮助提高透明度并跟进当地事务。"
+      },
+      "link": "https://github.com/adimemetii/vitiaconnect",
+      "demo": "https://vitiaconnect.onrender.com",
+      "source": "",
+      "image": "",
+      "tags": [
+        "Civic Tech",
+        "Citizen Reporting",
+        "Issue Tracking",
+        "Municipal Services",
+        "Data Analytics"
+      ],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "cert-intro-to-machine-learning",
+      "type": "cert",
+      "category": "Certifications",
+      "date": "",
+      "name": {
+        "en": "Intro to Machine Learning",
+        "sq": "Hyrje në Machine Learning",
+        "zh": "机器学习入门"
+      },
+      "issuer": {
+        "en": "Kaggle",
+        "sq": "Kaggle",
+        "zh": "Kaggle"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "https://www.kaggle.com/learn/certification/adimemeti/intro-to-machine-learning",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/intorml.jpg",
+      "tags": [],
+      "verify": true,
+      "aliases": []
+    },
+    {
+      "id": "cert-python-data-science",
+      "type": "cert",
+      "category": "Certifications",
+      "date": "",
+      "name": {
+        "en": "Python & Data Science",
+        "sq": "Python & Data Science",
+        "zh": "Python 与数据科学"
+      },
+      "issuer": {
+        "en": "Tectigon Academy",
+        "sq": "Tectigon Academy",
+        "zh": "Tectigon Academy"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/p&ds.jpg",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "cert-intermediate-machine-learning",
+      "type": "cert",
+      "category": "Certifications",
+      "date": "",
+      "name": {
+        "en": "Intermediate Machine Learning",
+        "sq": "Machine Learning i Ndërmjetëm",
+        "zh": "中级机器学习"
+      },
+      "issuer": {
+        "en": "Kaggle",
+        "sq": "Kaggle",
+        "zh": "Kaggle"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "https://www.kaggle.com/learn/certification/adimemeti/intermediate-machine-learning",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/intermediateml.jpg",
+      "tags": [],
+      "verify": true,
+      "aliases": []
+    },
+    {
+      "id": "cert-programming-fundamentals",
+      "type": "cert",
+      "category": "Certifications",
+      "date": "",
+      "name": {
+        "en": "Programming Fundamentals",
+        "sq": "Bazat e Programimit",
+        "zh": "编程基础"
+      },
+      "issuer": {
+        "en": "Për Programera",
+        "sq": "Për Programera",
+        "zh": "Për Programera"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/pp.jpg",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "badge-linux-unhatched",
+      "type": "badge",
+      "category": "Badges",
+      "date": "",
+      "name": {
+        "en": "Linux Unhatched",
+        "sq": "Linux Unhatched",
+        "zh": "Linux Unhatched"
+      },
+      "issuer": {
+        "en": "Cisco",
+        "sq": "Cisco",
+        "zh": "Cisco"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "https://www.netacad.com/certificates/?issuanceId=703f2196-e6c1-4166-b3ec-2308c3247cfd",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/badgelinux.png",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "badge-python-essentials-1",
+      "type": "badge",
+      "category": "Badges",
+      "date": "",
+      "name": {
+        "en": "Python Essentials 1",
+        "sq": "Python Essentials 1",
+        "zh": "Python 基础 1"
+      },
+      "issuer": {
+        "en": "Cisco",
+        "sq": "Cisco",
+        "zh": "Cisco"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "https://www.netacad.com/certificates/?issuanceId=ac453b94-15f4-44b9-ad51-d9aaffa4013e",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/badgepythonessentials1.png",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "badge-python-essentials-2",
+      "type": "badge",
+      "category": "Badges",
+      "date": "",
+      "name": {
+        "en": "Python Essentials 2",
+        "sq": "Python Essentials 2",
+        "zh": "Python 基础 2"
+      },
+      "issuer": {
+        "en": "Cisco",
+        "sq": "Cisco",
+        "zh": "Cisco"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "https://www.netacad.com/certificates/?issuanceId=ac453b94-15f4-44b9-ad51-d9aaffa4013e",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/badgepythonessentials2.png",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "badge-generative-ai-fundamentals",
+      "type": "badge",
+      "category": "Badges",
+      "date": "",
+      "name": {
+        "en": "Generative AI Fundamentals",
+        "sq": "Bazat e AI Gjenerative",
+        "zh": "生成式人工智能基础"
+      },
+      "issuer": {
+        "en": "Databricks",
+        "sq": "Databricks",
+        "zh": "Databricks"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "https://credentials.databricks.com/33447a19-1008-467a-a568-5404fb36cdb1",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/badgegenai.png.png",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "badge-analytics-fundamentals",
+      "type": "badge",
+      "category": "Badges",
+      "date": "",
+      "name": {
+        "en": "Analytics Fundamentals",
+        "sq": "Analytics Fundamentals",
+        "zh": "Analytics Fundamentals"
+      },
+      "issuer": {
+        "en": "Databricks",
+        "sq": "Databricks",
+        "zh": "Databricks"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "assets/docs/analyticsfundamentals.pdf",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/analytics-transparent.png",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "badge-introduction-to-data-science",
+      "type": "badge",
+      "category": "Badges",
+      "date": "",
+      "name": {
+        "en": "Introduction to Data Science",
+        "sq": "Hyrje në Shkencën e të Dhënave",
+        "zh": "数据科学入门"
+      },
+      "issuer": {
+        "en": "Cisco",
+        "sq": "Cisco",
+        "zh": "Cisco"
+      },
+      "description": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "link": "https://www.netacad.com/certificates/?issuanceId=a6c82f09-308e-476f-87bd-6563e1d8bb95",
+      "demo": "",
+      "source": "",
+      "image": "assets/images/badgeds.png",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-programming-python",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Python",
+        "sq": "Python",
+        "zh": "Python"
+      },
+      "category": {
+        "en": "Programming",
+        "sq": "Programimi",
+        "zh": "编程语言"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Python (Programming)",
+        "sq": "Python (Programimi)",
+        "zh": "Python (编程语言)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-programming-sql",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "SQL",
+        "sq": "SQL",
+        "zh": "SQL"
+      },
+      "category": {
+        "en": "Programming",
+        "sq": "Programimi",
+        "zh": "编程语言"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "SQL (Programming)",
+        "sq": "SQL (Programimi)",
+        "zh": "SQL (编程语言)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-programming-flask",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Flask",
+        "sq": "Flask",
+        "zh": "Flask"
+      },
+      "category": {
+        "en": "Programming",
+        "sq": "Programimi",
+        "zh": "编程语言"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Flask (Programming)",
+        "sq": "Flask (Programimi)",
+        "zh": "Flask (编程语言)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-programming-fastapi",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "FastAPI",
+        "sq": "FastAPI",
+        "zh": "FastAPI"
+      },
+      "category": {
+        "en": "Programming",
+        "sq": "Programimi",
+        "zh": "编程语言"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "FastAPI (Programming)",
+        "sq": "FastAPI (Programimi)",
+        "zh": "FastAPI (编程语言)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-data-science-pandas",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Pandas",
+        "sq": "Pandas",
+        "zh": "Pandas"
+      },
+      "category": {
+        "en": "Data Science",
+        "sq": "Shkenca e të Dhënave",
+        "zh": "数据科学"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Pandas (Data Science)",
+        "sq": "Pandas (Shkenca e të Dhënave)",
+        "zh": "Pandas (数据科学)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-data-science-numpy",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "NumPy",
+        "sq": "NumPy",
+        "zh": "NumPy"
+      },
+      "category": {
+        "en": "Data Science",
+        "sq": "Shkenca e të Dhënave",
+        "zh": "数据科学"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "NumPy (Data Science)",
+        "sq": "NumPy (Shkenca e të Dhënave)",
+        "zh": "NumPy (数据科学)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-data-science-scikit-learn",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Scikit-learn",
+        "sq": "Scikit-learn",
+        "zh": "Scikit-learn"
+      },
+      "category": {
+        "en": "Data Science",
+        "sq": "Shkenca e të Dhënave",
+        "zh": "数据科学"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Scikit-learn (Data Science)",
+        "sq": "Scikit-learn (Shkenca e të Dhënave)",
+        "zh": "Scikit-learn (数据科学)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-machine-learning-regression",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Regression",
+        "sq": "Regresioni",
+        "zh": "回归"
+      },
+      "category": {
+        "en": "Machine Learning",
+        "sq": "Machine Learning",
+        "zh": "机器学习"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Regression (Machine Learning)",
+        "sq": "Regresioni (Machine Learning)",
+        "zh": "回归 (机器学习)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-machine-learning-classification",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Classification",
+        "sq": "Klasifikimi",
+        "zh": "分类"
+      },
+      "category": {
+        "en": "Machine Learning",
+        "sq": "Machine Learning",
+        "zh": "机器学习"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Classification (Machine Learning)",
+        "sq": "Klasifikimi (Machine Learning)",
+        "zh": "分类 (机器学习)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-machine-learning-feature-engineering",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Feature Engineering",
+        "sq": "Inxhinieria e Veçorive",
+        "zh": "特征工程"
+      },
+      "category": {
+        "en": "Machine Learning",
+        "sq": "Machine Learning",
+        "zh": "机器学习"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Feature Engineering (Machine Learning)",
+        "sq": "Inxhinieria e Veçorive (Machine Learning)",
+        "zh": "特征工程 (机器学习)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-machine-learning-model-evaluation",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Model Evaluation",
+        "sq": "Vlerësimi i Modelit",
+        "zh": "模型评估"
+      },
+      "category": {
+        "en": "Machine Learning",
+        "sq": "Machine Learning",
+        "zh": "机器学习"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Model Evaluation (Machine Learning)",
+        "sq": "Vlerësimi i Modelit (Machine Learning)",
+        "zh": "模型评估 (机器学习)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-data-analytics-power-bi",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Power BI",
+        "sq": "Power BI",
+        "zh": "Power BI"
+      },
+      "category": {
+        "en": "Data Analytics",
+        "sq": "Analitika e të Dhënave",
+        "zh": "数据分析"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Power BI (Data Analytics)",
+        "sq": "Power BI (Analitika e të Dhënave)",
+        "zh": "Power BI (数据分析)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-data-analytics-tableau",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Tableau",
+        "sq": "Tableau",
+        "zh": "Tableau"
+      },
+      "category": {
+        "en": "Data Analytics",
+        "sq": "Analitika e të Dhënave",
+        "zh": "数据分析"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Tableau (Data Analytics)",
+        "sq": "Tableau (Analitika e të Dhënave)",
+        "zh": "Tableau (数据分析)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-data-analytics-sql",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "SQL",
+        "sq": "SQL",
+        "zh": "SQL"
+      },
+      "category": {
+        "en": "Data Analytics",
+        "sq": "Analitika e të Dhënave",
+        "zh": "数据分析"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "SQL (Data Analytics)",
+        "sq": "SQL (Analitika e të Dhënave)",
+        "zh": "SQL (数据分析)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-data-analytics-data-cleaning",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Data Cleaning",
+        "sq": "Pastrimi i të Dhënave",
+        "zh": "数据清洗"
+      },
+      "category": {
+        "en": "Data Analytics",
+        "sq": "Analitika e të Dhënave",
+        "zh": "数据分析"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Data Cleaning (Data Analytics)",
+        "sq": "Pastrimi i të Dhënave (Analitika e të Dhënave)",
+        "zh": "数据清洗 (数据分析)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-data-analytics-eda",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "EDA",
+        "sq": "EDA",
+        "zh": "EDA"
+      },
+      "category": {
+        "en": "Data Analytics",
+        "sq": "Analitika e të Dhënave",
+        "zh": "数据分析"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "EDA (Data Analytics)",
+        "sq": "EDA (Analitika e të Dhënave)",
+        "zh": "EDA (数据分析)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-tools-git",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Git",
+        "sq": "Git",
+        "zh": "Git"
+      },
+      "category": {
+        "en": "Tools",
+        "sq": "Mjetet",
+        "zh": "工具"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Git (Tools)",
+        "sq": "Git (Mjetet)",
+        "zh": "Git (工具)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-tools-github",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "GitHub",
+        "sq": "GitHub",
+        "zh": "GitHub"
+      },
+      "category": {
+        "en": "Tools",
+        "sq": "Mjetet",
+        "zh": "工具"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "GitHub (Tools)",
+        "sq": "GitHub (Mjetet)",
+        "zh": "GitHub (工具)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-tools-vs-code",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "VS Code",
+        "sq": "VS Code",
+        "zh": "VS Code"
+      },
+      "category": {
+        "en": "Tools",
+        "sq": "Mjetet",
+        "zh": "工具"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "VS Code (Tools)",
+        "sq": "VS Code (Mjetet)",
+        "zh": "VS Code (工具)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    },
+    {
+      "id": "skill-tools-excel",
+      "type": "skill",
+      "date": "",
+      "name": {
+        "en": "Excel",
+        "sq": "Excel",
+        "zh": "Excel"
+      },
+      "category": {
+        "en": "Tools",
+        "sq": "Mjetet",
+        "zh": "工具"
+      },
+      "issuer": {
+        "en": "",
+        "sq": "",
+        "zh": ""
+      },
+      "description": {
+        "en": "Excel (Tools)",
+        "sq": "Excel (Mjetet)",
+        "zh": "Excel (工具)"
+      },
+      "link": "",
+      "demo": "",
+      "source": "",
+      "image": "",
+      "tags": [],
+      "verify": false,
+      "aliases": []
+    }
+  ],
   "chunks": [
     {
-      "id": "profile-education",
-      "text": "Adi Memeti is a Data Science Intern based in Prishtina, Kosovo. He specializes in Machine Learning and Data Analytics and is passionate about turning complex data into useful insights. He currently studies Computer & Software Engineering at the University of Prishtina, Faculty of Electrical and Computer Engineering (FIEK). No start or graduation date is listed."
+      "id": "summary",
+      "text": "Adi Memeti is a Data Science Intern based in Prishtina, Kosovo, focused on Data Science and AI, Machine Learning and Data Analytics. He studies Computer Engineering at the University of Prishtina FIEK and works at Tectigon Academy. Portfolio topics include projects, education, experience, certifications, badges and contact links."
     },
     {
-      "id": "skills",
-      "text": "Skills: Python, SQL, Flask and FastAPI for programming and backend; Pandas, NumPy and Scikit-learn for data science; Regression, Classification, Feature Engineering and Model Evaluation for machine learning; Power BI, Tableau, Data Cleaning and Exploratory Data Analysis for analytics; Git, GitHub, VS Code and Excel for tools."
+      "id": "catalog-projects",
+      "text": "Complete project list. FinSightAI / FinSightAI (anchor #project-finsightai); MS Doors and Windows / MS Doors and Windows (anchor #project-ms-doors-and-windows); BioPackKos / BioPackKos (anchor #project-biopackkos); CryptoVision / CryptoVision (anchor #project-cryptovision); TEB-Banking-Financial-Analytics / TEB-Banking-Financial-Analytics (anchor #project-teb-banking-financial-analytics); ChurnAI / ChurnAI (anchor #project-churnai); SafeCity-Analytics-Los-Angeles-Crime-Forecasting / SafeCity-Analytics-Los-Angeles-Crime-Forecasting (anchor #project-safecity-analytics-los-angeles-crime-forecasting); VitiaConnect / VitiaConnect (anchor #project-vitiaconnect)"
     },
     {
-      "id": "projects-finance-web",
-      "text": "Projects: FinSightAI is an AI-powered financial analysis platform for market trends and financial data. GitHub: https://github.com/adimemetii/finsightai . Live demo: https://finsightai-3ea6.onrender.com/ . MS Doors and Windows is a responsive corporate website for architectural products, focused on UI/UX and modern frontend design. GitHub: https://github.com/adimemetii/MS-DOORS-WINDOWS . Live demo: https://msdoorsandwindows.netlify.app . BioPackKos is a corporate website promoting eco-friendly packaging solutions. GitHub: https://github.com/adimemetii/BioPackKos . Live demo: https://biopackkos.com ."
+      "id": "catalog-certifications",
+      "text": "Complete certification list. Intro to Machine Learning / Hyrje në Machine Learning (anchor #cert-intro-to-machine-learning); Python & Data Science / Python & Data Science (anchor #cert-python-data-science); Intermediate Machine Learning / Machine Learning i Ndërmjetëm (anchor #cert-intermediate-machine-learning); Programming Fundamentals / Bazat e Programimit (anchor #cert-programming-fundamentals)"
     },
     {
-      "id": "projects-analytics",
-      "text": "Projects: CryptoVision is a cryptocurrency forecasting and analytics project using machine learning, with public GitHub and live demo. GitHub: https://github.com/adimemetii/cryptovision . Live demo: https://cryptovision-235t.onrender.com . TEB-Banking-Financial-Analytics is an interactive Streamlit dashboard for TEB Bank financial performance using Python, Streamlit, Pandas, Plotly, KPIs and open University of Prishtina Datasphere data. GitHub: https://github.com/adimemetii/TEB-Banking-Financial-Analytics-Dashboard . Live demo: https://tebbanking.streamlit.app/ . Data source: https://datasphere.uni-pr.edu/per-kosove/ ."
+      "id": "catalog-badges",
+      "text": "Complete badge list. Linux Unhatched / Linux Unhatched (anchor #badge-linux-unhatched); Python Essentials 1 / Python Essentials 1 (anchor #badge-python-essentials-1); Python Essentials 2 / Python Essentials 2 (anchor #badge-python-essentials-2); Generative AI Fundamentals / Bazat e AI Gjenerative (anchor #badge-generative-ai-fundamentals); Analytics Fundamentals / Analytics Fundamentals (anchor #badge-analytics-fundamentals); Introduction to Data Science / Hyrje në Shkencën e të Dhënave (anchor #badge-introduction-to-data-science)"
     },
     {
-      "id": "projects-ml-civic",
-      "text": "Projects: ChurnAI predicts customer churn with XGBoost and Python, including analysis, visualization, model evaluation and interactive predictions. GitHub: https://github.com/adimemetii/ChurnAI . SafeCity, also called Safe City, SafeCity Analytics, or CrimeVision AI, is the SafeCity-Analytics-Los-Angeles-Crime-Forecasting project. It analyzes Los Angeles crime data and crime trends with Python, Pandas and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months. Its public source is the GitHub repository https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting . For current repository details, datasets or implementation details, search that public GitHub source on the web before answering. VitiaConnect is a civic platform for Municipality of Vitia where citizens report issues and officials manage, analyze and improve services. GitHub: https://github.com/adimemetii/vitiaconnect . Live demo: https://vitiaconnect.onrender.com ."
+      "id": "catalog-skills",
+      "text": "Complete skill list. Python / Python (anchor #skill-programming-python); SQL / SQL (anchor #skill-programming-sql); Flask / Flask (anchor #skill-programming-flask); FastAPI / FastAPI (anchor #skill-programming-fastapi); Pandas / Pandas (anchor #skill-data-science-pandas); NumPy / NumPy (anchor #skill-data-science-numpy); Scikit-learn / Scikit-learn (anchor #skill-data-science-scikit-learn); Regression / Regresioni (anchor #skill-machine-learning-regression); Classification / Klasifikimi (anchor #skill-machine-learning-classification); Feature Engineering / Inxhinieria e Veçorive (anchor #skill-machine-learning-feature-engineering); Model Evaluation / Vlerësimi i Modelit (anchor #skill-machine-learning-model-evaluation); Power BI / Power BI (anchor #skill-data-analytics-power-bi); Tableau / Tableau (anchor #skill-data-analytics-tableau); SQL / SQL (anchor #skill-data-analytics-sql); Data Cleaning / Pastrimi i të Dhënave (anchor #skill-data-analytics-data-cleaning); EDA / EDA (anchor #skill-data-analytics-eda); Git / Git (anchor #skill-tools-git); GitHub / GitHub (anchor #skill-tools-github); VS Code / VS Code (anchor #skill-tools-vs-code); Excel / Excel (anchor #skill-tools-excel)"
     },
     {
-      "id": "credentials",
-      "text": "Certifications: Intro to Machine Learning (Kaggle), Python & Data Science (Tectigon Academy), Intermediate Machine Learning (Kaggle), and Programming Fundamentals (Per Programera). Professional badges: Linux Unhatched and Python Essentials 1 & 2 (Cisco), Generative AI Fundamentals and Analytics Fundamentals (Databricks), and Introduction to Data Science (Cisco)."
+      "id": "project-finsightai",
+      "text": "project: FinSightAI / FinSightAI. Anchor: #project-finsightai. An AI-powered financial analysis platform designed to provide deep insights into market trends and financial data using advanced machine learning models. Link: https://github.com/adimemetii/finsightai. Live demo: https://finsightai-3ea6.onrender.com/"
     },
     {
-      "id": "experience-contact",
-      "text": "Experience: Adi is currently working as a Data Science Intern at Tectigon Academy, refining skills and contributing to real-world projects. Contact: email adimemeti97@gmail.com, LinkedIn adi-memeti-880b31237, GitHub adimemetii, phone +38348240869. The portfolio lists Prishtina, Kosovo as his base but does not list a street address or opening hours."
+      "id": "project-ms-doors-and-windows",
+      "text": "project: MS Doors and Windows / MS Doors and Windows. Anchor: #project-ms-doors-and-windows. A professional corporate website for MS Doors and Windows, focusing on high-performance UI/UX and responsive design to showcase architectural products. Link: https://github.com/adimemetii/MS-DOORS-WINDOWS. Live demo: https://msdoorsandwindows.netlify.app"
+    },
+    {
+      "id": "project-biopackkos",
+      "text": "project: BioPackKos / BioPackKos. Anchor: #project-biopackkos. A comprehensive corporate digital ecosystem for BioPackKos, featuring a professional corporate website and an integrated e-commerce catalog. The platform focuses on high-performance UI/UX to promote eco-friendly packaging solutions and sustainable industrial materials, bridging the gap between sustainable manufacturing and digital accessibility. Link: https://github.com/adimemetii/BioPackKos. Live demo: https://biopackkos.com"
+    },
+    {
+      "id": "project-cryptovision",
+      "text": "project: CryptoVision / CryptoVision. Anchor: #project-cryptovision. An advanced cryptocurrency forecasting and analytics platform that leverages machine learning to analyze market trends and predict price movements. The project implements data pipelines for real-time financial data and provides visual analytics to assist in informed trading decisions. Link: https://github.com/adimemetii/cryptovision. Live demo: https://cryptovision-235t.onrender.com"
+    },
+    {
+      "id": "project-teb-banking-financial-analytics",
+      "text": "project: TEB-Banking-Financial-Analytics / TEB-Banking-Financial-Analytics. Anchor: #project-teb-banking-financial-analytics. Interactive Streamlit dashboard for analyzing the financial performance of TEB Bank. Built on open data from the University of Prishtina Datasphere (https://datasphere.uni-pr.edu/per-kosove/), it covers data cleaning, KPIs and visual analytics to explore trends in banking indicators. Link: https://github.com/adimemetii/TEB-Banking-Financial-Analytics-Dashboard. Live demo: https://tebbanking.streamlit.app/. Source: https://datasphere.uni-pr.edu/per-kosove/"
+    },
+    {
+      "id": "project-churnai",
+      "text": "project: ChurnAI / ChurnAI. Anchor: #project-churnai. Customer churn prediction using XGBoost, Python, and machine learning. Includes data analysis, visualization, model evaluation, and interactive customer predictions. Link: https://github.com/adimemetii/ChurnAI"
+    },
+    {
+      "id": "project-safecity-analytics-los-angeles-crime-forecasting",
+      "text": "project: SafeCity-Analytics-Los-Angeles-Crime-Forecasting / SafeCity-Analytics-Los-Angeles-Crime-Forecasting. Anchor: #project-safecity-analytics-los-angeles-crime-forecasting. CrimeVision AI analyzes Los Angeles crime trends using Python and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months. Also known as: SafeCity, Safe City, SafeCity Analytics, CrimeVision AI. Link: https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting"
+    },
+    {
+      "id": "project-vitiaconnect",
+      "text": "project: VitiaConnect / VitiaConnect. Anchor: #project-vitiaconnect. A digital civic platform connecting citizens with the Municipality of Vitia. Citizens can report local issues with photos and locations, track progress, and communicate with administrators, while officials manage reports, update statuses, analyze data, and improve public services. Link: https://github.com/adimemetii/vitiaconnect. Live demo: https://vitiaconnect.onrender.com"
+    },
+    {
+      "id": "cert-intro-to-machine-learning",
+      "text": "cert: Intro to Machine Learning / Hyrje në Machine Learning. Anchor: #cert-intro-to-machine-learning. Issuer: Kaggle.  Link: https://www.kaggle.com/learn/certification/adimemeti/intro-to-machine-learning"
+    },
+    {
+      "id": "cert-python-data-science",
+      "text": "cert: Python & Data Science / Python & Data Science. Anchor: #cert-python-data-science. Issuer: Tectigon Academy."
+    },
+    {
+      "id": "cert-intermediate-machine-learning",
+      "text": "cert: Intermediate Machine Learning / Machine Learning i Ndërmjetëm. Anchor: #cert-intermediate-machine-learning. Issuer: Kaggle.  Link: https://www.kaggle.com/learn/certification/adimemeti/intermediate-machine-learning"
+    },
+    {
+      "id": "cert-programming-fundamentals",
+      "text": "cert: Programming Fundamentals / Bazat e Programimit. Anchor: #cert-programming-fundamentals. Issuer: Për Programera."
+    },
+    {
+      "id": "badge-linux-unhatched",
+      "text": "badge: Linux Unhatched / Linux Unhatched. Anchor: #badge-linux-unhatched. Issuer: Cisco.  Link: https://www.netacad.com/certificates/?issuanceId=703f2196-e6c1-4166-b3ec-2308c3247cfd"
+    },
+    {
+      "id": "badge-python-essentials-1",
+      "text": "badge: Python Essentials 1 / Python Essentials 1. Anchor: #badge-python-essentials-1. Issuer: Cisco.  Link: https://www.netacad.com/certificates/?issuanceId=ac453b94-15f4-44b9-ad51-d9aaffa4013e"
+    },
+    {
+      "id": "badge-python-essentials-2",
+      "text": "badge: Python Essentials 2 / Python Essentials 2. Anchor: #badge-python-essentials-2. Issuer: Cisco.  Link: https://www.netacad.com/certificates/?issuanceId=ac453b94-15f4-44b9-ad51-d9aaffa4013e"
+    },
+    {
+      "id": "badge-generative-ai-fundamentals",
+      "text": "badge: Generative AI Fundamentals / Bazat e AI Gjenerative. Anchor: #badge-generative-ai-fundamentals. Issuer: Databricks.  Link: https://credentials.databricks.com/33447a19-1008-467a-a568-5404fb36cdb1"
+    },
+    {
+      "id": "badge-analytics-fundamentals",
+      "text": "badge: Analytics Fundamentals / Analytics Fundamentals. Anchor: #badge-analytics-fundamentals. Issuer: Databricks.  Link: assets/docs/analyticsfundamentals.pdf"
+    },
+    {
+      "id": "badge-introduction-to-data-science",
+      "text": "badge: Introduction to Data Science / Hyrje në Shkencën e të Dhënave. Anchor: #badge-introduction-to-data-science. Issuer: Cisco.  Link: https://www.netacad.com/certificates/?issuanceId=a6c82f09-308e-476f-87bd-6563e1d8bb95"
+    },
+    {
+      "id": "skill-programming-python",
+      "text": "skill: Python / Python. Anchor: #skill-programming-python. Category: Programming. Python (Programming)"
+    },
+    {
+      "id": "skill-programming-sql",
+      "text": "skill: SQL / SQL. Anchor: #skill-programming-sql. Category: Programming. SQL (Programming)"
+    },
+    {
+      "id": "skill-programming-flask",
+      "text": "skill: Flask / Flask. Anchor: #skill-programming-flask. Category: Programming. Flask (Programming)"
+    },
+    {
+      "id": "skill-programming-fastapi",
+      "text": "skill: FastAPI / FastAPI. Anchor: #skill-programming-fastapi. Category: Programming. FastAPI (Programming)"
+    },
+    {
+      "id": "skill-data-science-pandas",
+      "text": "skill: Pandas / Pandas. Anchor: #skill-data-science-pandas. Category: Data Science. Pandas (Data Science)"
+    },
+    {
+      "id": "skill-data-science-numpy",
+      "text": "skill: NumPy / NumPy. Anchor: #skill-data-science-numpy. Category: Data Science. NumPy (Data Science)"
+    },
+    {
+      "id": "skill-data-science-scikit-learn",
+      "text": "skill: Scikit-learn / Scikit-learn. Anchor: #skill-data-science-scikit-learn. Category: Data Science. Scikit-learn (Data Science)"
+    },
+    {
+      "id": "skill-machine-learning-regression",
+      "text": "skill: Regression / Regresioni. Anchor: #skill-machine-learning-regression. Category: Machine Learning. Regression (Machine Learning)"
+    },
+    {
+      "id": "skill-machine-learning-classification",
+      "text": "skill: Classification / Klasifikimi. Anchor: #skill-machine-learning-classification. Category: Machine Learning. Classification (Machine Learning)"
+    },
+    {
+      "id": "skill-machine-learning-feature-engineering",
+      "text": "skill: Feature Engineering / Inxhinieria e Veçorive. Anchor: #skill-machine-learning-feature-engineering. Category: Machine Learning. Feature Engineering (Machine Learning)"
+    },
+    {
+      "id": "skill-machine-learning-model-evaluation",
+      "text": "skill: Model Evaluation / Vlerësimi i Modelit. Anchor: #skill-machine-learning-model-evaluation. Category: Machine Learning. Model Evaluation (Machine Learning)"
+    },
+    {
+      "id": "skill-data-analytics-power-bi",
+      "text": "skill: Power BI / Power BI. Anchor: #skill-data-analytics-power-bi. Category: Data Analytics. Power BI (Data Analytics)"
+    },
+    {
+      "id": "skill-data-analytics-tableau",
+      "text": "skill: Tableau / Tableau. Anchor: #skill-data-analytics-tableau. Category: Data Analytics. Tableau (Data Analytics)"
+    },
+    {
+      "id": "skill-data-analytics-sql",
+      "text": "skill: SQL / SQL. Anchor: #skill-data-analytics-sql. Category: Data Analytics. SQL (Data Analytics)"
+    },
+    {
+      "id": "skill-data-analytics-data-cleaning",
+      "text": "skill: Data Cleaning / Pastrimi i të Dhënave. Anchor: #skill-data-analytics-data-cleaning. Category: Data Analytics. Data Cleaning (Data Analytics)"
+    },
+    {
+      "id": "skill-data-analytics-eda",
+      "text": "skill: EDA / EDA. Anchor: #skill-data-analytics-eda. Category: Data Analytics. EDA (Data Analytics)"
+    },
+    {
+      "id": "skill-tools-git",
+      "text": "skill: Git / Git. Anchor: #skill-tools-git. Category: Tools. Git (Tools)"
+    },
+    {
+      "id": "skill-tools-github",
+      "text": "skill: GitHub / GitHub. Anchor: #skill-tools-github. Category: Tools. GitHub (Tools)"
+    },
+    {
+      "id": "skill-tools-vs-code",
+      "text": "skill: VS Code / VS Code. Anchor: #skill-tools-vs-code. Category: Tools. VS Code (Tools)"
+    },
+    {
+      "id": "skill-tools-excel",
+      "text": "skill: Excel / Excel. Anchor: #skill-tools-excel. Category: Tools. Excel (Tools)"
     },
     {
       "id": "navigation-policy",
-      "text": "Navigation tags: about -> [NAV: #about], skills -> [NAV: #skills], projects -> [NAV: #projects], certifications -> [NAV: #certifications], badges -> [NAV: #badges], CV/resume -> [NAV: #cv], contact -> [NAV: #contact], home -> [NAV: #home]. Use one tag at the start only when the visitor asks to go to a section."
+      "text": "Every project, certification, badge and skill has an exact navigation anchor. Use the relevant anchor tag in the form [NAV: #project-slug], [NAV: #cert-slug], [NAV: #badge-slug] or [NAV: #skill-category-slug]. Use navigation tags for specific item requests and keep the exact anchor from the portfolio notes."
     }
   ]
 }

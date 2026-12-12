@@ -1,4 +1,5 @@
 [build]
+  command = "node tools/generate_chat_data.js"
   publish = "."
   functions = "netlify/functions"
 

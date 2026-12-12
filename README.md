@@ -1,6 +1,6 @@
 # Adi Memeti Portfolio
 
-A multilingual static portfolio for Adi Memeti, focused on data science, AI, software engineering, and selected projects. The site keeps its existing English, Albanian, and Chinese content, language switcher, contact links, and Netlify chatbot function.
+A multilingual static portfolio for Adi Memeti, focused on data science, AI, and selected projects. The site keeps its existing English, Albanian, and Chinese content, language switcher, contact links, and Netlify chatbot function.
 
 ## Structure
 

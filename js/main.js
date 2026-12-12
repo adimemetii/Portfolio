@@ -6,6 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentLang = 'en';
     let translations = {};
+    let portfolioKnowledge = { items: [] };
+    const portfolioKnowledgePromise = fetch('data/portfolio.json')
+        .then(response => response.ok ? response.json() : { items: [] })
+        .then(data => { portfolioKnowledge = data; return data; })
+        .catch(() => portfolioKnowledge);
 
     const certificates = [
         {
@@ -433,9 +438,32 @@ document.addEventListener('DOMContentLoaded', () => {
             .trim();
     }
 
-    function findNavigationTarget(text) {
+    function repairMojibake(value) {
+        let current = String(value || '');
+        for (let attempt = 0; attempt < 2 && /[ÃÂâð�]/.test(current); attempt += 1) {
+            const bytes = new Uint8Array([...current].map(char => char.charCodeAt(0) & 0xff));
+            const repaired = new TextDecoder('utf-8').decode(bytes);
+            if (repaired === current || repaired.includes('�')) break;
+            current = repaired;
+        }
+        return current;
+    }
+
+    function slugify(value) {
+        return repairMojibake(value)
+            .normalize('NFKD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLocaleLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '') || 'item';
+    }
+
+    function itemAnchor(type, value, category = '') {
+        return `#${type}-${category ? `${slugify(category)}-` : ''}${slugify(value)}`;
+    }
+
+    function findSectionNavigationTarget(text) {
         const normalized = normalizeNavigationText(text);
-        if (projectNavigationTerms.some(term => normalized.includes(normalizeNavigationText(term)))) return '#projects';
         const navigationPriority = [
             '#projects',
             '#skills',
@@ -456,6 +484,52 @@ document.addEventListener('DOMContentLoaded', () => {
         return isDirectSectionRequest || hasNavigationIntent ? match[0] : null;
     }
 
+    function navigationTypeHint(normalized) {
+        if (/\b(certificat|certif|certificate|credential)\w*\b/i.test(normalized)) return 'cert';
+        if (/\b(badge|distinktiv)\w*\b/i.test(normalized)) return 'badge';
+        if (/\b(skill|aftesi|aftesi(te)?|ability|abilities)\w*\b/i.test(normalized)) return 'skill';
+        if (/\b(project|projekt|projekti)\w*\b/i.test(normalized)) return 'project';
+        return '';
+    }
+
+    function itemMatchScore(item, normalized, typeHint) {
+        if (typeHint && item.type !== typeHint) return 0;
+        const labels = [item.name?.en, item.name?.sq, ...(item.aliases || []), item.id]
+            .filter(Boolean)
+            .map(normalizeNavigationText);
+        const queryTokens = normalized.split(/[^a-z0-9]+/).filter(token => token.length > 2);
+        const searchable = labels.join(' ');
+        let score = 0;
+        labels.forEach(label => {
+            if (label.length > 2 && normalized.includes(label)) score = Math.max(score, 120);
+        });
+        const matchedTokens = queryTokens.filter(token => searchable.includes(token));
+        score += matchedTokens.length * 22;
+        if (matchedTokens.length && matchedTokens.length >= Math.min(2, queryTokens.length)) score += 35;
+        return score;
+    }
+
+    function findNavigationTargets(text) {
+        const normalized = normalizeNavigationText(text);
+        const items = Array.isArray(portfolioKnowledge.items) ? portfolioKnowledge.items : [];
+        const typeHint = navigationTypeHint(normalized);
+        const scored = items
+            .map(item => ({ item, score: itemMatchScore(item, normalized, typeHint) }))
+            .filter(entry => entry.score > 0)
+            .sort((left, right) => right.score - left.score);
+        if (scored.length) {
+            const top = scored[0].score;
+            if (top >= 120) return scored.filter(entry => entry.score >= top).slice(0, 4).map(entry => entry.item);
+            if (top >= 45) return scored.filter(entry => entry.score >= top - 12).slice(0, 4).map(entry => entry.item);
+        }
+        const wantsCompleteList = /\b(what|which|list|all|have|do you have|show|tell me|cilat|cilet|trego|shfaq)\b/i.test(normalized);
+        if (typeHint && wantsCompleteList) return items.filter(item => item.type === typeHint);
+        if (projectNavigationTerms.some(term => normalized.includes(normalizeNavigationText(term)))) {
+            return items.filter(item => item.type === 'project' && item.aliases?.some(alias => normalized.includes(normalizeNavigationText(alias))));
+        }
+        return [];
+    }
+
     function isProjectQuestion(text) {
         const normalized = text
             .toLocaleLowerCase()
@@ -471,6 +545,31 @@ document.addEventListener('DOMContentLoaded', () => {
         const navbarHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 0;
         const targetTop = Math.max(0, window.scrollY + targetSection.getBoundingClientRect().top - navbarHeight - 18);
         window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        if (/^#(project|cert|badge|skill)-/.test(sectionId)) {
+            document.querySelectorAll('.chat-target-highlight').forEach(element => element.classList.remove('chat-target-highlight'));
+            targetSection.classList.remove('chat-target-highlight');
+            void targetSection.offsetWidth;
+            targetSection.classList.add('chat-target-highlight');
+            window.setTimeout(() => targetSection.classList.remove('chat-target-highlight'), 2200);
+        }
+    }
+
+    function renderNavigationChoices(items) {
+        if (!items.length) return;
+        const message = addChatMessage('assistant', '');
+        message.classList.add('chat-navigation-choices');
+        const title = document.createElement('span');
+        title.textContent = currentLang === 'sq' ? 'Zgjidh një element për ta hapur:' : 'Choose an item to open:';
+        message.appendChild(title);
+        items.forEach(item => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'chat-nav-choice';
+            button.textContent = item.name?.[currentLang] || item.name?.en || item.id;
+            button.addEventListener('click', () => navigateToSection(`#${item.id}`));
+            message.appendChild(button);
+        });
+        chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
     function addChatMessage(role, text) {
@@ -531,10 +630,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return message;
     }
 
-    function formatAssistantReply(rawText, requestedSection, question) {
+    function formatAssistantReply(rawText, requestedSection, question, targetCount = 0) {
         let replyText = String(rawText || '').trim();
         const navMatch = replyText.match(/\[NAV:\s*(#[\w-]+)\]/);
-        if (navMatch?.[1]) navigateToSection(requestedSection || navMatch[1]);
+        if (navMatch?.[1] && !(targetCount > 1 && !requestedSection)) navigateToSection(requestedSection || navMatch[1]);
         if (navMatch || requestedSection) replyText = replyText.replace(/\[NAV:\s*#[\w-]+\]\s*/g, '');
 
         if (isProjectQuestion(question) && !/\bChurnAI\b/i.test(replyText)) {
@@ -674,7 +773,13 @@ document.addEventListener('DOMContentLoaded', () => {
     async function sendChatMessage(text, { retry = false } = {}) {
         const normalizedText = String(text || '').trim().slice(0, 1600);
         if (!normalizedText || chatRequestInProgress) return;
-        const requestedSection = findNavigationTarget(normalizedText);
+        await portfolioKnowledgePromise;
+        const requestedTargets = findNavigationTargets(normalizedText);
+        const requestedSection = requestedTargets.length === 1
+            ? `#${requestedTargets[0].id}`
+            : requestedTargets.length > 1
+                ? null
+                : findSectionNavigationTarget(normalizedText);
         if (requestedSection) navigateToSection(requestedSection);
         chatRequestInProgress = true;
         activeAbortReason = '';
@@ -730,11 +835,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            const replyText = formatAssistantReply(rawReply, requestedSection, normalizedText);
+            const replyText = formatAssistantReply(rawReply, requestedSection, normalizedText, requestedTargets.length);
 
             assistantMessage.classList.remove('typing');
             assistantMessage.textContent = replyText || getChatText('error');
             conversationHistory.push({ role: 'assistant', content: rawReply });
+            if (requestedTargets.length) renderNavigationChoices(requestedTargets);
         } catch (error) {
             assistantMessage.classList.remove('typing');
             assistantMessage.remove();
@@ -774,7 +880,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="skill-category-icon"><i class="fas fa-layer-group"></i></div>
                 </div>
                 <div class="skill-list">
-                    ${cat.items.map(item => `<span class="skill-item">${item}</span>`).join('')}
+                    ${cat.items.map(item => `<span class="skill-item" id="${itemAnchor('skill', item, key).slice(1)}">${item}</span>`).join('')}
                 </div>
             `;
             container.appendChild(card);
@@ -797,6 +903,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             const description = proj.desc[currentLang];
             card.className = 'project-card reveal';
+            card.id = itemAnchor('project', proj.title.en).slice(1);
             card.style.setProperty('--project-gradient', gradient);
             card.innerHTML = `
                 <div class="project-visual">
@@ -831,6 +938,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const isLast = index === certificates.length - 1;
             const card = document.createElement('div');
             card.className = `cert-card reveal ${isLast ? 'cert-last' : ''}`;
+            card.id = itemAnchor('cert', cert.title.en).slice(1);
             card.innerHTML = `
                 <img src="${cert.img}" alt="${cert.title[currentLang]}" class="cert-img">
                 <h3>${cert.title[currentLang]}</h3>
@@ -848,6 +956,7 @@ document.addEventListener('DOMContentLoaded', () => {
         badges.forEach(badge => {
             const card = document.createElement('div');
             card.className = 'badge-card reveal';
+            card.id = itemAnchor('badge', badge.name.en).slice(1);
             const imageClass = badge.issuer.en === 'Databricks' ? 'badge-img badge-img-transparent' : 'badge-img badge-img-framed';
             card.innerHTML = `
                 <img src="${badge.img}" alt="${badge.name[currentLang]}" class="${imageClass}">

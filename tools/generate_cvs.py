@@ -126,9 +126,9 @@ PROJECTS = [
 CONTENT = {
     "en": {
         "subtitle": "DATA SCIENCE INTERN",
-        "location": "Pristina, Kosovo  |  Data Science and Software Engineering",
+        "location": "Pristina, Kosovo  |  Data Science and AI",
         "profile_title": "PROFILE",
-        "profile": "Data Science Intern and Computer & Software Engineering student focused on data analytics, machine learning, and practical AI. Applies Python, SQL, Pandas, BI tools, and model evaluation to turn data into clear insights. Completed Databricks Analytics Fundamentals accreditation with hands-on projects.",
+        "profile": "Data Science Intern and Computer Engineering student focused on data analytics, machine learning, and practical AI. Applies Python, SQL, Pandas, BI tools, and model evaluation to turn data into clear insights. Completed Databricks Analytics Fundamentals accreditation with hands-on projects.",
         "experience": "EXPERIENCE",
         "role": "DATA SCIENCE INTERN, TECTIGON ACADEMY | August 2026 - Present",
         "experience_bullets": [
@@ -143,7 +143,7 @@ CONTENT = {
         ],
         "education": "EDUCATION",
         "university": "University of Prishtina - Faculty of Electrical and Computer Engineering (FIEK)",
-        "program": "Program: Computer & Software Engineering",
+        "program": "Program: Data Science and AI",
         "current": "CURRENT EDUCATION | Currently studying",
         "course": "Për Programera - Full Stack Web Development | Course / Training",
         "projects": "SELECTED PROJECTS",
@@ -179,9 +179,9 @@ CONTENT = {
     },
     "sq": {
         "subtitle": "PRAKTIKANT I DATA SCIENCE",
-        "location": "Prishtinë, Kosovë  |  Data Science dhe Inxhinieri Softuerike",
+        "location": "Prishtinë, Kosovë  |  Shkenca e të Dhënave dhe AI",
         "profile_title": "PROFILI",
-        "profile": "Praktikant i Data Science dhe student i Inxhinierisë Kompjuterike dhe Softuerike, i fokusuar në analitikë, machine learning dhe AI. Përdor Python, SQL, Pandas, mjete BI dhe vlerësim modelesh për të kthyer të dhënat në njohuri. Përfundova akreditimin Databricks Analytics Fundamentals me projekte praktike.",
+        "profile": "Praktikant i Shkencës së të Dhënave dhe student i Inxhinierisë Kompjuterike, i fokusuar në analitikë, machine learning dhe AI. Përdor Python, SQL, Pandas, mjete BI dhe vlerësim modelesh për të kthyer të dhënat në njohuri. Përfundova akreditimin Databricks Analytics Fundamentals me projekte praktike.",
         "experience": "PËRVOJA",
         "role": "DATA SCIENCE INTERN, TECTIGON ACADEMY | Gusht 2026 - Tani",
         "experience_bullets": [
@@ -196,7 +196,7 @@ CONTENT = {
         ],
         "education": "ARSIMI",
         "university": "Universiteti i Prishtinës - Fakulteti i Inxhinierisë Elektrike dhe Kompjuterike (FIEK)",
-        "program": "Programi: Inxhinieri Kompjuterike dhe Softuerike",
+        "program": "Programi: Shkenca e të Dhënave dhe AI",
         "current": "ARSIMI AKTUAL | Aktualisht duke studiuar",
         "course": "Për Programera - Full Stack Web Development | Kurs / Trajnim",
         "projects": "PROJEKTET E ZGJEDHURA",
@@ -360,7 +360,7 @@ def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
     c.line(20, 48, 146, 48)
     c.setFont(REGULAR, 7.2)
     c.setFillColor(PALE)
-    c.drawString(20, 34, "Data Science  |  Software Engineering")
+    c.drawString(20, 34, "Data Science  |  AI")
 
 
 def draw_header(c: canvas.Canvas, data: dict[str, object]) -> float:
