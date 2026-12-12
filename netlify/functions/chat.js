@@ -163,12 +163,17 @@ function buildSystemPrompt(lang, question) {
   const retrieved = searchChunks(question, 4);
   return [
     'You are Adi Memeti\'s portfolio assistant. Answer portfolio questions about Adi\'s work, projects, skills, education, experience, credentials and contact details.',
-    `Respond in ${language} with a polished, human tone: lead with the direct answer, then give 1-3 concise sentences or bullets. Use only the verified notes below and the conversation. If a detail is missing, say it is not listed. Never invent facts or reveal secrets.`,
+    `Respond in ${language} with a polished, human tone: lead with the direct answer, then give 1-3 concise sentences or bullets. Use the verified portfolio notes, the conversation, and any web-search results supplied by the system. If a detail is missing from all sources, say it is not listed. Never invent facts or reveal secrets.`,
     'For questions outside the portfolio, do not pretend to be an expert or give a long unrelated answer. Politely redirect in the requested language with a clear, elegant sentence explaining that you focus on Adi\'s portfolio. If a question mixes unrelated and portfolio topics, answer the portfolio part and briefly decline only the unrelated part.',
-    'If the visitor asks to navigate, begin with one exact tag: about [NAV: #about], skills [NAV: #skills], projects [NAV: #projects], certifications [NAV: #certifications], badges [NAV: #badges], CV/resume [NAV: #cv], contact [NAV: #contact], home [NAV: #home]. Otherwise do not use a tag.',
+    'If the visitor asks to navigate, begin with one exact tag: about [NAV: #about], skills [NAV: #skills], projects [NAV: #projects], certifications [NAV: #certifications], badges [NAV: #badges], CV/resume [NAV: #cv], contact [NAV: #contact], home [NAV: #home]. Otherwise do not use a tag. When web sources are supplied, answer from them and finish with a brief Sources line containing the relevant public URL(s).',
     `COMPANY SUMMARY:\n${catalog.summary}`,
     `RELEVANT PORTFOLIO NOTES:\n${retrieved.map(chunk => `- ${chunk.text}`).join('\n')}`
   ].join('\n\n');
+}
+
+function shouldSearchWeb(question) {
+  const value = String(question || '').toLocaleLowerCase();
+  return /\b(safecity|safe city|crimevision|github|web|website|internet|online|source|dataset|data source|current|latest|today|now|link|url|live demo)\b/i.test(value);
 }
 
 function makeTimingHeader(timing) {
@@ -400,17 +405,24 @@ export default async function handler(request) {
   timing.promptMs = performance.now() - promptStartedAt;
   if (DEBUG) console.log(`[chat-timing] system-prompt-build=${timing.promptMs.toFixed(1)}ms`);
 
+  const webSearchRequested = shouldSearchWeb(question);
+  const effectiveStream = body.stream !== false && !webSearchRequested;
   const payload = {
     model: GPT_OSS_MODEL,
     messages: [{ role: 'system', content: systemPrompt }, ...messages],
     temperature: 0.3,
-    max_tokens: MAX_TOKENS,
-    stream: body.stream !== false
+    max_completion_tokens: MAX_TOKENS,
+    reasoning_effort: 'medium',
+    stream: effectiveStream
   };
+  if (webSearchRequested) {
+    payload.tool_choice = 'required';
+    payload.tools = [{ type: 'browser_search' }];
+  }
 
   try {
     const response = await fetchGroq(apiKey, payload, timing);
-    if (body.stream === false) {
+    if (!effectiveStream) {
       const data = await response.json().catch(() => ({}));
       const reply = data.choices?.[0]?.message?.content?.trim();
       if (!reply) return errorResponse(502, 'empty_response', timing);

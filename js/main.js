@@ -420,6 +420,11 @@ document.addEventListener('DOMContentLoaded', () => {
         '打开', '跳转', '带我去', '导航到', '滚动到', '查看'
     ];
 
+    const projectNavigationTerms = [
+        'safecity', 'safe city', 'crimevision', 'churnai', 'finsightai', 'cryptovision',
+        'teb-banking', 'biopackkos', 'vitia connect', 'vitiaconnect', 'ms doors'
+    ];
+
     function normalizeNavigationText(value) {
         return String(value || '')
             .toLocaleLowerCase()
@@ -430,6 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function findNavigationTarget(text) {
         const normalized = normalizeNavigationText(text);
+        if (projectNavigationTerms.some(term => normalized.includes(normalizeNavigationText(term)))) return '#projects';
         const navigationPriority = [
             '#projects',
             '#skills',
