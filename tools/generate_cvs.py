@@ -201,7 +201,7 @@ CONTENT = {
         "subtitle": "PRAKTIKANT I DATA SCIENCE",
         "location": "Prishtinë, Kosovë  |  Shkenca e të Dhënave dhe AI",
         "profile_title": "PROFILI",
-        "profile": "Student i Inxhinierisë Kompjuterike dhe praktikant i Shkencës së të Dhënave, me fokus në analitikë, machine learning dhe AI. Përdor Python, SQL, Pandas dhe mjete BI për t'i kthyer të dhënat në njohuri të qarta. Kam përfunduar akreditimin Databricks Analytics Fundamentals dhe trajnimin Generative AI.",
+        "profile": "Student i Inxhinierisë Kompjuterike dhe praktikant i Shkencës së të Dhënave, me fokus në analitikë, machine learning dhe AI. Përdori Python, SQL, Pandas dhe mjete BI për t'i kthyer të dhënat në njohuri të qarta. Kam përfunduar akreditimin Databricks Analytics Fundamentals dhe trajnimin Generative AI.",
         "experience": "PËRVOJA",
         "role": "DATA SCIENCE INTERN, TECTIGON ACADEMY | Gusht 2026 - Tani",
         "experience_bullets": [
