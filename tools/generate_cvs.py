@@ -165,7 +165,6 @@ CONTENT = {
         "university": "University of Prishtina",
         "faculty": "Faculty of Electrical and Computer Engineering (FIEK)",
         "department": "Department: Computer and Software Engineering",
-        "program": "Program: Data Science and AI",
         "current": "Currently studying",
         "projects": "SELECTED PROJECTS",
         "certifications": "CERTIFICATIONS & TRAINING",
@@ -221,7 +220,6 @@ CONTENT = {
         "university": "Universiteti i Prishtinës",
         "faculty": "Fakulteti i Inxhinierisë Elektrike dhe Kompjuterike (FIEK)",
         "department": "Departamenti: Inxhinieri Kompjuterike dhe Softuerike",
-        "program": "Programi: Shkenca e të Dhënave dhe AI",
         "current": "Aktualisht duke studiuar",
         "projects": "PROJEKTET E ZGJEDHURA",
         "certifications": "CERTIFIKIME & TRAJNIME",
@@ -549,9 +547,6 @@ def draw_page_one(c: canvas.Canvas, data: dict[str, object]) -> None:
     left_y = draw_lines(c, str(data["faculty"]), left_x, left_y, left_width, size=7.0, leading=8.4)
     left_y += SPACING["xs"]
     left_y = draw_lines(c, str(data["department"]), left_x, left_y, left_width, size=7.0, leading=8.4)
-    left_y += SPACING["xs"]
-    left_y = draw_lines(c, str(data["program"]), left_x, left_y, left_width, size=7.0, leading=8.4)
-    left_y += SPACING["xs"]
     left_y = draw_lines(c, str(data["current"]), left_x, left_y, left_width, font=BOLD, size=6.95, leading=8.2, color=BLUE) + SPACING["md"]
 
     left_y = draw_section_box(c, "ACHIEVEMENTS" if data["subtitle"].startswith("DATA") else "ARRITJET", left_x, left_right, left_y, size=9.1)
