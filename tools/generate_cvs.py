@@ -31,6 +31,16 @@ MUTED = HexColor("#52677D")
 PALE = HexColor("#F7FBFF")
 PILL = HexColor("#214E70")
 
+# Use one spacing scale throughout the CV. Values are points, matching ReportLab's
+# coordinate system and keeping the layout easy to tune without one-off offsets.
+SPACING = {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+}
+
 
 def register_fonts() -> tuple[str, str]:
     fonts_dir = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
@@ -49,45 +59,50 @@ REGULAR, BOLD = register_fonts()
 PROJECTS = [
     {
         "title": "FinSightAI",
+        "stack": "Python, Flask, MySQL, Power BI",
         "description": {
-            "en": "Developed a Python/Flask/MySQL/Power BI platform to clean and forecast business data, delivering company-scoped analytics and exports.",
-            "sq": "Zhvillova një platformë Python/Flask/MySQL/Power BI për pastrimin dhe parashikimin e të dhënave të biznesit, me analiza dhe eksporte sipas kompanisë.",
+            "en": "Cleaned and forecast business data, delivering company-scoped analytics and exports.",
+            "sq": "Pastrova dhe parashikova të dhëna biznesi, duke ofruar analiza dhe eksporte sipas kompanisë.",
         },
         "github": "https://github.com/adimemetii/finsightai",
         "live": "https://finsightai-3ea6.onrender.com/",
     },
     {
         "title": "MS Doors and Windows",
+        "stack": "HTML, JavaScript, Netlify",
         "description": {
-            "en": "Built a responsive HTML/JavaScript/Netlify corporate website to present architectural products with a performance-focused UI/UX.",
-            "sq": "Ndërtova një faqe web korporative responsive me HTML/JavaScript/Netlify për prezantimin e produkteve arkitekturore dhe UI/UX performuese.",
+            "en": "Built a responsive corporate website for architectural products with performance-focused UI/UX.",
+            "sq": "Ndërtova një faqe web korporative responsive për produkte arkitekturore me UI/UX performuese.",
         },
         "github": "https://github.com/adimemetii/MS-DOORS-WINDOWS",
         "live": "https://msdoorsandwindows.netlify.app",
     },
     {
         "title": "BioPackKos",
+        "stack": "HTML, JavaScript, Netlify",
         "description": {
-            "en": "Implemented a responsive HTML/JavaScript/Netlify corporate site and e-commerce catalog to promote eco-friendly packaging solutions.",
-            "sq": "Implementova një faqe korporative responsive dhe katalog e-commerce me HTML/JavaScript/Netlify për promovimin e zgjidhjeve ekologjike të paketimit.",
+            "en": "Built a responsive corporate site and e-commerce catalog for eco-friendly packaging solutions.",
+            "sq": "Ndërtova një faqe korporative responsive dhe katalog e-commerce për zgjidhje ekologjike paketimi.",
         },
         "github": "https://github.com/adimemetii/BioPackKos",
         "live": "https://biopackkos.com",
     },
     {
         "title": "CryptoVision",
+        "stack": "Python, Flask, MySQL, Pandas, Plotly",
         "description": {
-            "en": "Built Python/Flask/MySQL/Pandas/Plotly pipelines to clean data, visualize market patterns, and support time-aware forecasting.",
-            "sq": "Ndërtova pipeline-e Python/Flask/MySQL/Pandas/Plotly për pastrimin e të dhënave, vizualizimin e modeleve të tregut dhe parashikimin sipas kohës.",
+            "en": "Cleaned data, visualized market patterns, and supported time-aware forecasting.",
+            "sq": "Pastrova të dhëna, vizualizova modelet e tregut dhe mbështeta parashikimin sipas kohës.",
         },
         "github": "https://github.com/adimemetii/cryptovision",
         "live": "https://cryptovision-235t.onrender.com",
     },
     {
         "title": "TEB-Banking-Financial-Analytics",
+        "stack": "Python, Streamlit, Pandas, Plotly",
         "description": {
-            "en": "Analyzed 2,687 financial records in a Python/Streamlit/Pandas/Plotly dashboard; Random Forest reduced held-out RMSE by 23.8% versus the mean baseline.",
-            "sq": "Analizova 2,687 regjistrime financiare në një dashboard Python/Streamlit/Pandas/Plotly; Random Forest uli RMSE në të dhënat e testimit me 23.8% krahasuar me bazën mesatare.",
+            "en": "Analyzed 2,687 financial records; Random Forest reduced held-out RMSE by 23.8% versus the mean baseline.",
+            "sq": "Analizova 2,687 regjistrime financiare; Random Forest uli RMSE me 23.8% krahasuar me bazën mesatare.",
         },
         "github": "https://github.com/adimemetii/TEB-Banking-Financial-Analytics-Dashboard",
         "live": "https://tebbanking.streamlit.app/",
@@ -95,27 +110,30 @@ PROJECTS = [
     },
     {
         "title": "ChurnAI",
+        "stack": "Python, XGBoost, Pandas",
         "description": {
-            "en": "Developed a Python/XGBoost/Pandas churn workflow for analysis, visualization, model evaluation, and interactive customer scoring.",
-            "sq": "Zhvillova një workflow Python/XGBoost/Pandas për churn, me analizë, vizualizim, vlerësim modeli dhe vlerësim interaktiv të klientëve.",
+            "en": "Built a churn workflow for analysis, model evaluation, and interactive customer scoring.",
+            "sq": "Ndërtova një workflow për churn, analizë, vlerësim modeli dhe vlerësim interaktiv të klientëve.",
         },
         "github": "https://github.com/adimemetii/ChurnAI",
         "live": None,
     },
     {
         "title": "SafeCity-Analytics-Los-Angeles-Crime-Forecasting",
+        "stack": "Python, XGBoost, Pandas",
         "description": {
-            "en": "Analyzed Los Angeles crime trends with Python/XGBoost/Pandas and produced monthly incident forecasts for the next 12 months.",
-            "sq": "Analizova trendet e krimit në Los Angeles me Python/XGBoost/Pandas dhe prodhova parashikime mujore të incidenteve për 12 muajt e ardhshëm.",
+            "en": "Analyzed Los Angeles crime trends and forecast monthly incidents for the next 12 months.",
+            "sq": "Analizova trendet e krimit në Los Angeles dhe parashikova incidentet mujore për 12 muajt e ardhshëm.",
         },
         "github": "https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting",
         "live": None,
     },
     {
         "title": "VitaConnect",
+        "stack": "Civic Tech, Data Analytics",
         "description": {
-            "en": "Built a digital civic platform connecting citizens with the Municipality of Vitia; citizens can report issues with photos and locations, track progress, and communicate with administrators while officials manage reports and improve public services.",
-            "sq": "Ndërtova një platformë digjitale civic tech që lidh qytetarët me Komunën e Vitisë; qytetarët raportojnë probleme me foto dhe lokacion, ndjekin progresin dhe komunikojnë me administratorët, ndërsa zyrtarët menaxhojnë raportet dhe përmirësojnë shërbimet publike.",
+            "en": "Built a civic platform for issue reporting, progress tracking, and municipal service improvement.",
+            "sq": "Ndërtova një platformë civic tech për raportim problemesh, ndjekje progresi dhe përmirësim të shërbimeve publike.",
         },
         "github": "https://github.com/adimemetii/vitiaconnect",
         "live": "https://vitiaconnect.onrender.com",
@@ -128,24 +146,27 @@ CONTENT = {
         "subtitle": "DATA SCIENCE INTERN",
         "location": "Pristina, Kosovo  |  Data Science and AI",
         "profile_title": "PROFILE",
-        "profile": "Data Science Intern and Computer Engineering student focused on data analytics, machine learning, and practical AI. Applies Python, SQL, Pandas, BI tools, and model evaluation to turn data into clear insights. Completed Databricks Analytics Fundamentals accreditation with hands-on projects.",
+        "profile": "Data Science Intern and Computer Engineering student focused on data analytics, machine learning, and practical AI. Uses Python, SQL, Pandas, BI tools, and model evaluation to turn data into clear insights. Completed Databricks Analytics Fundamentals accreditation and Generative AI training.",
         "experience": "EXPERIENCE",
         "role": "DATA SCIENCE INTERN, TECTIGON ACADEMY | August 2026 - Present",
         "experience_bullets": [
-            "Applied Python, Pandas, and SQL to prepare datasets and support practical data analysis.",
-            "Prepared data and evaluated machine learning models using regression, classification, and model assessment techniques.",
-            "Created visualizations and reports in Tableau and Microsoft Power BI to communicate analytical findings.",
+            "Prepared datasets for analysis with Python, Pandas, and SQL.",
+            "Evaluated regression and classification models using model assessment techniques.",
+            "Created Tableau and Microsoft Power BI visualizations and reports to communicate findings.",
             "Explored Generative AI, LLMs, RAG, and Responsible AI principles through practical exercises.",
         ],
         "achievement_bullets": [
-            "Completed Databricks Analytics Fundamentals accreditation, studying how Lakehouse, Lakeflow, metric views, AI/BI Dashboards, and Genie connect to trusted insights; built hands-on projects.",
-            "Received a professional reference from Tectigon Academy in recognition of work and contribution during the internship.",
+            "Completed Databricks Analytics Fundamentals accreditation covering Lakehouse, Lakeflow, Metric Views, AI/BI Dashboards, and Genie.",
+            "Completed Generative AI Fundamentals training.",
+            "Received a professional reference from Tectigon Academy.",
+            "Completed For Programmers - Full Stack Web Development training.",
         ],
         "education": "EDUCATION",
-        "university": "University of Prishtina - Faculty of Electrical and Computer Engineering (FIEK)",
+        "university": "University of Prishtina",
+        "faculty": "Faculty of Electrical and Computer Engineering (FIEK)",
+        "department": "Department: Computer and Software Engineering",
         "program": "Program: Data Science and AI",
-        "current": "CURRENT EDUCATION | Currently studying",
-        "course": "Për Programera - Full Stack Web Development | Course / Training",
+        "current": "Currently studying",
         "projects": "SELECTED PROJECTS",
         "certifications": "CERTIFICATIONS & TRAINING",
         "certification_items": [
@@ -157,7 +178,7 @@ CONTENT = {
             "Introduction to Data Science - Cisco",
             "PCAP: Programming Essentials in Python - Cisco / NDG",
             "Linux Unhatched - Cisco / NDG",
-            "Për Programera - Full Stack Web Development",
+            "For Programmers - Full Stack Web Development",
         ],
         "skills": "TECHNICAL SKILLS",
         "skill_groups": [
@@ -181,24 +202,27 @@ CONTENT = {
         "subtitle": "PRAKTIKANT I DATA SCIENCE",
         "location": "Prishtinë, Kosovë  |  Shkenca e të Dhënave dhe AI",
         "profile_title": "PROFILI",
-        "profile": "Praktikant i Shkencës së të Dhënave dhe student i Inxhinierisë Kompjuterike, i fokusuar në analitikë, machine learning dhe AI. Përdor Python, SQL, Pandas, mjete BI dhe vlerësim modelesh për të kthyer të dhënat në njohuri. Përfundova akreditimin Databricks Analytics Fundamentals me projekte praktike.",
+        "profile": "Student i Inxhinierisë Kompjuterike dhe praktikant i Shkencës së të Dhënave, me fokus në analitikë, machine learning dhe AI. Përdor Python, SQL, Pandas dhe mjete BI për t'i kthyer të dhënat në njohuri të qarta. Kam përfunduar akreditimin Databricks Analytics Fundamentals dhe trajnimin Generative AI.",
         "experience": "PËRVOJA",
         "role": "DATA SCIENCE INTERN, TECTIGON ACADEMY | Gusht 2026 - Tani",
         "experience_bullets": [
-            "Aplikova Python, Pandas dhe SQL për përgatitjen e dataset-eve dhe analizën praktike të të dhënave.",
-            "Përgatita të dhënat dhe vlerësova modele machine learning duke përdorur regresion, klasifikim dhe teknika të vlerësimit.",
-            "Krijova vizualizime dhe raporte në Tableau dhe Microsoft Power BI për të komunikuar gjetjet analitike.",
+            "Përgatita dataset-e për analizë me Python, Pandas dhe SQL.",
+            "Vlerësova modele regresioni dhe klasifikimi duke përdorur teknika të vlerësimit.",
+            "Krijova vizualizime dhe raporte në Tableau dhe Microsoft Power BI për të komunikuar gjetjet.",
             "Eksplorova Generative AI, LLM, RAG dhe parimet e Responsible AI përmes ushtrimeve praktike.",
         ],
         "achievement_bullets": [
-            "Përfundova akreditimin Databricks Analytics Fundamentals, duke studiuar lidhjen e Lakehouse, Lakeflow, metric views, AI/BI Dashboards dhe Genie me njohuri të besueshme; ndërtova projekte praktike.",
-            "Mora një referencë profesionale nga Tectigon Academy në njohje të punës dhe kontributit tim gjatë internshipit.",
+            "Përfundova akreditimin Databricks Analytics Fundamentals mbi Lakehouse, Lakeflow, Metric Views, AI/BI Dashboards dhe Genie.",
+            "Përfundova trajnimin Generative AI Fundamentals.",
+            "Mora referencë profesionale nga Tectigon Academy.",
+            "Përfundova trajnimin Për Programera - Full Stack Web Development.",
         ],
         "education": "ARSIMI",
-        "university": "Universiteti i Prishtinës - Fakulteti i Inxhinierisë Elektrike dhe Kompjuterike (FIEK)",
+        "university": "Universiteti i Prishtinës",
+        "faculty": "Fakulteti i Inxhinierisë Elektrike dhe Kompjuterike (FIEK)",
+        "department": "Departamenti: Inxhinieri Kompjuterike dhe Softuerike",
         "program": "Programi: Shkenca e të Dhënave dhe AI",
-        "current": "ARSIMI AKTUAL | Aktualisht duke studiuar",
-        "course": "Për Programera - Full Stack Web Development | Kurs / Trajnim",
+        "current": "Aktualisht duke studiuar",
         "projects": "PROJEKTET E ZGJEDHURA",
         "certifications": "CERTIFIKIME & TRAJNIME",
         "certification_items": [
@@ -250,13 +274,16 @@ def wrap_text(text: str, font: str, size: float, width: float) -> list[str]:
 
 
 def draw_lines(c: canvas.Canvas, text: str, x: float, y_top: float, width: float, *, font: str = REGULAR, size: float = 8.35, leading: float = 11.4, color=BODY, bullet: str | None = None) -> float:
-    lines = wrap_text(text, font, size, width - (10 if bullet else 0))
+    bullet_indent = SPACING["sm"] + 2 if bullet else 0
+    text_x = x + bullet_indent
+    lines = wrap_text(text, font, size, width - bullet_indent)
     c.setFont(font, size)
     c.setFillColor(color)
     y = y_top
     for index, line in enumerate(lines):
-        prefix = f"{bullet} " if bullet and index == 0 else ("  " if bullet else "")
-        c.drawString(x, PAGE_H - y - size, prefix + line)
+        if bullet and index == 0:
+            c.drawString(x, PAGE_H - y - size, bullet)
+        c.drawString(text_x, PAGE_H - y - size, line)
         y += leading
     return y
 
@@ -279,11 +306,12 @@ def draw_section(c: canvas.Canvas, title: str, y_top: float) -> float:
     c.drawString(CONTENT_X, PAGE_H - y_top - 10.8, title)
     c.setStrokeColor(BLUE)
     c.setLineWidth(0.8)
-    c.line(CONTENT_X, PAGE_H - y_top - 20, CONTENT_RIGHT, PAGE_H - y_top - 20)
-    return y_top + 30
+    line_offset = SPACING["sm"]
+    c.line(CONTENT_X, PAGE_H - y_top - 10.8 - line_offset, CONTENT_RIGHT, PAGE_H - y_top - 10.8 - line_offset)
+    return y_top + 10.8 + line_offset + SPACING["sm"]
 
 
-def draw_section_box(c: canvas.Canvas, title: str, x: float, right: float, y_top: float, *, size: float = 9.3, after_gap: float = 30, center_title: bool = False) -> float:
+def draw_section_box(c: canvas.Canvas, title: str, x: float, right: float, y_top: float, *, size: float = 9.3, after_gap: float = SPACING["sm"], center_title: bool = False) -> float:
     c.setFont(BOLD, size)
     c.setFillColor(BLUE)
     title_width = pdfmetrics.stringWidth(title, BOLD, size)
@@ -291,8 +319,9 @@ def draw_section_box(c: canvas.Canvas, title: str, x: float, right: float, y_top
     c.drawString(title_x, PAGE_H - y_top - size, title)
     c.setStrokeColor(BLUE)
     c.setLineWidth(0.65)
-    c.line(x, PAGE_H - y_top - size - 7, right, PAGE_H - y_top - size - 7)
-    return y_top + size + after_gap
+    line_offset = SPACING["xs"]
+    c.line(x, PAGE_H - y_top - size - line_offset, right, PAGE_H - y_top - size - line_offset)
+    return y_top + size + line_offset + after_gap
 
 
 def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
@@ -310,14 +339,24 @@ def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
     c.circle(center_x, center_y, 56, fill=0, stroke=1)
     c.drawImage(ImageReader(str(PHOTO)), center_x - 56, center_y - 56, width=112, height=112, mask="auto", preserveAspectRatio=True)
 
-    def side_section(title: str, top: float, content: list[tuple[str, str]] | list[str], pills: bool = False, simple: bool = False) -> None:
+    def side_section(
+        title: str,
+        top: float,
+        content: list[tuple[str, str]] | list[str],
+        pills: bool = False,
+        simple: bool = False,
+        bullets: bool = False,
+        font_size: float = 7.5,
+        leading: float = 10,
+    ) -> float:
         c.setFont(BOLD, 8.6)
         c.setFillColor(PALE)
         c.drawString(20, PAGE_H - top - 8.6, title)
         c.setStrokeColor(LIGHT_BLUE)
         c.setLineWidth(0.6)
-        c.line(20, PAGE_H - top - 18, 146, PAGE_H - top - 18)
-        y = top + 29
+        line_y = top + 8.6 + SPACING["xs"]
+        c.line(20, PAGE_H - line_y, 146, PAGE_H - line_y)
+        y = line_y + SPACING["sm"]
         if pills:
             x = 20
             for item in content:
@@ -325,7 +364,7 @@ def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
                 pill_w = pdfmetrics.stringWidth(label, BOLD, 7.0) + 14
                 if x + pill_w > 146:
                     x = 20
-                    y += 23
+                    y += SPACING["lg"] + SPACING["xs"]
                 c.setFillColor(PILL)
                 c.setStrokeColor(LIGHT_BLUE)
                 c.roundRect(x, PAGE_H - y - 17, pill_w, 17, 4, fill=1, stroke=1)
@@ -333,27 +372,48 @@ def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
                 c.setFillColor(white)
                 c.drawString(x + 7, PAGE_H - y - 12, label)
                 x += pill_w + 5
-            return
+            return y + 17
         if simple:
             for item in content:
-                y = draw_lines(c, str(item), 20, y, 126, font=REGULAR, size=7.5, leading=10, color=PALE)
-                y += 7
-            return
+                y = draw_lines(c, str(item), 20, y, 126, font=REGULAR, size=font_size, leading=leading, color=PALE, bullet="-" if bullets else None)
+                y += SPACING["xs"] if bullets else SPACING["sm"]
+            return y
         for heading, detail in content:
             c.setFont(BOLD, 8.0)
             c.setFillColor(PALE)
             c.drawString(20, PAGE_H - y - 8, heading)
             y += 14
             y = draw_lines(c, detail, 20, y, 126, font=REGULAR, size=7.5, leading=10, color=PALE)
-            y += 10
+            y += SPACING["sm"]
+        return y
 
-    side_section(str(data["contact"]), 174, ["+383 48 240 869", "adimemeti97@gmail.com", "LinkedIn", "GitHub"], simple=True)
+    contact_top = 174
+    contact_start = contact_top + 8.6 + SPACING["xs"] + SPACING["sm"]
+    contact_bottom = side_section(str(data["contact"]), contact_top, ["+383 48 240 869", "adimemeti97@gmail.com", "LinkedIn", "GitHub"], simple=True)
     # Add clickable sidebar contact links without changing the visual text.
-    c.linkURL("mailto:adimemeti97@gmail.com", (20, PAGE_H - 231, 146, PAGE_H - 217), relative=0)
-    c.linkURL("https://www.linkedin.com/in/adi-memeti-880b31237/", (20, PAGE_H - 248, 146, PAGE_H - 234), relative=0)
-    c.linkURL("https://github.com/adimemetii", (20, PAGE_H - 265, 146, PAGE_H - 251), relative=0)
-    side_section(str(data["languages"]), 282, data["language_items"])
-    side_section(str(data["core"]), 390, data["core_items"], pills=True)
+    for index, url in enumerate([
+        None,
+        "mailto:adimemeti97@gmail.com",
+        "https://www.linkedin.com/in/adi-memeti-880b31237/",
+        "https://github.com/adimemetii",
+    ]):
+        if url:
+            item_top = contact_start + index * (10 + SPACING["sm"])
+            c.linkURL(url, (20, PAGE_H - item_top - 11, 146, PAGE_H - item_top + 1), relative=0)
+    languages_top = contact_bottom + SPACING["lg"]
+    languages_bottom = side_section(str(data["languages"]), languages_top, data["language_items"])
+    core_top = languages_bottom + SPACING["lg"]
+    core_bottom = side_section(str(data["core"]), core_top, data["core_items"], pills=True)
+    certifications_top = core_bottom + SPACING["lg"]
+    side_section(
+        str(data["certifications"]),
+        certifications_top,
+        data["certification_items"],
+        simple=True,
+        bullets=True,
+        font_size=5.8,
+        leading=6.8,
+    )
 
     c.setStrokeColor(LIGHT_BLUE)
     c.setLineWidth(0.6)
@@ -364,66 +424,111 @@ def draw_sidebar(c: canvas.Canvas, data: dict[str, object]) -> None:
 
 
 def draw_header(c: canvas.Canvas, data: dict[str, object]) -> float:
+    header_top = SPACING["lg"]
+    subtitle_top = header_top + 25 + SPACING["sm"]
+    location_top = subtitle_top + 11.5 + SPACING["sm"]
+    contact_top = location_top + 8.25 + SPACING["sm"]
+    rule_top = contact_top + 7.75 + SPACING["sm"]
+
     c.setFont(BOLD, 25)
     c.setFillColor(BODY)
-    c.drawString(CONTENT_X, PAGE_H - 20 - 25, "ADI MEMETI")
+    c.drawString(CONTENT_X, PAGE_H - header_top - 25, "ADI MEMETI")
     c.setFont(BOLD, 11.5)
     c.setFillColor(BLUE)
-    c.drawString(CONTENT_X, PAGE_H - 51 - 11.5, str(data["subtitle"]))
+    c.drawString(CONTENT_X, PAGE_H - subtitle_top - 11.5, str(data["subtitle"]))
     c.setFont(REGULAR, 8.25)
     c.setFillColor(MUTED)
-    c.drawString(CONTENT_X, PAGE_H - 75 - 8.25, str(data["location"]))
+    c.drawString(CONTENT_X, PAGE_H - location_top - 8.25, str(data["location"]))
     c.setFont(REGULAR, 7.75)
     c.setFillColor(BLUE)
-    c.drawString(CONTENT_X, PAGE_H - 93 - 7.75, "+383 48 240 869")
-    c.drawString(CONTENT_X + 104, PAGE_H - 93 - 7.75, "adimemeti97@gmail.com")
-    c.drawString(CONTENT_X + 250, PAGE_H - 93 - 7.75, "LinkedIn")
-    c.drawString(CONTENT_X + 302, PAGE_H - 93 - 7.75, "GitHub")
-    c.linkURL("mailto:adimemeti97@gmail.com", (CONTENT_X + 104, PAGE_H - 101, CONTENT_X + 220, PAGE_H - 90), relative=0)
-    c.linkURL("https://www.linkedin.com/in/adi-memeti-880b31237/", (CONTENT_X + 250, PAGE_H - 101, CONTENT_X + 294, PAGE_H - 90), relative=0)
-    c.linkURL("https://github.com/adimemetii", (CONTENT_X + 302, PAGE_H - 101, CONTENT_X + 345, PAGE_H - 90), relative=0)
+    c.drawString(CONTENT_X, PAGE_H - contact_top - 7.75, "+383 48 240 869")
+    c.drawString(CONTENT_X + 104, PAGE_H - contact_top - 7.75, "adimemeti97@gmail.com")
+    c.drawString(CONTENT_X + 250, PAGE_H - contact_top - 7.75, "LinkedIn")
+    c.drawString(CONTENT_X + 302, PAGE_H - contact_top - 7.75, "GitHub")
+    c.linkURL("mailto:adimemeti97@gmail.com", (CONTENT_X + 104, PAGE_H - contact_top - 10, CONTENT_X + 220, PAGE_H - contact_top + 2), relative=0)
+    c.linkURL("https://www.linkedin.com/in/adi-memeti-880b31237/", (CONTENT_X + 250, PAGE_H - contact_top - 10, CONTENT_X + 294, PAGE_H - contact_top + 2), relative=0)
+    c.linkURL("https://github.com/adimemetii", (CONTENT_X + 302, PAGE_H - contact_top - 10, CONTENT_X + 345, PAGE_H - contact_top + 2), relative=0)
     c.setStrokeColor(BLUE)
     c.setLineWidth(1.1)
-    c.line(CONTENT_X, PAGE_H - 111, CONTENT_RIGHT, PAGE_H - 111)
-    return 125
+    c.line(CONTENT_X, PAGE_H - rule_top, CONTENT_RIGHT, PAGE_H - rule_top)
+    return rule_top + SPACING["md"]
 
 
-def draw_projects(c: canvas.Canvas, data: dict[str, object], y_top: float) -> float:
-    y = draw_section(c, str(data["projects"]), y_top)
-    col_gap = 22
+def draw_project_card(c: canvas.Canvas, project: dict[str, object], data: dict[str, object], x: float, y_top: float, width: float) -> float:
+    language = "en" if data["subtitle"].startswith("DATA") else "sq"
+    title_size = 7.1
+    title_leading = 7.8
+    stack_size = 6.35
+    stack_leading = 7.1
+    description_size = 6.5
+    description_leading = 7.6
+    link_size = 6.35
+
+    y = y_top
+    c.setFont(BOLD, title_size)
+    c.setFillColor(BODY)
+    for line in wrap_text(str(project["title"]), BOLD, title_size, width):
+        c.drawString(x, PAGE_H - y - title_size, line)
+        y += title_leading
+
+    y += SPACING["xs"]
+    c.setFont(BOLD, stack_size)
+    c.setFillColor(BLUE)
+    for line in wrap_text(f"Stack: {project['stack']}", BOLD, stack_size, width):
+        c.drawString(x, PAGE_H - y - stack_size, line)
+        y += stack_leading
+
+    y += SPACING["xs"]
+    y = draw_lines(c, str(project["description"][language]), x, y, width, size=description_size, leading=description_leading)
+    y += SPACING["xs"]
+
+    c.setFont(BOLD, link_size)
+    c.setFillColor(BLUE)
+    link_y = y
+    github_label = "GitHub"
+    c.drawString(x, PAGE_H - link_y - link_size, github_label)
+    github_width = pdfmetrics.stringWidth(github_label, BOLD, link_size)
+    c.linkURL(project["github"], (x, PAGE_H - link_y - 8, x + github_width, PAGE_H - link_y + 2), relative=0)
+    next_x = x + github_width + SPACING["sm"]
+    if project.get("live"):
+        live_label = "Live Demo"
+        c.drawString(next_x, PAGE_H - link_y - link_size, live_label)
+        live_width = pdfmetrics.stringWidth(live_label, BOLD, link_size)
+        c.linkURL(project["live"], (next_x, PAGE_H - link_y - 8, next_x + live_width, PAGE_H - link_y + 2), relative=0)
+    y += link_size + SPACING["xs"]
+    if project.get("data"):
+        label = str(data["data_source"])
+        c.setFont(REGULAR, 6.2)
+        c.drawString(x, PAGE_H - y - 6.2, label)
+        c.linkURL(project["data"], (x, PAGE_H - y - 8, x + width, PAGE_H - y + 1), relative=0)
+        y += 6.2
+    return y
+
+
+def draw_projects_grid(c: canvas.Canvas, data: dict[str, object], y_top: float) -> float:
+    y = draw_section_box(c, str(data["projects"]), CONTENT_X, CONTENT_RIGHT, y_top, size=9.1)
+    col_gap = SPACING["lg"]
     col_w = (CONTENT_W - col_gap) / 2
-    row_height = 68
-    for index, project in enumerate(PROJECTS):
-        row, col = divmod(index, 2)
-        x = CONTENT_X + col * (col_w + col_gap)
-        top = y + row * row_height
-        c.setFont(BOLD, 8.45)
-        c.setFillColor(BODY)
-        c.drawString(x, PAGE_H - top - 8.45, project["title"])
-        desc_top = top + 13
-        desc_end = draw_lines(c, project["description"]["en" if data["subtitle"].startswith("DATA") else "sq"], x, desc_top, col_w, size=7.7, leading=9.5)
-        link_top = max(desc_end + 2, top + 39)
-        c.setFont(BOLD, 6.9)
-        c.setFillColor(BLUE)
-        c.drawString(x, PAGE_H - link_top - 6.9, "GitHub  |  Live Demo")
-        c.linkURL(project["github"], (x, PAGE_H - link_top - 8.5, x + 28, PAGE_H - link_top + 1.5), relative=0)
-        if project.get("live"):
-            c.linkURL(project["live"], (x + 40, PAGE_H - link_top - 8.5, x + 95, PAGE_H - link_top + 1.5), relative=0)
-        if project.get("data"):
-            c.setFont(REGULAR, 6.7)
-            label = str(data["data_source"])
-            c.drawString(x, PAGE_H - link_top - 17, label)
-            c.linkURL(project["data"], (x, PAGE_H - link_top - 18.5, x + col_w, PAGE_H - link_top - 8), relative=0)
-    return y + ((len(PROJECTS) + 1) // 2) * row_height + 4
+    for row_start in range(0, len(PROJECTS), 2):
+        row_top = y
+        row_bottoms = []
+        for col in range(2):
+            index = row_start + col
+            if index >= len(PROJECTS):
+                continue
+            x = CONTENT_X + col * (col_w + col_gap)
+            row_bottoms.append(draw_project_card(c, PROJECTS[index], data, x, row_top, col_w))
+        y = max(row_bottoms) + SPACING["sm"]
+    return y
 
 
 def draw_page_one(c: canvas.Canvas, data: dict[str, object]) -> None:
     draw_sidebar(c, data)
     y = draw_header(c, data)
-    y = draw_section_box(c, str(data["profile_title"]), CONTENT_X, CONTENT_RIGHT, y, size=9.5, after_gap=15, center_title=True)
-    y = draw_centered_lines(c, str(data["profile"]), CONTENT_X, y, CONTENT_W, size=7.75, leading=10.1) + 8
+    y = draw_section_box(c, str(data["profile_title"]), CONTENT_X, CONTENT_RIGHT, y, size=9.5, center_title=True)
+    y = draw_centered_lines(c, str(data["profile"]), CONTENT_X, y, CONTENT_W, size=7.75, leading=10.1) + SPACING["md"]
 
-    column_gap = 17
+    column_gap = SPACING["lg"]
     left_width = 238
     left_x = CONTENT_X
     left_right = left_x + left_width
@@ -433,41 +538,35 @@ def draw_page_one(c: canvas.Canvas, data: dict[str, object]) -> None:
     right_y = y
 
     left_y = draw_section_box(c, str(data["experience"]), left_x, left_right, left_y)
-    left_y = draw_lines(c, str(data["role"]), left_x, left_y, left_width, font=BOLD, size=7.35, leading=9.0) + 5
+    left_y = draw_lines(c, str(data["role"]), left_x, left_y, left_width, font=BOLD, size=7.35, leading=8.8) + SPACING["sm"]
     for bullet in data["experience_bullets"]:
-        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=7.05, leading=8.8, bullet="-") + 3.5
+        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=7.05, leading=8.4, bullet="-") + SPACING["xs"]
 
-    left_y += 9
+    left_y += SPACING["md"]
     left_y = draw_section_box(c, str(data["education"]), left_x, left_right, left_y)
     left_y = draw_lines(c, str(data["university"]), left_x, left_y, left_width, font=BOLD, size=7.1, leading=8.8)
-    left_y = draw_lines(c, str(data["program"]), left_x, left_y + 3.5, left_width, size=7.1, leading=8.8)
-    left_y = draw_lines(c, str(data["current"]), left_x, left_y + 3.5, left_width, font=BOLD, size=6.95, leading=8.4, color=BLUE)
-    left_y = draw_lines(c, str(data["course"]), left_x, left_y + 3.5, left_width, size=7.0, leading=8.6) + 7
+    left_y += SPACING["xs"]
+    left_y = draw_lines(c, str(data["faculty"]), left_x, left_y, left_width, size=7.0, leading=8.4)
+    left_y += SPACING["xs"]
+    left_y = draw_lines(c, str(data["department"]), left_x, left_y, left_width, size=7.0, leading=8.4)
+    left_y += SPACING["xs"]
+    left_y = draw_lines(c, str(data["program"]), left_x, left_y, left_width, size=7.0, leading=8.4)
+    left_y += SPACING["xs"]
+    left_y = draw_lines(c, str(data["current"]), left_x, left_y, left_width, font=BOLD, size=6.95, leading=8.2, color=BLUE) + SPACING["md"]
 
     left_y = draw_section_box(c, "ACHIEVEMENTS" if data["subtitle"].startswith("DATA") else "ARRITJET", left_x, left_right, left_y, size=9.1)
     for bullet in data["achievement_bullets"]:
-        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=6.95, leading=8.5, bullet="-") + 4
-
-    left_y += 7
-    left_y = draw_section_box(c, str(data["projects"]), left_x, left_right, left_y, size=9.1)
-    language = "en" if data["subtitle"].startswith("DATA") else "sq"
-    for project in PROJECTS:
-        project_line = f'{project["title"]}: {project["description"][language]}'
-        left_y = draw_lines(c, project_line, left_x, left_y, left_width, size=6.6, leading=8.0, bullet="-") + 4
+        left_y = draw_lines(c, bullet, left_x, left_y, left_width, size=6.75, leading=8.0, bullet="-") + SPACING["xs"]
 
     right_y = draw_section_box(c, str(data["skills"]), right_x, CONTENT_RIGHT, right_y)
     for title, items in data["skill_groups"]:
         c.setFont(BOLD, 6.95)
         c.setFillColor(BODY)
         c.drawString(right_x, PAGE_H - right_y - 6.95, title)
-        right_y += 15
-        right_y = draw_lines(c, items, right_x, right_y, right_width, size=6.25, leading=8.1) + 6
+        right_y += 6.95 + SPACING["xs"]
+        right_y = draw_lines(c, items, right_x, right_y, right_width, size=6.15, leading=7.6) + SPACING["xs"]
 
-    right_y += 7
-    right_y = draw_section_box(c, str(data["certifications"]), right_x, CONTENT_RIGHT, right_y, size=8.7)
-    for item in data["certification_items"]:
-        right_y = draw_lines(c, item, right_x, right_y, right_width, size=6.2, leading=8.1, bullet="-") + 2.5
-
+    draw_projects_grid(c, data, max(left_y, right_y) + SPACING["md"])
     draw_footer(c, data)
 
 
