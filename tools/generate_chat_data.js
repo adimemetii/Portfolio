@@ -163,7 +163,7 @@ function catalogText(type, typeItems) {
 const chunks = [
     {
         id: 'summary',
-        text: 'Adi Memeti is a Data Science Intern based in Prishtina, Kosovo, focused on Data Science and AI, Machine Learning and Data Analytics. He studies Computer Engineering at the University of Prishtina FIEK and works at Tectigon Academy. Portfolio topics include projects, education, experience, certifications, badges and contact links.'
+        text: 'Adi Memeti is a Data Science Intern based in Prishtina, Kosovo, focused on Data Science and AI, Machine Learning and Data Analytics. He studies Computer and Software Engineering at the University of Prishtina FIEK; the university does not offer Data Science and AI as a degree program. He works at Tectigon Academy. Portfolio topics include projects, education, experience, certifications, badges and contact links.'
     },
     { id: 'catalog-projects', text: catalogText('project', projects) },
     { id: 'catalog-certifications', text: catalogText('certification', certifications) },
