@@ -86,9 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'FinSightAI', sq: 'FinSightAI', zh: 'FinSightAI' },
             desc: {
-                en: "An AI-powered financial insights tool that I built during my internship. It's designed to make financial information easier to understand. It was published online and ran live for several months.",
-                sq: 'Një mjet i fuqizuar nga AI për njohuri financiare që e ndërtova gjatë praktikës sime. Është krijuar për ta bërë informacionin financiar më të lehtë për t’u kuptuar. U publikua online dhe funksionoi drejtpërdrejt për disa muaj.',
-                zh: '我在实习期间构建的 AI 驱动金融洞察工具，旨在让金融信息更易于理解。该工具已上线，并持续运行了数月。'
+                en: 'AI financial insights tool built during my internship to simplify financial information; published online and live for several months.',
+                sq: 'Mjet financiar me AI, ndërtuar gjatë praktikës për ta thjeshtuar informacionin financiar; u publikua online dhe funksionoi për disa muaj.',
+                zh: '实习期间构建的 AI 金融洞察工具，旨在简化金融信息；已上线并运行数月。'
             },
             tags: ['AI', 'Machine Learning', 'Python', 'Finance'],
             github: 'https://github.com/adimemetii/finsightai',
@@ -98,9 +98,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'MS Doors and Windows', sq: 'MS Doors and Windows', zh: 'MS Doors and Windows' },
             desc: {
-                en: 'A professional corporate website for MS Doors and Windows, focusing on high-performance UI/UX and responsive design to showcase architectural products.',
-                sq: 'Një faqe web korporative profesionale për MS Doors and Windows, me fokus në UI/UX performuese dhe dizajn responsiv për të shfaqur produktet arkitekturore.',
-                zh: '为 MS Doors and Windows 构建的专业企业网站，专注于高性能 UI/UX 和响应式设计，以展示建筑产品。'
+                en: 'Corporate website for MS Doors and Windows with high-performance UI/UX and responsive design for architectural products.',
+                sq: 'Faqe web korporative për MS Doors and Windows me UI/UX performuese dhe dizajn responsiv për produktet arkitekturore.',
+                zh: '为 MS Doors and Windows 打造的企业网站，采用高性能 UI/UX 和响应式设计展示建筑产品。'
             },
             tags: ['Responsive Design', 'Frontend', 'UI/UX'],
             github: 'https://github.com/adimemetii/MS-DOORS-WINDOWS',
@@ -110,9 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'BioPackKos', sq: 'BioPackKos', zh: 'BioPackKos' },
             desc: {
-                en: 'A comprehensive corporate digital ecosystem for BioPackKos, featuring a professional corporate website and an integrated e-commerce catalog. The platform focuses on high-performance UI/UX to promote eco-friendly packaging solutions and sustainable industrial materials, bridging the gap between sustainable manufacturing and digital accessibility.',
-                sq: 'Një ekosistem digjital korporativ gjithëpërfshirës për BioPackKos, i cili përfshin një faqe web profesionale dhe një katalog e-commerce të integruar. Platforma fokusohet në UI/UX performuese për të promovuar zgjidhjet e paketimit ekologjik dhe materiale industriale të qëndrueshme, duke lidhur prodhimin e qëndrueshëm me aksesueshmërinë digjitale.',
-                zh: '为 BioPackKos 构建的全面企业数字化生态系统，包括专业企业网站和集成的电子商务目录。该平台专注于高性能 UI/UX，旨在推广环保包装解决方案和可持续工业材料，在可持续制造与数字化可访问性之间架起桥梁。'
+                en: 'BioPackKos corporate site and e-commerce catalog promoting eco-friendly packaging and sustainable industrial materials with accessible, high-performance UI/UX.',
+                sq: 'Faqe korporative dhe katalog e-commerce për BioPackKos që promovojnë paketimin ekologjik dhe materialet industriale të qëndrueshme me UI/UX performuese.',
+                zh: '为 BioPackKos 打造企业网站和电商目录，以高性能、易访问的 UI/UX 推广环保包装和可持续工业材料。'
             },
             tags: ['Corporate Web', 'E-commerce', 'Eco-friendly', 'Frontend'],
             github: 'https://github.com/adimemetii/BioPackKos',
@@ -122,9 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'CryptoVision', sq: 'CryptoVision', zh: 'CryptoVision' },
             desc: {
-                en: 'A cryptocurrency app that I built during my internship, focused on tracking and analyzing market trends. It was published online and ran live for several months.',
-                sq: 'Një aplikacion për kriptomonedha që e ndërtova gjatë praktikës sime, i përqendruar në ndjekjen dhe analizimin e trendeve të tregut. U publikua online dhe funksionoi drejtpërdrejt për disa muaj.',
-                zh: '我在实习期间构建的加密货币应用，专注于跟踪和分析市场趋势。该应用已上线，并持续运行了数月。'
+                en: 'Cryptocurrency app built during my internship to track and analyze market trends. Published online and live for several months.',
+                sq: 'Aplikacion kriptomonedhash i ndërtuar gjatë praktikës për analizimin e trendeve të tregut; u publikua online dhe funksionoi për disa muaj.',
+                zh: '实习期间构建的加密货币应用，用于跟踪和分析市场趋势；已上线并运行数月。'
             },
             tags: ['ML', 'Financial Forecasting', 'Python', 'Data Analytics'],
             github: 'https://github.com/adimemetii/cryptovision',
@@ -138,9 +138,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 zh: 'TEB 银行业务财务分析'
             },
             desc: {
-                en: 'Interactive Streamlit dashboard for analyzing the financial performance of TEB Bank. Built on open data from the University of Prishtina Datasphere (https://datasphere.uni-pr.edu/per-kosove/), it covers data cleaning, KPIs and visual analytics to explore trends in banking indicators.',
-                sq: 'Dashboard interaktiv në Streamlit për analizën financiare të TEB Bank, ndërtuar me të dhëna të hapura nga Datasphere i Universitetit të Prishtinës (https://datasphere.uni-pr.edu/per-kosove/): pastrim të dhënash, KPI dhe vizualizime për trendet e treguesve bankarë.',
-                zh: '用于分析 TEB 银行财务表现的交互式 Streamlit 仪表板，基于普里什蒂纳大学 Datasphere 的开放数据，涵盖数据清洗、KPI 和可视化分析，以探索银行指标趋势。'
+                en: "Streamlit dashboard analyzing TEB Bank's financial performance from University of Prishtina open data using cleaning, KPIs, and visual analytics.",
+                sq: 'Dashboard Streamlit për performancën financiare të TEB Bank, nga të dhënat e hapura të Universitetit të Prishtinës, me pastrim, KPI dhe analiza vizuale.',
+                zh: '用于分析 TEB 银行财务表现的 Streamlit 仪表板，基于普里什蒂纳大学开放数据，包含清洗、KPI 和可视化分析。'
             },
             tags: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'Data Analytics', 'Open Data'],
             github: 'https://github.com/adimemetii/TEB-Banking-Financial-Analytics-Dashboard',
@@ -156,13 +156,13 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'ChurnAI', sq: 'ChurnAI', zh: 'ChurnAI' },
             desc: {
-                en: 'Customer churn prediction using XGBoost, Python, and machine learning. Includes data analysis, visualization, model evaluation, and interactive customer predictions.',
-                sq: 'Customer churn prediction using XGBoost, Python, and machine learning. Includes data analysis, visualization, model evaluation, and interactive customer predictions.',
-                zh: 'Customer churn prediction using XGBoost, Python, and machine learning. Includes data analysis, visualization, model evaluation, and interactive customer predictions.'
+                en: 'XGBoost-based customer churn prediction with data analysis, visualization, model evaluation, and interactive predictions.',
+                sq: 'Parashikim i largimit të klientëve me XGBoost, analizë të dhënash, vizualizim, vlerësim modeli dhe parashikime interaktive.',
+                zh: '基于 XGBoost 的客户流失预测，包含数据分析、可视化、模型评估和交互式预测。'
             },
             tags: ['XGBoost', 'Python', 'Machine Learning', 'Data Analysis', 'Visualization'],
             github: 'https://github.com/adimemetii/ChurnAI',
-            icon: 'fa-user-slash'
+            icon: 'fa-user-slash',
         },
         {
             title: {
@@ -171,9 +171,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 zh: 'SafeCity-Analytics-Los-Angeles-Crime-Forecasting'
             },
             desc: {
-                en: 'CrimeVision AI analyzes Los Angeles crime trends using Python and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months.',
-                sq: 'CrimeVision AI analyzes Los Angeles crime trends using Python and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months.',
-                zh: 'CrimeVision AI analyzes Los Angeles crime trends using Python and XGBoost, visualizes patterns, and forecasts monthly crime incidents for the next 12 months.'
+                en: 'CrimeVision AI uses Python and XGBoost to analyze Los Angeles crime trends, visualize patterns, and forecast monthly incidents for 12 months.',
+                sq: 'CrimeVision AI përdor Python dhe XGBoost për trendet e krimit në Los Angeles, vizualizimin e modeleve dhe parashikimin mujor për 12 muaj.',
+                zh: 'CrimeVision AI 使用 Python 和 XGBoost 分析洛杉矶犯罪趋势、可视化模式，并预测未来 12 个月的月度事件。'
             },
             tags: ['XGBoost', 'Python', 'Crime Analytics', 'Data Visualization', 'Forecasting'],
             github: 'https://github.com/adimemetii/SafeCity-Analytics-Los-Angeles-Crime-Forecasting',
@@ -182,9 +182,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'VitiaConnect', sq: 'VitiaConnect', zh: 'VitiaConnect' },
             desc: {
-                en: 'A community platform that I built during my internship, where users can report local issues, follow their status, comment, upvote and send messages. It was published online and ran live for several months.',
-                sq: 'Një platformë komunitare që e ndërtova gjatë praktikës sime, ku përdoruesit mund të raportojnë çështje lokale, të ndjekin statusin e tyre, të komentojnë, të votojnë dhe të dërgojnë mesazhe. U publikua online dhe funksionoi drejtpërdrejt për disa muaj.',
-                zh: '我在实习期间构建的社区平台，用户可以报告本地问题、跟踪其状态、评论、点赞并发送消息。该平台已上线，并持续运行了数月。'
+                en: 'Community platform for reporting local issues, tracking status, commenting, upvoting, and messaging, built during my internship and live online for months.',
+                sq: 'Platformë komunitare e ndërtuar gjatë praktikës për raportimin e çështjeve lokale, ndjekjen e statusit, komentet, votat dhe mesazhet; u publikua online për muaj.',
+                zh: '实习期间构建的社区平台，支持报告本地问题、跟踪状态、评论、点赞和发消息；已上线并运行数月。'
             },
             tags: ['Civic Tech', 'Citizen Reporting', 'Issue Tracking', 'Municipal Services', 'Data Analytics'],
             github: 'https://github.com/adimemetii/vitiaconnect',
