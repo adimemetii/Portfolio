@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'FinSightAI', sq: 'FinSightAI', zh: 'FinSightAI' },
             desc: {
-                en: 'An AI-powered financial analysis platform designed to provide deep insights into market trends and financial data using advanced machine learning models.',
+                en: "An AI-powered financial insights tool that I built during my internship. It's designed to make financial information easier to understand. It was published online and ran live for several months.",
                 sq: 'Një platformë analitike financiare e fuqizuar nga AI, e dizajnuar për të ofruar njohuri të thella mbi trendet e tregut dhe të dhënat financiare duke përdorur modele të avancuara të machine learning.',
                 zh: '一个由 AI 驱动的财务分析平台，旨在利用先进的机器学习模型提供对市场趋势和财务数据的深入洞察。'
             },
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'CryptoVision', sq: 'CryptoVision', zh: 'CryptoVision' },
             desc: {
-                en: 'An advanced cryptocurrency forecasting and analytics platform that leverages machine learning to analyze market trends and predict price movements. The project implements data pipelines for real-time financial data and provides visual analytics to assist in informed trading decisions.',
+                en: 'A cryptocurrency app that I built during my internship, focused on tracking and analyzing market trends. It was published online and ran live for several months.',
                 sq: 'Një platformë e avancuar për parashikimin dhe analitikën e kriptomonedhave që shfrytëzon machine learning për të analizuar trendet e tregut dhe për të parashikuar lëvizjet e çmimeve. Projekti implementon pipeline-e të dhënash për të dhëna financiare në kohë reale dhe ofron analitikë vizuale për të ndihmuar në vendimin e informuar të tregtimit.',
                 zh: '一个先进的加密货币预测和分析平台，利用机器学习分析市场趋势并预测价格走势。该项目实现了实时财务数据的数据管道，并提供可视化分析以辅助做出明智的交易决策。'
             },
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { en: 'VitiaConnect', sq: 'VitiaConnect', zh: 'VitiaConnect' },
             desc: {
-                en: 'A digital civic platform connecting citizens with the Municipality of Vitia. Citizens can report local issues with photos and locations, track progress, and communicate with administrators, while officials manage reports, update statuses, analyze data, and improve public services.',
+                en: 'A community platform that I built during my internship, where users can report local issues, follow their status, comment, upvote and send messages. It was published online and ran live for several months.',
                 sq: 'Një platformë civic tech për analizimin, gjurmimin dhe raportimin e problemeve të raportuara nga qytetarët për Komunën e Vitisë, duke ndihmuar në transparencë dhe përcjelljen e çështjeve lokale.',
                 zh: '一个公民科技平台，用于分析、跟踪和报告维蒂市居民提交的问题，帮助提高透明度并跟进当地事务。'
             },
