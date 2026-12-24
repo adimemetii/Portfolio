@@ -87,8 +87,8 @@ document.addEventListener('DOMContentLoaded', () => {
             title: { en: 'FinSightAI', sq: 'FinSightAI', zh: 'FinSightAI' },
             desc: {
                 en: "An AI-powered financial insights tool that I built during my internship. It's designed to make financial information easier to understand. It was published online and ran live for several months.",
-                sq: 'Një platformë analitike financiare e fuqizuar nga AI, e dizajnuar për të ofruar njohuri të thella mbi trendet e tregut dhe të dhënat financiare duke përdorur modele të avancuara të machine learning.',
-                zh: '一个由 AI 驱动的财务分析平台，旨在利用先进的机器学习模型提供对市场趋势和财务数据的深入洞察。'
+                sq: 'Një mjet i fuqizuar nga AI për njohuri financiare që e ndërtova gjatë praktikës sime. Është krijuar për ta bërë informacionin financiar më të lehtë për t’u kuptuar. U publikua online dhe funksionoi drejtpërdrejt për disa muaj.',
+                zh: '我在实习期间构建的 AI 驱动金融洞察工具，旨在让金融信息更易于理解。该工具已上线，并持续运行了数月。'
             },
             tags: ['AI', 'Machine Learning', 'Python', 'Finance'],
             github: 'https://github.com/adimemetii/finsightai',
@@ -123,8 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
             title: { en: 'CryptoVision', sq: 'CryptoVision', zh: 'CryptoVision' },
             desc: {
                 en: 'A cryptocurrency app that I built during my internship, focused on tracking and analyzing market trends. It was published online and ran live for several months.',
-                sq: 'Një platformë e avancuar për parashikimin dhe analitikën e kriptomonedhave që shfrytëzon machine learning për të analizuar trendet e tregut dhe për të parashikuar lëvizjet e çmimeve. Projekti implementon pipeline-e të dhënash për të dhëna financiare në kohë reale dhe ofron analitikë vizuale për të ndihmuar në vendimin e informuar të tregtimit.',
-                zh: '一个先进的加密货币预测和分析平台，利用机器学习分析市场趋势并预测价格走势。该项目实现了实时财务数据的数据管道，并提供可视化分析以辅助做出明智的交易决策。'
+                sq: 'Një aplikacion për kriptomonedha që e ndërtova gjatë praktikës sime, i përqendruar në ndjekjen dhe analizimin e trendeve të tregut. U publikua online dhe funksionoi drejtpërdrejt për disa muaj.',
+                zh: '我在实习期间构建的加密货币应用，专注于跟踪和分析市场趋势。该应用已上线，并持续运行了数月。'
             },
             tags: ['ML', 'Financial Forecasting', 'Python', 'Data Analytics'],
             github: 'https://github.com/adimemetii/cryptovision',
@@ -183,8 +183,8 @@ document.addEventListener('DOMContentLoaded', () => {
             title: { en: 'VitiaConnect', sq: 'VitiaConnect', zh: 'VitiaConnect' },
             desc: {
                 en: 'A community platform that I built during my internship, where users can report local issues, follow their status, comment, upvote and send messages. It was published online and ran live for several months.',
-                sq: 'Një platformë civic tech për analizimin, gjurmimin dhe raportimin e problemeve të raportuara nga qytetarët për Komunën e Vitisë, duke ndihmuar në transparencë dhe përcjelljen e çështjeve lokale.',
-                zh: '一个公民科技平台，用于分析、跟踪和报告维蒂市居民提交的问题，帮助提高透明度并跟进当地事务。'
+                sq: 'Një platformë komunitare që e ndërtova gjatë praktikës sime, ku përdoruesit mund të raportojnë çështje lokale, të ndjekin statusin e tyre, të komentojnë, të votojnë dhe të dërgojnë mesazhe. U publikua online dhe funksionoi drejtpërdrejt për disa muaj.',
+                zh: '我在实习期间构建的社区平台，用户可以报告本地问题、跟踪其状态、评论、点赞并发送消息。该平台已上线，并持续运行了数月。'
             },
             tags: ['Civic Tech', 'Citizen Reporting', 'Issue Tracking', 'Municipal Services', 'Data Analytics'],
             github: 'https://github.com/adimemetii/vitiaconnect',
