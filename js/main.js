@@ -249,7 +249,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeAbortReason = '';
     let warmupPromise = null;
     let hasWarmedChat = false;
-    const CHAT_ENDPOINT = '/.netlify/functions/chat';
+    const CHAT_ENDPOINTS = ['/api/chat', '/.netlify/functions/chat'];
+    let activeChatEndpoint = '';
     const CHAT_TIMEOUT_MS = 21000;
 
     const chatUiText = {
@@ -323,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hasWarmedChat || warmupPromise) return warmupPromise;
         const controller = new AbortController();
         const timeout = window.setTimeout(() => controller.abort(), 4000);
-        warmupPromise = fetch(CHAT_ENDPOINT, { method: 'GET', signal: controller.signal, cache: 'no-store' })
+        warmupPromise = fetchChatEndpoint({ method: 'GET', signal: controller.signal, cache: 'no-store' })
             .catch(() => null)
             .finally(() => {
                 window.clearTimeout(timeout);
@@ -331,6 +332,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 warmupPromise = null;
             });
         return warmupPromise;
+    }
+
+    async function fetchChatEndpoint(options) {
+        const endpoints = activeChatEndpoint
+            ? [activeChatEndpoint, ...CHAT_ENDPOINTS.filter(endpoint => endpoint !== activeChatEndpoint)]
+            : CHAT_ENDPOINTS;
+        let lastResponse = null;
+        for (const endpoint of endpoints) {
+            const response = await fetch(endpoint, options);
+            lastResponse = response;
+            if (response.status !== 404) {
+                activeChatEndpoint = endpoint;
+                return response;
+            }
+        }
+        return lastResponse;
     }
 
     // FAB Toggle functionality. Warm the function before the visitor submits a question.
@@ -659,7 +676,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let response;
         try {
-            response = await fetch(CHAT_ENDPOINT, {
+            response = await fetchChatEndpoint({
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ messages, lang: currentLang, stream }),
