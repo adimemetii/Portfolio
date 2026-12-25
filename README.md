@@ -1,20 +1,16 @@
 # Adi Memeti Portfolio
 
-A multilingual static portfolio for Adi Memeti, focused on data science, AI, and selected projects. The site keeps its existing English, Albanian, and Chinese content, language switcher, contact links, and Groq-powered portfolio guide.
+A multilingual static portfolio for Adi Memeti, focused on data science, AI, and selected projects. The site includes English, Albanian, and Chinese content, a language switcher, contact links, and downloadable CVs.
 
 ## Structure
 
-- `index.html` — page structure, sections, navigation, and chatbot markup
+- `index.html` — page structure, sections, navigation, and footer
 - `css/style.css` — theme tokens, responsive layout, cards, grid, and pipeline styles
-- `js/main.js` — translations, existing content rendering, navigation, and chatbot client
+- `js/main.js` — translations and dynamic content rendering
 - `js/dot-grid.js` — fixed interactive canvas background
 - `js/pipeline-data.js` — data-only architecture, delivery stages, and stats
 - `js/pipeline.js` — reusable pipeline renderer, SVG connectors, particles, and counters
 - `locales/` — English, Albanian, and Chinese translations
-- `api/chat.js` — Vercel serverless chatbot endpoint
-- `netlify/functions/chat.js` — server-side chatbot function
-- `netlify/functions/chat-data.json` — the single generated chatbot knowledge file with portfolio facts, links, and search chunks
-- `tools/test_chatbot.js` — chatbot grounding, language, streaming, rate-limit, navigation, and mobile-CSS checks
 - `assets/` — images, documents, and downloadable CVs
 
 ## Run locally
@@ -25,9 +21,7 @@ Serve the project root over HTTP for the static portfolio:
 npx --yes http-server . -p 4173
 ```
 
-Then open `http://127.0.0.1:4173/`. The chatbot requires a deployed Vercel/Netlify serverless function and the server-only `GROQ_API_KEY` variable (fallback names are accepted); never put that value in client-side files.
-
-Chat tuning is environment-driven: the assistant uses Groq model `qwen/qwen3.8-27b` with the existing temperature, completion-token cap, and reasoning settings. It answers only from the generated knowledge file. `MS_GROQ_MAX_TOKENS` controls the response cap (default `400`), `MS_CHAT_HISTORY_LENGTH` controls retained messages (default `6`), `MS_CHAT_RATE_LIMIT_MAX` controls requests per client window (default `20` per minute), and `MS_CHAT_RATE_LIMIT_WINDOW_MS` controls that window. Set `MS_CHAT_DEBUG=1` for temporary server timing logs; leave it unset in production.
+Then open `http://127.0.0.1:4173/`.
 
 ## Edit the pipeline
 
@@ -44,4 +38,4 @@ Stats currently carry explicit `todo: true` markers in the data file. Replace th
 
 ## Deploy
 
-The repository is compatible with Vercel using `vercel.json` and with Netlify using `netlify.toml`. Deploy the repository root and configure `GROQ_API_KEY` in the serverless-function environment scope. Keep `.env` files out of git.
+The repository is compatible with Vercel using `vercel.json` and with Netlify using `netlify.toml`. Deploy the repository root as a static site and keep `.env` files out of git.

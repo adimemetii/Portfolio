@@ -101,19 +101,6 @@
     "linkedin": "LinkedIn",
     "github": "GitHub"
   },
-  "assistant": {
-    "eyebrow": "ASISTENTI AI",
-    "title": "Pyet çfarë të duash",
-    "description": "Bëj pyetje të përgjithshme ose mëso më shumë për punën e Adit.",
-    "status": "Online",
-    "placeholder": "Bëj një pyetje...",
-    "send": "Dërgo mesazhin",
-    "clear": "Pastro bisedën",
-    "open": "Hap asistentin AI",
-    "retry": "Provo përsëri",
-    "close": "Mbyll asistentin AI",
-    "greeting": "Përshëndetje! Pyet për punën, aftësitë, projektet ose përvojën e Adit."
-  },
   "pipeline": {
     "eyebrow": "PAMJE E SISTEMIT",
     "home_title": "Si e nd\u00ebrtoj",

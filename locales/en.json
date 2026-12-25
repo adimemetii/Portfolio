@@ -101,19 +101,6 @@
     "linkedin": "LinkedIn",
     "github": "GitHub"
   },
-  "assistant": {
-    "eyebrow": "AI ASSISTANT",
-    "title": "Adi's AI Assistant",
-    "description": "Ask general questions or learn more about Adi's work.",
-    "status": "Online",
-    "placeholder": "Ask a question...",
-    "send": "Send message",
-    "clear": "Clear chat",
-    "open": "Open AI Assistant",
-    "retry": "Try again",
-    "close": "Close AI Assistant",
-    "greeting": "Hello! Ask me anything about Adi's work, skills, projects, or experience."
-  },
   "pipeline": {
     "eyebrow": "SYSTEM OVERVIEW",
     "home_title": "How I build",

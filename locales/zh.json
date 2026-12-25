@@ -101,19 +101,6 @@
     "linkedin": "LinkedIn",
     "github": "GitHub"
   },
-  "assistant": {
-    "eyebrow": "AI 助手",
-    "title": "Adi 的 AI 助手",
-    "description": "你可以提问一般问题，也可以了解 Adi 的工作。",
-    "status": "在线",
-    "placeholder": "请输入问题...",
-    "send": "发送消息",
-    "clear": "清除对话",
-    "open": "打开 AI 助手",
-    "retry": "再试一次",
-    "close": "关闭 AI 助手",
-    "greeting": "你好！欢迎询问 Adi 的工作、技能、项目或经历。"
-  },
   "pipeline": {
     "eyebrow": "\u7cfb\u7edf\u6982\u89c8",
     "home_title": "\u6211\u5982\u4f55\u6784\u5efa",
