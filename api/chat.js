@@ -1,6 +1,6 @@
 const catalog = require('../netlify/functions/chat-data.json');
 
-const MODEL = 'openai/gpt-oss-120b';
+const MODEL = 'qwen/qwen3.8-27b';
 const MAX_TOKENS = clampInteger(process.env.MS_GROQ_MAX_TOKENS || process.env.GROQ_MAX_TOKENS, 400, 64, 800);
 const HISTORY_LIMIT = clampInteger(process.env.MS_CHAT_HISTORY_LENGTH, 6, 2, 12);
 const REQUEST_TIMEOUT_MS = clampInteger(process.env.MS_CHAT_TIMEOUT_MS, 20_000, 5_000, 60_000);

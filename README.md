@@ -27,7 +27,7 @@ npx --yes http-server . -p 4173
 
 Then open `http://127.0.0.1:4173/`. The chatbot requires a deployed Vercel/Netlify serverless function and the server-only `GROQ_API_KEY` variable (fallback names are accepted); never put that value in client-side files.
 
-Chat tuning is environment-driven: the assistant is locked to `openai/gpt-oss-120b` with the existing temperature, completion-token cap, and reasoning settings. It answers only from the generated knowledge file. `MS_GROQ_MAX_TOKENS` controls the response cap (default `400`), `MS_CHAT_HISTORY_LENGTH` controls retained messages (default `6`), `MS_CHAT_RATE_LIMIT_MAX` controls requests per client window (default `20` per minute), and `MS_CHAT_RATE_LIMIT_WINDOW_MS` controls that window. Set `MS_CHAT_DEBUG=1` for temporary server timing logs; leave it unset in production.
+Chat tuning is environment-driven: the assistant uses Groq model `qwen/qwen3.8-27b` with the existing temperature, completion-token cap, and reasoning settings. It answers only from the generated knowledge file. `MS_GROQ_MAX_TOKENS` controls the response cap (default `400`), `MS_CHAT_HISTORY_LENGTH` controls retained messages (default `6`), `MS_CHAT_RATE_LIMIT_MAX` controls requests per client window (default `20` per minute), and `MS_CHAT_RATE_LIMIT_WINDOW_MS` controls that window. Set `MS_CHAT_DEBUG=1` for temporary server timing logs; leave it unset in production.
 
 ## Edit the pipeline
 

@@ -2,7 +2,7 @@ import catalog from './chat-data.json' with { type: 'json' };
 
 const MODULE_STARTED_AT = performance.now();
 const DEBUG = process.env.MS_CHAT_DEBUG === '1' || process.env.ms_chat_debug === '1';
-const GPT_OSS_MODEL = 'openai/gpt-oss-120b';
+const GROQ_MODEL = 'qwen/qwen3.8-27b';
 const MAX_TOKENS = clampInteger(process.env.MS_GROQ_MAX_TOKENS || process.env.GROQ_MAX_TOKENS, 400, 64, 800);
 const HISTORY_LIMIT = clampInteger(process.env.MS_CHAT_HISTORY_LENGTH, 6, 2, 12);
 const CACHE_TTL_MS = clampInteger(process.env.MS_CHAT_CACHE_TTL_MS, 5 * 60 * 1000, 5_000, 60 * 60 * 1000);
@@ -408,7 +408,7 @@ export default async function handler(request) {
 
   const effectiveStream = body.stream !== false;
   const payload = {
-    model: GPT_OSS_MODEL,
+    model: GROQ_MODEL,
     messages: [{ role: 'system', content: systemPrompt }, ...messages],
     temperature: 0.3,
     max_completion_tokens: MAX_TOKENS,

@@ -70,12 +70,12 @@ async function ask(lang, question) {
     const english = await ask('en', 'Show me your projects');
     const albanian = await ask('sq', 'Si mund ta kontaktoj Adin?');
 
-    assert.strictEqual(english.model, 'openai/gpt-oss-120b');
+    assert.strictEqual(english.model, 'qwen/qwen3.8-27b');
     assert.strictEqual(english.temperature, 0.3);
     assert.strictEqual(english.max_completion_tokens, 400);
     assert.strictEqual(english.reasoning_effort, 'medium');
-    assert.match(apiSource, /const MODEL = 'openai\/gpt-oss-120b'/, 'Vercel must use the GPT model');
-    assert.match(netlifySource, /const GPT_OSS_MODEL = 'openai\/gpt-oss-120b'/, 'Netlify must use the GPT model');
+    assert.match(apiSource, /const MODEL = 'qwen\/qwen3\.8-27b'/, 'Vercel must use the selected Groq model');
+    assert.match(netlifySource, /const GROQ_MODEL = 'qwen\/qwen3\.8-27b'/, 'Netlify must use the selected Groq model');
     assert(!apiSource.includes('llama'), 'Vercel must not fall back to a Llama model');
     assert(!netlifySource.includes('llama'), 'Netlify must not fall back to a Llama model');
     assert.match(english.messages[0].content, /KNOWLEDGE FILE/);
