@@ -110,16 +110,14 @@ async function ask(lang, question) {
     assert(catalog.knowledge?.experience?.summary, 'knowledge must include experience');
     assert(catalog.knowledge?.contact?.email?.url, 'knowledge must include contact links');
 
-    assert(mainSource.includes("const fixedChatActions ="), 'fixed navigation buttons are missing');
-    assert(mainSource.includes("['#projects', 'projects']"), 'Projects navigation button is missing');
-    assert(mainSource.includes("['#skills', 'skills']"), 'Skills navigation button is missing');
-    assert(mainSource.includes("['#about', 'about']"), 'About navigation button is missing');
-    assert(mainSource.includes("['#contact', 'contact']"), 'Contact navigation button is missing');
     assert(mainSource.includes('function isAllowedNavigationTarget'), 'navigation allowlist is missing');
     assert(mainSource.includes('function isAllowedChatLink'), 'link allowlist is missing');
     assert(mainSource.includes('function renderChatMarkdown'), 'Markdown renderer is missing');
     assert(indexSource.includes('id="chat-stop"'), 'stop control is missing');
-    assert(cssSource.includes('.chat-nav-actions'), 'navigation action styles are missing');
+    assert(!indexSource.includes('chat-nav-actions'), 'quick navigation buttons should be removed');
+    assert(!indexSource.includes('chat-suggestions'), 'suggestion buttons should be removed');
+    assert(!cssSource.includes('.chat-target-highlight'), 'yellow navigation highlight should be removed');
+    assert(!cssSource.includes('.suggestion-btn'), 'suggestion button styles should be removed');
     assert(cssSource.includes('.chat-stop'), 'stop control styles are missing');
     assert(cssSource.includes('@media (max-width: 767px)'), 'mobile chat styles are missing');
     assert(!netlifySource.includes('browser_search'), 'chatbot must remain grounded to the knowledge file');

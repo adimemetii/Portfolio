@@ -232,8 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const chatMessages = document.getElementById('chat-messages');
-    const chatNavActions = document.getElementById('chat-nav-actions');
-    const chatSuggestions = document.getElementById('chat-suggestions');
     const chatForm = document.getElementById('chat-form');
     const chatInput = document.getElementById('chat-input');
     const chatStopButton = document.getElementById('chat-stop');
@@ -261,7 +259,10 @@ document.addEventListener('DOMContentLoaded', () => {
             generating: 'Assistant is generating a response',
             timeout: 'This is taking longer than expected. Please try again.',
             rateLimit: 'The assistant is busy right now. Please try again in a moment.',
-            error: 'I’m unable to answer right now. Please try again in a moment.',
+            configuration: 'The assistant is not connected yet. Please use the Contact section for now.',
+            upstream: 'The assistant is having trouble reaching its service. Please try again in a moment.',
+            empty: 'The assistant returned an empty answer. Please try again.',
+            error: 'I’m having a little trouble right now. Please try again in a moment.',
             stopped: 'Response stopped.', stop: 'Stop response',
             nav: { about: 'About', skills: 'Skills', projects: 'Projects', contact: 'Contact' }
         },
@@ -446,28 +447,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ['如何联系 Adi？', '联系方式']
     ];
 
-    const fixedChatActions = [
-        ['#projects', 'projects'],
-        ['#skills', 'skills'],
-        ['#about', 'about'],
-        ['#contact', 'contact']
-    ];
-
-    function renderChatNavigationActions() {
-        if (!chatNavActions) return;
-        const languageCopy = chatUiText[currentLang] || chatUiText.en;
-        chatNavActions.innerHTML = '';
-        fixedChatActions.forEach(([target, key]) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'chat-nav-action';
-            button.textContent = languageCopy.nav[key];
-            button.setAttribute('aria-label', `${languageCopy.nav[key]} section`);
-            button.addEventListener('click', () => navigateToSection(target));
-            chatNavActions.appendChild(button);
-        });
-    }
-
     const navigationTerms = {
         '#home': ['home', 'kreu', 'ballina', '首页', '主页'],
         '#about': ['about', 'rreth', 'who is adi', 'about adi', 'adi memeti', '关于', '介绍'],
@@ -614,13 +593,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const navbarHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 0;
         const targetTop = Math.max(0, window.scrollY + targetSection.getBoundingClientRect().top - navbarHeight - 18);
         window.scrollTo({ top: targetTop, behavior: 'smooth' });
-        document.querySelectorAll('.chat-target-highlight').forEach(element => element.classList.remove('chat-target-highlight'));
-        targetSection.classList.remove('chat-target-highlight');
-        void targetSection.offsetWidth;
-        targetSection.classList.add('chat-target-highlight');
-        window.setTimeout(() => targetSection.classList.remove('chat-target-highlight'), 2200);
     }
 
+    /* Navigation item buttons were intentionally removed from the chat UI.
     function renderNavigationChoices(items) {
         if (!items.length) return;
         const message = addChatMessage('assistant', '');
@@ -638,6 +613,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
+
+    }
+    */
 
     function addChatMessage(role, text) {
         const message = document.createElement('div');
@@ -680,13 +658,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const message = addChatMessage('assistant', '');
         message.classList.add('chat-error');
         const copy = document.createElement('span');
-        copy.textContent = code === 'stopped'
+        const errorCopyKey = ['configuration', 'upstream', 'empty'].includes(code) ? code : '';
+        copy.textContent = errorCopyKey
+            ? getChatText(errorCopyKey)
+            : code === 'stopped'
             ? getChatText('stopped')
             : code === 'timeout'
             ? getChatText('timeout')
             : code === 'rate_limit'
                 ? getChatText('rateLimit')
-                : getChatText('error');
+                : getChatText('upstream');
         const retry = document.createElement('button');
         retry.type = 'button';
         retry.className = 'chat-retry';
@@ -841,19 +822,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateChatbotLanguage() {
-        if (!chatMessages || !chatSuggestions) return;
-        renderChatNavigationActions();
-        chatSuggestions.innerHTML = '';
-        chatSuggestions.classList.remove('hidden');
-        const suggestions = chatbotSuggestions[currentLang] || chatbotSuggestions.en;
-        suggestions.forEach(([question, label]) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'suggestion-btn';
-            button.textContent = label;
-            button.addEventListener('click', () => sendChatMessage(question));
-            chatSuggestions.appendChild(button);
-        });
+        if (!chatMessages) return;
         chatMessages.innerHTML = '';
         conversationHistory = [];
         addChatMessage('assistant', translations.assistant?.greeting || 'Hello! Ask me anything.');
@@ -882,9 +851,6 @@ document.addEventListener('DOMContentLoaded', () => {
             chatSendBtn.classList.add('is-loading');
         }
         if (chatStopButton) chatStopButton.classList.remove('hidden');
-
-        // Hide suggestions after first message
-        if (chatSuggestions) chatSuggestions.classList.add('hidden');
 
         if (!retry) {
             addChatMessage('user', normalizedText);
@@ -933,7 +899,6 @@ document.addEventListener('DOMContentLoaded', () => {
             assistantMessage.classList.remove('typing');
             assistantMessage.innerHTML = renderChatMarkdown(replyText || getChatText('error'));
             conversationHistory.push({ role: 'assistant', content: rawReply });
-            if (requestedTargets.length) renderNavigationChoices(requestedTargets);
         } catch (error) {
             assistantMessage.classList.remove('typing');
             assistantMessage.remove();
