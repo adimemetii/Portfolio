@@ -5,6 +5,7 @@
   "description": "Multilingual static portfolio for Adi Memeti",
   "scripts": {
     "lint": "node --check js/main.js && node --check js/dot-grid.js && node --check js/pipeline-data.js && node --check js/pipeline.js && node --check api/chat.js && node --check netlify/functions/chat.js && node --check tools/generate_chat_data.js && node -e \"const fs=require('fs'); for (const file of ['locales/en.json','locales/sq.json','locales/zh.json','netlify/functions/chat-data.json','data/portfolio.json']) JSON.parse(fs.readFileSync(file,'utf8')); console.log('JavaScript and locale validation passed')\"",
-    "build": "node tools/generate_chat_data.js && node -e \"const fs=require('fs'); for (const file of ['index.html','css/style.css','js/main.js','js/dot-grid.js','js/pipeline-data.js','js/pipeline.js','api/chat.js','netlify/functions/chat.js','tools/generate_chat_data.js','data/portfolio.json']) fs.accessSync(file); console.log('Static build validation passed')\""
+    "build": "node tools/generate_chat_data.js && node -e \"const fs=require('fs'); for (const file of ['index.html','css/style.css','js/main.js','js/dot-grid.js','js/pipeline-data.js','js/pipeline.js','api/chat.js','netlify/functions/chat.js','tools/generate_chat_data.js','data/portfolio.json']) fs.accessSync(file); console.log('Static build validation passed')\"",
+    "test": "npm run lint && npm run build && node tools/test_chatbot.js"
   }
 }

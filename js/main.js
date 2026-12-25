@@ -232,9 +232,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const chatMessages = document.getElementById('chat-messages');
+    const chatNavActions = document.getElementById('chat-nav-actions');
     const chatSuggestions = document.getElementById('chat-suggestions');
     const chatForm = document.getElementById('chat-form');
     const chatInput = document.getElementById('chat-input');
+    const chatStopButton = document.getElementById('chat-stop');
     const clearChatButton = document.getElementById('clear-chat');
     const chatSendBtn = document.getElementById('chat-send-btn');
     const aiToggle = document.getElementById('ai-assistant-toggle');
@@ -259,35 +261,45 @@ document.addEventListener('DOMContentLoaded', () => {
             generating: 'Assistant is generating a response',
             timeout: 'This is taking longer than expected. Please try again.',
             rateLimit: 'The assistant is busy right now. Please try again in a moment.',
-            error: 'I’m unable to answer right now. Please try again in a moment.'
+            error: 'I’m unable to answer right now. Please try again in a moment.',
+            stopped: 'Response stopped.', stop: 'Stop response',
+            nav: { about: 'About', skills: 'Skills', projects: 'Projects', contact: 'Contact' }
         },
         sq: {
             open: 'Hap asistentin AI', close: 'Mbyll asistentin AI', retry: 'Provo përsëri',
             generating: 'Asistenti po gjeneron një përgjigje',
             timeout: 'Kjo po zgjat më shumë se zakonisht. Provo përsëri.',
             rateLimit: 'Asistenti është i zënë tani. Provo përsëri pas pak.',
-            error: 'Nuk mund të përgjigjem tani. Provo përsëri pas pak.'
+            error: 'Nuk mund të përgjigjem tani. Provo përsëri pas pak.',
+            stopped: 'Përgjigjja u ndal.', stop: 'Ndalo përgjigjen',
+            nav: { about: 'Rreth meje', skills: 'Aftësitë', projects: 'Projektet', contact: 'Kontakti' }
         },
         zh: {
             open: '打开 AI 助手', close: '关闭 AI 助手', retry: '再试一次',
             generating: '助手正在生成回复',
             timeout: '响应时间比预期长，请重试。',
             rateLimit: '助手当前繁忙，请稍后再试。',
-            error: '暂时无法回答，请稍后再试。'
+            error: '暂时无法回答，请稍后再试。',
+            stopped: '已停止回复。', stop: '停止回复',
+            nav: { about: '关于', skills: '技能', projects: '项目', contact: '联系方式' }
         },
         fr: {
             open: 'Ouvrir l’assistant IA', close: 'Fermer l’assistant IA', retry: 'Réessayer',
             generating: 'L’assistant génère une réponse',
             timeout: 'La réponse prend plus de temps que prévu. Réessayez.',
             rateLimit: 'L’assistant est occupé. Réessayez dans un instant.',
-            error: 'Impossible de répondre pour le moment. Réessayez dans un instant.'
+            error: 'Impossible de répondre pour le moment. Réessayez dans un instant.',
+            stopped: 'Réponse arrêtée.', stop: 'Arrêter la réponse',
+            nav: { about: 'À propos', skills: 'Compétences', projects: 'Projets', contact: 'Contact' }
         },
         de: {
             open: 'KI-Assistent öffnen', close: 'KI-Assistent schließen', retry: 'Erneut versuchen',
             generating: 'Der Assistent erstellt eine Antwort',
             timeout: 'Das dauert länger als erwartet. Bitte erneut versuchen.',
             rateLimit: 'Der Assistent ist gerade ausgelastet. Bitte gleich noch einmal versuchen.',
-            error: 'Eine Antwort ist momentan nicht möglich. Bitte später erneut versuchen.'
+            error: 'Eine Antwort ist momentan nicht möglich. Bitte später erneut versuchen.',
+            stopped: 'Antwort gestoppt.', stop: 'Antwort stoppen',
+            nav: { about: 'Über mich', skills: 'Fähigkeiten', projects: 'Projekte', contact: 'Kontakt' }
         }
     };
 
@@ -376,10 +388,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateSendState() {
         if (chatSendBtn) chatSendBtn.disabled = chatRequestInProgress || !chatInput?.value.trim();
+        if (chatStopButton) {
+            chatStopButton.classList.toggle('hidden', !chatRequestInProgress);
+            chatStopButton.setAttribute('aria-label', getChatText('stop'));
+        }
     }
 
     // Send button state
     chatInput?.addEventListener('input', updateSendState);
+    chatStopButton?.addEventListener('click', () => {
+        if (!chatRequestInProgress) return;
+        activeAbortReason = 'stopped';
+        activeAbortController?.abort();
+    });
 
     const chatbotSuggestions = {
         en: [
@@ -424,6 +445,28 @@ document.addEventListener('DOMContentLoaded', () => {
         ['Adi 有哪些证书？', '证书'],
         ['如何联系 Adi？', '联系方式']
     ];
+
+    const fixedChatActions = [
+        ['#projects', 'projects'],
+        ['#skills', 'skills'],
+        ['#about', 'about'],
+        ['#contact', 'contact']
+    ];
+
+    function renderChatNavigationActions() {
+        if (!chatNavActions) return;
+        const languageCopy = chatUiText[currentLang] || chatUiText.en;
+        chatNavActions.innerHTML = '';
+        fixedChatActions.forEach(([target, key]) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'chat-nav-action';
+            button.textContent = languageCopy.nav[key];
+            button.setAttribute('aria-label', `${languageCopy.nav[key]} section`);
+            button.addEventListener('click', () => navigateToSection(target));
+            chatNavActions.appendChild(button);
+        });
+    }
 
     const navigationTerms = {
         '#home': ['home', 'kreu', 'ballina', '首页', '主页'],
@@ -555,20 +598,27 @@ document.addEventListener('DOMContentLoaded', () => {
         return /\b(project\w*|projekt\w*)\b/.test(normalized) || normalized.includes('项目') || normalized.includes('作品');
     }
 
+    function isAllowedNavigationTarget(sectionId) {
+        const fixedTargets = new Set(['#home', '#about', '#skills', '#projects', '#certifications', '#badges', '#cv', '#contact']);
+        if (fixedTargets.has(sectionId)) return true;
+        if (!/^#(project|cert|badge|skill)-[a-z0-9-]+$/.test(sectionId)) return false;
+        return Array.isArray(portfolioKnowledge.items)
+            && portfolioKnowledge.items.some(item => `#${item.id}` === sectionId);
+    }
+
     function navigateToSection(sectionId) {
+        if (!isAllowedNavigationTarget(sectionId)) return;
         const targetSection = document.querySelector(sectionId);
         if (!targetSection) return;
         if (window.location.hash !== sectionId) window.history.replaceState(null, '', sectionId);
         const navbarHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 0;
         const targetTop = Math.max(0, window.scrollY + targetSection.getBoundingClientRect().top - navbarHeight - 18);
         window.scrollTo({ top: targetTop, behavior: 'smooth' });
-        if (/^#(project|cert|badge|skill)-/.test(sectionId)) {
-            document.querySelectorAll('.chat-target-highlight').forEach(element => element.classList.remove('chat-target-highlight'));
-            targetSection.classList.remove('chat-target-highlight');
-            void targetSection.offsetWidth;
-            targetSection.classList.add('chat-target-highlight');
-            window.setTimeout(() => targetSection.classList.remove('chat-target-highlight'), 2200);
-        }
+        document.querySelectorAll('.chat-target-highlight').forEach(element => element.classList.remove('chat-target-highlight'));
+        targetSection.classList.remove('chat-target-highlight');
+        void targetSection.offsetWidth;
+        targetSection.classList.add('chat-target-highlight');
+        window.setTimeout(() => targetSection.classList.remove('chat-target-highlight'), 2200);
     }
 
     function renderNavigationChoices(items) {
@@ -630,7 +680,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const message = addChatMessage('assistant', '');
         message.classList.add('chat-error');
         const copy = document.createElement('span');
-        copy.textContent = code === 'timeout'
+        copy.textContent = code === 'stopped'
+            ? getChatText('stopped')
+            : code === 'timeout'
             ? getChatText('timeout')
             : code === 'rate_limit'
                 ? getChatText('rateLimit')
@@ -650,18 +702,40 @@ document.addEventListener('DOMContentLoaded', () => {
     function formatAssistantReply(rawText, requestedSection, question, targetCount = 0) {
         let replyText = String(rawText || '').trim();
         const navMatch = replyText.match(/\[NAV:\s*(#[\w-]+)\]/);
-        if (navMatch?.[1] && !(targetCount > 1 && !requestedSection)) navigateToSection(requestedSection || navMatch[1]);
+        const modelNavigationTarget = navMatch?.[1] && isAllowedNavigationTarget(navMatch[1]) ? navMatch[1] : '';
+        const navigationTarget = isAllowedNavigationTarget(requestedSection) ? requestedSection : modelNavigationTarget;
+        if (navigationTarget && !(targetCount > 1 && !requestedSection)) navigateToSection(navigationTarget);
         if (navMatch || requestedSection) replyText = replyText.replace(/\[NAV:\s*#[\w-]+\]\s*/g, '');
-
-        if (isProjectQuestion(question) && !/\bChurnAI\b/i.test(replyText)) {
-            const churnAiNote = currentLang === 'sq'
-                ? 'Gjithashtu, një nga projektet e Adit është ChurnAI, një projekt për parashikimin e largimit të klientëve me XGBoost dhe Python.'
-                : currentLang === 'zh'
-                    ? '此外，Adi 的项目还包括 ChurnAI，这是一个使用 XGBoost 和 Python 进行客户流失预测的机器学习项目。'
-                    : 'ChurnAI is also one of Adi\'s projects: a customer-churn prediction project built with XGBoost, Python, and machine learning.';
-            replyText = `${replyText.trim()}\n\n${churnAiNote}`;
-        }
         return replyText.trim();
+    }
+
+    function escapeChatHtml(value) {
+        return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function isAllowedChatLink(url) {
+        const links = new Set(portfolioKnowledge.knowledge?.links || []);
+        (portfolioKnowledge.items || []).forEach(item => [item.link, item.demo, item.source].filter(Boolean).forEach(link => links.add(link)));
+        return links.has(url);
+    }
+
+    function renderChatMarkdown(value) {
+        let html = escapeChatHtml(value);
+        html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, label, url) => {
+            if (!isAllowedChatLink(url)) return label;
+            return `<a href="${escapeChatHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+        });
+        html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        return html.split('\n').map(line => /^[-*]\s+/.test(line)
+            ? `<span class="chat-list-item">• ${line.slice(2)}</span>`
+            : line).join('<br>');
     }
 
     async function requestChat({ messages, stream, signal, onToken }) {
@@ -768,6 +842,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateChatbotLanguage() {
         if (!chatMessages || !chatSuggestions) return;
+        renderChatNavigationActions();
         chatSuggestions.innerHTML = '';
         chatSuggestions.classList.remove('hidden');
         const suggestions = chatbotSuggestions[currentLang] || chatbotSuggestions.en;
@@ -806,6 +881,7 @@ document.addEventListener('DOMContentLoaded', () => {
             chatSendBtn.disabled = true;
             chatSendBtn.classList.add('is-loading');
         }
+        if (chatStopButton) chatStopButton.classList.remove('hidden');
 
         // Hide suggestions after first message
         if (chatSuggestions) chatSuggestions.classList.add('hidden');
@@ -855,7 +931,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const replyText = formatAssistantReply(rawReply, requestedSection, normalizedText, requestedTargets.length);
 
             assistantMessage.classList.remove('typing');
-            assistantMessage.textContent = replyText || getChatText('error');
+            assistantMessage.innerHTML = renderChatMarkdown(replyText || getChatText('error'));
             conversationHistory.push({ role: 'assistant', content: rawReply });
             if (requestedTargets.length) renderNavigationChoices(requestedTargets);
         } catch (error) {

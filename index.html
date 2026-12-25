@@ -241,9 +241,14 @@
                 <button id="ai-assistant-close" class="ai-close-btn">&times;</button>
             </div>
             <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+            <div class="chat-nav-actions" id="chat-nav-actions" aria-label="Quick navigation"></div>
             <div class="chat-suggestions" id="chat-suggestions"></div>
             <form class="chat-input-area" id="chat-form">
                 <input type="text" class="chat-input" id="chat-input" data-i18n-placeholder="assistant.placeholder" placeholder="Ask a question..." autocomplete="off">
+                <button class="chat-stop hidden" type="button" id="chat-stop" aria-label="Stop response">
+                    <i class="fas fa-stop" aria-hidden="true"></i>
+                    <span class="sr-only">Stop</span>
+                </button>
                 <button class="chat-send" type="submit" id="chat-send-btn" aria-label="Send message" data-i18n-aria-label="assistant.send" disabled>
                     <i class="fas fa-paper-plane"></i>
                 </button>

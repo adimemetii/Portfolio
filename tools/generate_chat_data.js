@@ -144,6 +144,80 @@ for (const [categoryKey, englishCategory] of Object.entries(locales.en.skills.ca
 
 const items = [...projects, ...certifications, ...badges, ...skills];
 
+const localizedLocaleValue = (section, key) => localized({
+    en: locales.en[section]?.[key],
+    sq: locales.sq[section]?.[key],
+    zh: locales.zh[section]?.[key]
+});
+
+const siteKnowledge = clean({
+    identity: {
+        name: localizedLocaleValue('hero', 'title'),
+        role: localizedLocaleValue('hero', 'subtitle'),
+        availability: localizedLocaleValue('hero', 'badge'),
+        summary: localizedLocaleValue('hero', 'description')
+    },
+    about: {
+        description: localizedLocaleValue('about', 'description'),
+        coreFocus: localizedLocaleValue('about', 'core_focus_value'),
+        approach: localizedLocaleValue('about', 'approach_value')
+    },
+    education: {
+        label: localizedLocaleValue('about', 'education_label'),
+        institution: localizedLocaleValue('about', 'education_title'),
+        faculty: localizedLocaleValue('about', 'education_faculty'),
+        program: localizedLocaleValue('about', 'education_program')
+    },
+    internship: {
+        label: localizedLocaleValue('about', 'internship_label'),
+        title: localizedLocaleValue('about', 'internship_title'),
+        description: localizedLocaleValue('about', 'internship_description'),
+        date: localizedLocaleValue('about', 'internship_date'),
+        organization: { en: 'Tectigon Academy', sq: 'Tectigon Academy', zh: 'Tectigon Academy' }
+    },
+    experience: {
+        summary: {
+            en: `${locales.en.about.internship_title} at Tectigon Academy. ${locales.en.about.internship_description} ${locales.en.about.internship_date}.`,
+            sq: `${locales.sq.about.internship_title} në Tectigon Academy. ${locales.sq.about.internship_description} ${locales.sq.about.internship_date}.`,
+            zh: `${locales.zh.about.internship_title}，就职于 Tectigon Academy。${locales.zh.about.internship_description}${locales.zh.about.internship_date}。`
+        },
+        note: { en: 'The portfolio lists the current internship as the available professional experience.', sq: 'Portofoli liston praktikën aktuale si përvojën profesionale të disponueshme.', zh: '作品集将当前实习列为可用的专业经历。' }
+    },
+    contact: {
+        description: localizedLocaleValue('contact', 'description'),
+        email: { label: localizedLocaleValue('contact', 'email'), url: 'mailto:adimemeti97@gmail.com' },
+        linkedin: { label: localizedLocaleValue('contact', 'linkedin'), url: 'https://www.linkedin.com/in/adi-memeti-880b31237/' },
+        github: { label: localizedLocaleValue('contact', 'github'), url: 'https://github.com/adimemetii' }
+    },
+    cv: {
+        title: localizedLocaleValue('cv', 'title'),
+        english: { label: localizedLocaleValue('cv', 'en'), url: 'assets/docs/Adi_Memeti_CV_English.pdf' },
+        albanian: { label: localizedLocaleValue('cv', 'sq'), url: 'assets/docs/Adi_Memeti_CV_Shqip.pdf' }
+    },
+    sections: {
+        home: '#home',
+        about: '#about',
+        skills: '#skills',
+        projects: '#projects',
+        certifications: '#certifications',
+        badges: '#badges',
+        cv: '#cv',
+        contact: '#contact'
+    },
+    links: [
+        'mailto:adimemeti97@gmail.com',
+        'https://www.linkedin.com/in/adi-memeti-880b31237/',
+        'https://github.com/adimemetii',
+        'assets/docs/Adi_Memeti_CV_English.pdf',
+        'assets/docs/Adi_Memeti_CV_Shqip.pdf',
+        ...items.flatMap(item => [item.link, item.demo, item.source]).filter(Boolean)
+    ],
+    projects,
+    skills,
+    certifications,
+    badges
+});
+
 function itemText(item) {
     const name = `${item.name.en} / ${item.name.sq}`;
     const description = item.description.en || item.description.sq || '';
@@ -163,7 +237,11 @@ function catalogText(type, typeItems) {
 const chunks = [
     {
         id: 'summary',
-        text: 'Adi Memeti is a Data Science Intern based in Prishtina, Kosovo, focused on Data Science and AI, Machine Learning and Data Analytics. He studies Computer and Software Engineering at the University of Prishtina FIEK and works at Tectigon Academy. Portfolio topics include projects, education, experience, certifications, badges and contact links.'
+        text: 'Adi Memeti is a Data Science Intern focused on Data Science and AI, Machine Learning and Data Analytics. The portfolio covers his projects, skills, current internship, education, experience, certifications, badges, CV and contact links.'
+    },
+    {
+        id: 'site-knowledge',
+        text: `About: ${siteKnowledge.about.description.en} Core focus: ${siteKnowledge.about.coreFocus.en}. Approach: ${siteKnowledge.about.approach.en}. Education: ${siteKnowledge.education.institution.en}; ${siteKnowledge.education.faculty.en}; ${siteKnowledge.education.program.en}. Internship and experience: ${siteKnowledge.experience.summary.en}. Contact: ${siteKnowledge.contact.email.url}, ${siteKnowledge.contact.linkedin.url}, ${siteKnowledge.contact.github.url}. CV: ${siteKnowledge.cv.english.url}, ${siteKnowledge.cv.albanian.url}.`
     },
     { id: 'catalog-projects', text: catalogText('project', projects) },
     { id: 'catalog-certifications', text: catalogText('certification', certifications) },
@@ -178,6 +256,7 @@ const chunks = [
 
 const portfolio = clean({
     generatedFrom: ['js/main.js', 'locales/en.json', 'locales/sq.json', 'locales/zh.json'],
+    knowledge: siteKnowledge,
     projects,
     certifications,
     badges,
@@ -188,6 +267,7 @@ const portfolio = clean({
 fs.writeFileSync(path.join(root, 'data', 'portfolio.json'), `${JSON.stringify(portfolio, null, 2)}\n`, 'utf8');
 fs.writeFileSync(path.join(root, 'netlify', 'functions', 'chat-data.json'), `${JSON.stringify({
     summary: chunks[0].text,
+    knowledge: siteKnowledge,
     items: portfolio.items,
     chunks
 }, null, 2)}\n`, 'utf8');
