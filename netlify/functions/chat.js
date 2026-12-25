@@ -36,10 +36,10 @@ function cleanEnvValue(value) {
 
 function getApiKey() {
   return cleanEnvValue(
-    process.env.ms_groq_api_key
+    process.env.GROQ_API_KEY
     || process.env.MS_GROQ_API_KEY
     || process.env.groq_api_key
-    || process.env.GROQ_API_KEY
+    || process.env.ms_groq_api_key
   );
 }
 
@@ -207,6 +207,9 @@ function immediateSseResponse(reply, timing, key) {
 
 function classifyError(error) {
   if (error?.code === 'timeout' || error?.name === 'AbortError') return 'timeout';
+  if (error?.status === 401 || error?.status === 403) return 'configuration';
+  if (error?.status === 404) return 'model';
+  if (error?.status === 400) return 'provider_request';
   if (error?.status === 429) return 'rate_limit';
   if (error?.status >= 500) return 'upstream';
   return 'upstream';
@@ -426,7 +429,7 @@ export default async function handler(request) {
   } catch (error) {
     timing.groqMs = Number.isFinite(timing.groqMs) ? timing.groqMs : performance.now() - startedAt;
     const errorCode = classifyError(error);
-    const status = errorCode === 'rate_limit' ? 429 : errorCode === 'timeout' ? 504 : 502;
+    const status = errorCode === 'rate_limit' ? 429 : errorCode === 'timeout' ? 504 : errorCode === 'configuration' ? 500 : 502;
     return errorResponse(status, errorCode, timing, error);
   }
 }

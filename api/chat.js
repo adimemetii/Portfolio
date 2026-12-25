@@ -191,6 +191,15 @@ async function streamGroqResponse(response, res) {
     }
 }
 
+function classifyProviderError(error) {
+    if (error?.name === 'AbortError') return 'timeout';
+    if (error?.status === 401 || error?.status === 403) return 'configuration';
+    if (error?.status === 404) return 'model';
+    if (error?.status === 400) return 'provider_request';
+    if (error?.status === 429) return 'rate_limit';
+    return 'upstream';
+}
+
 module.exports = async function handler(req, res) {
     if (req.method === 'GET' || req.method === 'HEAD') return res.status(204).end();
     if (req.method !== 'POST') return sendJson(res, 405, { error: 'method_not_allowed', errorCode: 'method_not_allowed' });
@@ -224,8 +233,8 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 200, { reply });
     } catch (error) {
         if (process.env.MS_CHAT_DEBUG === '1') console.error('[chat-debug] request failed', error);
-        const errorCode = error?.name === 'AbortError' ? 'timeout' : error?.status === 429 ? 'rate_limit' : 'upstream';
-        const status = errorCode === 'timeout' ? 504 : errorCode === 'rate_limit' ? 429 : 502;
+        const errorCode = classifyProviderError(error);
+        const status = errorCode === 'timeout' ? 504 : errorCode === 'rate_limit' ? 429 : errorCode === 'configuration' ? 500 : 502;
         return sendJson(res, status, { error: errorCode, errorCode });
     }
 };

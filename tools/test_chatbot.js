@@ -11,6 +11,7 @@ const mainSource = fs.readFileSync(path.join(root, 'js', 'main.js'), 'utf8');
 const cssSource = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
 const indexSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const netlifySource = fs.readFileSync(path.join(root, 'netlify', 'functions', 'chat.js'), 'utf8');
+const apiSource = fs.readFileSync(path.join(root, 'api', 'chat.js'), 'utf8');
 
 function responseMock() {
     return {
@@ -73,6 +74,10 @@ async function ask(lang, question) {
     assert.strictEqual(english.temperature, 0.3);
     assert.strictEqual(english.max_completion_tokens, 400);
     assert.strictEqual(english.reasoning_effort, 'medium');
+    assert.match(apiSource, /const MODEL = 'openai\/gpt-oss-120b'/, 'Vercel must use the GPT model');
+    assert.match(netlifySource, /const GPT_OSS_MODEL = 'openai\/gpt-oss-120b'/, 'Netlify must use the GPT model');
+    assert(!apiSource.includes('llama'), 'Vercel must not fall back to a Llama model');
+    assert(!netlifySource.includes('llama'), 'Netlify must not fall back to a Llama model');
     assert.match(english.messages[0].content, /KNOWLEDGE FILE/);
     assert.match(english.messages[0].content, /not listed/i);
     assert.match(english.messages[0].content, /\[NAV: #contact\]/);

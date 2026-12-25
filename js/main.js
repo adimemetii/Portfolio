@@ -261,6 +261,8 @@ document.addEventListener('DOMContentLoaded', () => {
             rateLimit: 'The assistant is busy right now. Please try again in a moment.',
             configuration: 'The assistant is not connected yet. Please use the Contact section for now.',
             upstream: 'The assistant is having trouble reaching its service. Please try again in a moment.',
+            model: 'Groq rejected the configured GPT model. Please check the server configuration.',
+            provider_request: 'Groq rejected the GPT request. Please try again in a moment.',
             empty: 'The assistant returned an empty answer. Please try again.',
             error: 'I’m having a little trouble right now. Please try again in a moment.',
             stopped: 'Response stopped.', stop: 'Stop response',
@@ -658,7 +660,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const message = addChatMessage('assistant', '');
         message.classList.add('chat-error');
         const copy = document.createElement('span');
-        const errorCopyKey = ['configuration', 'upstream', 'empty'].includes(code) ? code : '';
+        const errorCopyKey = ['configuration', 'upstream', 'model', 'provider_request', 'empty'].includes(code) ? code : '';
         copy.textContent = errorCopyKey
             ? getChatText(errorCopyKey)
             : code === 'stopped'
