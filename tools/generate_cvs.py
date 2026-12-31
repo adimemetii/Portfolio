@@ -61,8 +61,8 @@ PROJECTS = [
         "title": "FinSightAI",
         "stack": "Python, Flask, MySQL, Power BI",
         "description": {
-            "en": "Cleaned and forecast business data, delivering company-scoped analytics and exports.",
-            "sq": "Pastrova dhe parashikova të dhëna biznesi, duke ofruar analiza dhe eksporte sipas kompanisë.",
+            "en": "Cleaned and forecast business data, delivering company-scoped analytics and exports; still online for exploration.",
+            "sq": "Pastrova dhe parashikova të dhëna biznesi, duke ofruar analiza dhe eksporte sipas kompanisë; ende online për eksplorim.",
         },
         "github": "https://github.com/adimemetii/finsightai",
         "live": "https://finsightai-3ea6.onrender.com/",
@@ -91,8 +91,8 @@ PROJECTS = [
         "title": "CryptoVision",
         "stack": "Python, Flask, MySQL, Pandas, Plotly",
         "description": {
-            "en": "Cleaned data, visualized market patterns, and supported time-aware forecasting.",
-            "sq": "Pastrova të dhëna, vizualizova modelet e tregut dhe mbështeta parashikimin sipas kohës.",
+            "en": "Cleaned data, visualized market patterns, and supported time-aware forecasting; still online for exploration.",
+            "sq": "Pastrova të dhëna, vizualizova modelet e tregut dhe mbështeta parashikimin sipas kohës; ende online për eksplorim.",
         },
         "github": "https://github.com/adimemetii/cryptovision",
         "live": "https://cryptovision-235t.onrender.com",
