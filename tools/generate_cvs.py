@@ -75,7 +75,7 @@ PROJECTS = [
             "sq": "Ndërtova një faqe web korporative responsive për produkte arkitekturore me UI/UX performuese.",
         },
         "github": "https://github.com/adimemetii/MS-DOORS-WINDOWS",
-        "live": "https://msdoorsandwindows.netlify.app",
+        "live": "https://ms-doors-windows.vercel.app",
     },
     {
         "title": "BioPackKos",

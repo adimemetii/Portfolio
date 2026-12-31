@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             tags: ['Responsive Design', 'Frontend', 'UI/UX'],
             github: 'https://github.com/adimemetii/MS-DOORS-WINDOWS',
-            demo: 'https://msdoorsandwindows.netlify.app',
+            demo: 'https://ms-doors-windows.vercel.app',
             icon: 'fa-code'
         },
         {
